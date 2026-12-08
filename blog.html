@@ -26,12 +26,16 @@ description: "Technical Articles and learning notes by Bishwas Acharya."
     document.documentElement.classList.add('js');
   })();
 </script>
+
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap">
 <link rel="stylesheet" href="assets/style.css">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon_io/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="assets/favicon_io/favicon-16x16.png">
 </head>
 <body>
+
 <a class="skip-link" href="#main">Skip to content</a>
 <div class="progress-line" aria-hidden="true"></div>
 
@@ -71,11 +75,34 @@ description: "Technical Articles and learning notes by Bishwas Acharya."
 
   <section class="section">
     <div class="container">
-      <div class="blog-empty card reveal">
-        <div class="blog-icon" aria-hidden="true">✎</div>
-        <h3>Technical writing is coming.</h3>
-        <p>I plan to publish technical explanations, practical tutorials and IT support learning notes.</p>
-        <a href="https://github.com/bishwasacharyatech" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-small">Follow my work on GitHub ↗</a>
+      <div class="grid grid-2">
+        
+        <!-- Blog Post Card -->
+        <article class="card project-card reveal">
+          <div class="card-kicker">Linux · Operating Systems</div>
+
+          <h3>My Linux Journey: Exploring Ubuntu, Fedora, Linux Mint and Kali Linux</h3>
+
+          <p>
+            My hands-on journey exploring Linux distributions through
+            dual booting, Live USBs and virtual machines.
+          </p>
+
+          <div class="tag-row">
+            <span class="tag">Linux</span>
+            <span class="tag">Ubuntu</span>
+            <span class="tag">Kali Linux</span>
+            <span class="tag">Virtualization</span>
+          </div>
+
+          <div class="project-bottom">
+            <span class="project-status">Learning Notes</span>
+            <a class="btn btn-primary btn-small" href="blog-post-linux-journey.html">
+              Read Article ↗
+            </a>
+          </div>
+        </article>
+
       </div>
     </div>
   </section>
@@ -94,6 +121,7 @@ description: "Technical Articles and learning notes by Bishwas Acharya."
     <span class="mono">LEARN · BUILD · SECURE</span>
   </div>
 </footer>
+
 <button class="back-top" type="button" aria-label="Back to top">↑</button>
 <script src="assets/app.js"></script>
 </body>

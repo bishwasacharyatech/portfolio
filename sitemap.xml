@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://bishwasacharya.com.np/index.html</loc>
+    <loc>https://bishwasacharya.com.np/</loc>
     <priority>1.0</priority>
     <changefreq>weekly</changefreq>
   </url>
@@ -32,5 +32,17 @@
   <url>
     <loc>https://bishwasacharya.com.np/contact.html</loc>
     <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://bishwasacharya.com.np/blog.html</loc>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://bishwasacharya.com.np/learning.html</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://bishwasacharya.com.np/blog-post-linux-journey.html</loc>
+    <priority>0.6</priority>
   </url>
 </urlset>
