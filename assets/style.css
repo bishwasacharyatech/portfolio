@@ -87,13 +87,11 @@ a {
   color: white;
 }
 
-/* Visible keyboard focus */
 :focus-visible {
   outline: 2px solid var(--blue);
   outline-offset: 2px;
 }
 
-/* Fix: [hidden] must win over display rules like .project-card { display: flex } */
 [hidden] {
   display: none !important;
 }
@@ -155,6 +153,16 @@ a {
   font: 500 13px 'DM Mono', monospace;
   background: linear-gradient(145deg, #58a6ff20, #58a6ff03);
   box-shadow: 0 0 25px #58a6ff16;
+}
+
+/* NEW: Profile picture avatar for the header */
+.brand-avatar {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 1px solid #58a6ff70;
+  box-shadow: 0 0 20px #58a6ff16;
 }
 
 .nav-links {
@@ -376,7 +384,6 @@ h3 {
   box-shadow: 0 0 13px var(--green);
 }
 
-/* --- HERO PHOTO --- */
 .hero-photo {
   position: relative;
   justify-self: end;
@@ -400,7 +407,6 @@ h3 {
   display: block;
 }
 
-/* Soft bottom fade so the badge stays readable on any photo */
 .hero-photo::after {
   content: "";
   position: absolute;
@@ -430,7 +436,6 @@ h3 {
   0%, 100% { transform: translateY(0); }
   50%      { transform: translateY(-10px); }
 }
-/* --- END HERO PHOTO --- */
 
 .grid {
   display: grid;
@@ -501,7 +506,6 @@ h3 {
   background: var(--bg-soft);
 }
 
-/* CTA section */
 .cta-row {
   display: flex;
   align-items: center;
@@ -789,7 +793,6 @@ h3 {
   transform: none;
 }
 
-/* No-JS fallback: if JS never runs, show everything */
 html:not(.js) .reveal {
   opacity: 1;
   transform: none;
