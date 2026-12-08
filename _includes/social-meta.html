@@ -1,6 +1,6 @@
-{%- assign page_title = page.title       | default: site.title -%}
+{%- assign page_title = page.title | default: site.title -%}
 {%- assign page_desc  = page.description | default: site.description -%}
-{%- assign page_image = page.image       | default: site.image -%}
+{%- assign page_image = page.image | default: site.image -%}
 {%- assign page_url   = site.url | append: page.url -%}
 
 <!-- Open Graph -->
