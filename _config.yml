@@ -1,0 +1,16 @@
+title: "Bishwas Acharya | IT Support & Cybersecurity Student in Nepal"
+description: "BCA student from Nepal seeking IT Support internships. Building foundations in Networking, Linux, and Cybersecurity."
+url: "https://bishwasacharya.com.np"
+baseurl: ""
+image: "/assets/social-preview.jpg"
+twitter_username: "bishwasacharya"
+fb_app_id: ""
+locale: "en_US"
+locale_alt: "ne_NP"
+
+exclude:
+  - README.md
+  - Gemfile
+  - Gemfile.lock
+  - node_modules
+  - vendor

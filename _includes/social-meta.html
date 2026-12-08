@@ -1,0 +1,47 @@
+{%- assign page_title = page.title       | default: site.title -%}
+{%- assign page_desc  = page.description | default: site.description -%}
+{%- assign page_image = page.image       | default: site.image -%}
+{%- assign page_url   = site.url | append: page.url -%}
+
+<!-- Open Graph -->
+<meta property="og:type"             content="website">
+<meta property="og:site_name"        content="Bishwas Acharya">
+<meta property="og:locale"           content="{{ site.locale }}">
+<meta property="og:locale:alternate" content="{{ site.locale_alt }}">
+<meta property="og:url"              content="{{ page_url }}">
+<meta property="og:title"            content="{{ page_title }}">
+<meta property="og:description"      content="{{ page_desc }}">
+<meta property="og:image"            content="{{ site.url }}{{ page_image }}">
+<meta property="og:image:secure_url" content="{{ site.url }}{{ page_image }}">
+<meta property="og:image:type"       content="image/jpeg">
+<meta property="og:image:width"      content="1200">
+<meta property="og:image:height"     content="630">
+<meta property="og:image:alt"        content="Bishwas Acharya — IT Support &amp; Cybersecurity Student in Nepal">
+
+<!-- Twitter / X -->
+<meta name="twitter:card"        content="summary_large_image">
+<meta name="twitter:site"        content="@{{ site.twitter_username }}">
+<meta name="twitter:creator"     content="@{{ site.twitter_username }}">
+<meta name="twitter:domain"      content="bishwasacharya.com.np">
+<meta name="twitter:url"         content="{{ page_url }}">
+<meta name="twitter:title"       content="{{ page_title }}">
+<meta name="twitter:description" content="{{ page_desc }}">
+<meta name="twitter:image"       content="{{ site.url }}{{ page_image }}">
+<meta name="twitter:image:alt"   content="Bishwas Acharya — IT Support &amp; Cybersecurity Student in Nepal">
+
+<!-- Pinterest Rich Pins -->
+<meta name="pinterest-rich-pin" content="true">
+<meta property="pinterest:media" content="{{ site.url }}{{ page_image }}">
+<meta property="pinterest:description" content="{{ page_desc }}">
+
+<!-- LinkedIn -->
+<meta property="article:author"    content="https://linkedin.com/in/bishwasacharya">
+<meta property="article:publisher" content="https://linkedin.com/in/bishwasacharya">
+
+<!-- Facebook App ID -->
+{%- if site.fb_app_id != "" %}
+<meta property="fb:app_id" content="{{ site.fb_app_id }}">
+{%- endif %}
+
+<!-- Theme color -->
+<meta name="theme-color" content="#0d1117">
