@@ -1,0 +1,64 @@
+﻿<main id="main">
+  <section class="page-hero">
+    <div class="container">
+      <div class="breadcrumb"><a href="{{ 'index.html' | relative_url }}">Home</a> / About</div>
+      <div class="eyebrow">{{ site.data.cms_pages.about.hero.eyebrow | escape }}</div>
+      <h1>{{ site.data.cms_pages.about.hero.title | escape }} <span class="gradient-text">{{ site.data.cms_pages.about.hero.highlight | escape }}</span></h1>
+      <p class="lead">{{ site.data.cms_pages.about.hero.lead | escape }}</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="split">
+        <div class="reveal">
+          <div class="eyebrow">{{ site.data.cms_pages.about.biography.eyebrow | escape }}</div>
+          <h2>{{ site.data.cms_pages.about.biography.title | escape }} <span class="accent">{{ site.data.cms_pages.about.biography.highlight | escape }}</span></h2>
+          <div class="prose">
+            {% for paragraph in site.data.cms_pages.about.biography.paragraphs %}
+              <p>{{ paragraph | escape }}</p>
+            {% endfor %}
+          </div>
+        </div>
+
+        <div class="card reveal">
+          <div class="eyebrow">{{ site.data.cms_pages.about.quick_facts.eyebrow | escape }}</div>
+          <div class="info-list">
+            {% for item in site.data.cms_pages.about.quick_facts.items %}
+              <div class="info-row">
+                <span>{{ item.label | escape }}</span>
+                <span>{{ item.value | escape }}</span>
+              </div>
+            {% endfor %}
+          </div>
+          <div class="hero-actions" style="margin-top:22px">
+            {% for button in site.data.cms_pages.about.buttons %}
+              <a class="btn btn-{{ button.style | escape }} btn-small" href="{{ button.url | relative_url }}">{{ button.label | escape }}</a>
+            {% endfor %}
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-tight">
+    <div class="container">
+      <div class="section-head reveal">
+        <div>
+          <div class="eyebrow">{{ site.data.cms_pages.about.process.eyebrow | escape }}</div>
+          <h2>{{ site.data.cms_pages.about.process.title | escape }} <span class="accent">{{ site.data.cms_pages.about.process.highlight | escape }}</span></h2>
+        </div>
+        <p>{{ site.data.cms_pages.about.process.description | escape }}</p>
+      </div>
+      <div class="grid grid-3">
+        {% for step in site.data.cms_pages.about.process.steps %}
+          <article class="card reveal">
+            <div class="card-icon" aria-hidden="true">{{ step.number | escape }}</div>
+            <h3>{{ step.title | escape }}</h3>
+            <p>{{ step.description | escape }}</p>
+          </article>
+        {% endfor %}
+      </div>
+    </div>
+  </section>
+</main>

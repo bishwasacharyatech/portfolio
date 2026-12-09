@@ -1,0 +1,67 @@
+﻿title: "Technical Skills | Bishwas Acharya - IT Support, Networking & Cybersecurity"
+description: "Explore the technical skills of Bishwas Acharya, including Operating Systems (Windows, Linux), Networking (IP addressing), IT Support, Cybersecurity, and Programming (Python, Java, JavaScript)."
+
+hero:
+  eyebrow: "Technical Knowledge"
+  title: "Tools and concepts I am"
+  highlight: "building on."
+  lead: "A growing set of technical foundations across systems, networks, support, security, and software development."
+
+groups:
+  - number: "01"
+    title: "Operating Systems"
+    skills:
+      - name: "Windows"
+        detail: "basic administration"
+      - name: "Linux"
+        detail: "command line · permissions"
+      - name: "Computer Fundamentals"
+        detail: "operations · file management"
+
+  - number: "02"
+    title: "Networking"
+    skills:
+      - name: "IP Addressing"
+        detail: "IPv4 · subnets"
+      - name: "Network Fundamentals"
+        detail: "protocols · communication"
+      - name: "Troubleshooting"
+        detail: "connectivity · diagnostics"
+
+  - number: "03"
+    title: "IT Support & Cybersecurity"
+    skills:
+      - name: "Help Desk Support"
+        detail: "ticketing · user assistance"
+      - name: "Computer Maintenance"
+        detail: "hardware · software"
+      - name: "Safe Computing"
+        detail: "security basics · best practices"
+      - name: "Cybersecurity Fundamentals"
+        detail: "introductory concepts"
+
+  - number: "04"
+    title: "Programming & Web"
+    skills:
+      - name: "Python"
+        detail: "scripting · automation"
+      - name: "Java"
+        detail: "object-oriented basics"
+      - name: "JavaScript"
+        detail: "basic interactivity"
+      - name: "HTML & CSS"
+        detail: "structure · styling"
+      - name: "AI Prompt Engineering"
+        detail: "NAVT Certified · ethical AI"
+
+cta:
+  eyebrow: "Next step"
+  title: "Want to see how I learned these skills?"
+  description: "Take a look at my practical learning labs, the projects I am building, and my learning timeline."
+  buttons:
+    - label: "View Labs ↗"
+      url: "labs.html"
+      style: "primary"
+    - label: "My Timeline"
+      url: "learning.html"
+      style: "secondary"

@@ -1,4 +1,4 @@
----
+﻿---
 title: "Projects | Bishwas Acharya - Web & Security Projects"
 description: "View the web development and cybersecurity projects built by Bishwas Acharya, including a Cyber Crime Complaint System and Password Strength Checker."
 ---
@@ -8,8 +8,8 @@ description: "View the web development and cybersecurity projects built by Bishw
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#0d1117" id="theme-color-meta">
-<title>Projects | Bishwas Acharya - Web & Security Projects</title>
-<meta name="description" content="View the web development and cybersecurity projects built by Bishwas Acharya, including a Cyber Crime Complaint System and Password Strength Checker.">
+<title>{{ site.data.cms_pages.projects.title | escape }}</title>
+<meta name="description" content="{{ site.data.cms_pages.projects.description | escape }}">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://bishwasacharya.com.np/projects.html">
 
@@ -68,68 +68,25 @@ description: "View the web development and cybersecurity projects built by Bishw
 </header>
 
 <main id="main">
-  <section class="page-hero">
-    <div class="container">
-      <div class="breadcrumb"><a href="index.html">Home</a> / Projects</div>
-      <div class="eyebrow">Selected work</div>
-      <h1>Things I have built and <span class="gradient-text">things I am building.</span></h1>
-      <p class="lead">A mix of academic projects, learning utilities and experiments. Filter by category to explore.</p>
-    </div>
-  </section>
+{% include collection-page-hero.html key="projects" label="Projects" %}
 
   <section class="section">
     <div class="container">
       <div class="filters" role="group" aria-label="Filter projects">
-        <button class="filter-btn active" type="button" data-filter="all" aria-pressed="true">All</button>
-        <button class="filter-btn" type="button" data-filter="web" aria-pressed="false">Web</button>
-        <button class="filter-btn" type="button" data-filter="security" aria-pressed="false">Security</button>
+        {% for filter in site.data.cms_pages.projects.filters %}
+        <button class="filter-btn{% if forloop.first %} active{% endif %}" type="button" data-filter="{{ filter.value | escape }}" aria-pressed="{% if forloop.first %}true{% else %}false{% endif %}">{{ filter.label | escape }}</button>
+        {% endfor %}
       </div>
 
       <div class="grid grid-2">
-        <article class="card project-card reveal" data-category="web">
-          <div class="card-kicker">Web application · Academic</div>
-          <h3>Cyber Crime Complaint System</h3>
-          <p>A web platform concept for submitting cyber-crime complaints, tracking status and providing an administrative workflow for handling reports.</p>
-          <div class="tag-row">
-            <span class="tag">HTML</span>
-            <span class="tag">CSS</span>
-            <span class="tag">JavaScript</span>
-            <span class="tag">PHP / MySQL</span>
-          </div>
-          <div class="project-bottom">
-            <span class="project-status">Academic project</span>
-            <a class="btn btn-secondary btn-small" href="contact.html">Ask about it ↗</a>
-          </div>
+        {% assign project_items = site.projects | sort: "order" %}
+        {% for project in project_items %}
+        <article class="card project-card reveal" data-category="{{ project.category | default: 'web' | escape }}">
+          <div class="card-kicker">{{ project.kicker | escape }}</div><h3>{{ project.title | escape }}</h3><p>{{ project.description | escape }}</p>
+          <div class="tag-row">{% for tag in project.tags %}<span class="tag">{{ tag | escape }}</span>{% endfor %}</div>
+          <div class="project-bottom"><span class="project-status">{{ project.status | escape }}</span>{% if project.link_url %}<a class="btn btn-secondary btn-small" href="{{ project.link_url | escape }}" {% if project.link_url contains '://' %}target="_blank" rel="noopener"{% endif %}>{{ project.link_label | default: 'View project ↗' | escape }}</a>{% endif %}</div>
         </article>
-
-        <article class="card project-card reveal" data-category="security">
-          <div class="card-kicker">Security tooling · Learning</div>
-          <h3>Password Strength Checker</h3>
-          <p>A proposed utility that evaluates password quality using length, complexity and common-pattern checks, with clear feedback for users.</p>
-          <div class="tag-row">
-            <span class="tag">Python</span>
-            <span class="tag">Security basics</span>
-          </div>
-          <div class="project-bottom">
-            <span class="project-status">Learning project</span>
-            <a class="btn btn-secondary btn-small" href="contact.html">Ask about it ↗</a>
-          </div>
-        </article>
-
-        <article class="card project-card reveal" data-category="web">
-          <div class="card-kicker">Portfolio · Web</div>
-          <h3>Personal Portfolio Website</h3>
-          <p>A responsive portfolio with dark/light theme, scroll progress, project filtering and accessible navigation — the site you are viewing now.</p>
-          <div class="tag-row">
-            <span class="tag">HTML</span>
-            <span class="tag">CSS</span>
-            <span class="tag">JavaScript</span>
-          </div>
-          <div class="project-bottom">
-            <span class="project-status">Live</span>
-            <a class="btn btn-secondary btn-small" href="index.html">View home ↗</a>
-          </div>
-        </article>
+        {% endfor %}
       </div>
     </div>
   </section>

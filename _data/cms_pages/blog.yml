@@ -1,0 +1,13 @@
+title: "Blog | Bishwas Acharya"
+description: "Technical articles and learning notes by Bishwas Acharya."
+
+hero:
+  eyebrow: "Sharing Knowledge"
+  title: "Technical"
+  highlight: "Articles"
+  description: "Notes, explanations and lessons from my learning."
+
+bottom_section:
+  description: "Want to see a timeline of my technical milestones?"
+  button_label: "View My Learning Journey ↗"
+  button_url: "learning.html"

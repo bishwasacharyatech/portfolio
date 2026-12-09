@@ -1,0 +1,37 @@
+﻿<main id="main">
+  <section class="page-hero">
+    <div class="container">
+      <div class="breadcrumb"><a href="{{ 'index.html' | relative_url }}">Home</a> / Learning</div>
+      <div class="eyebrow">{{ site.data.cms_pages.learning.hero.eyebrow | escape }}</div>
+      <h1>{{ site.data.cms_pages.learning.hero.title | escape }} <span class="gradient-text">{{ site.data.cms_pages.learning.hero.highlight | escape }}</span></h1>
+      <p class="lead">{{ site.data.cms_pages.learning.hero.lead | escape }}</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="timeline reveal">
+        {% for item in site.data.cms_pages.learning.timeline %}
+          <div class="timeline-item">
+            <div class="eyebrow">{{ item.period | escape }}</div>
+            <h3>{{ item.title | escape }}</h3>
+            <p>{{ item.description | escape }}</p>
+          </div>
+        {% endfor %}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-tight">
+    <div class="container">
+      <div class="card reveal cta-row">
+        <div>
+          <div class="eyebrow">{{ site.data.cms_pages.learning.cta.eyebrow | escape }}</div>
+          <h2 class="cta-title">{{ site.data.cms_pages.learning.cta.title | escape }}</h2>
+          <p class="muted cta-text">{{ site.data.cms_pages.learning.cta.description | escape }}</p>
+        </div>
+        <a class="btn btn-primary" href="{{ site.data.cms_pages.learning.cta.button.url | relative_url }}">{{ site.data.cms_pages.learning.cta.button.label | escape }}</a>
+      </div>
+    </div>
+  </section>
+</main>

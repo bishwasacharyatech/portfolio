@@ -8,8 +8,8 @@ description: "Explore the practical IT and cybersecurity labs of Bishwas Acharya
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#0d1117" id="theme-color-meta">
-<title>Practical Labs | Bishwas Acharya - IT & Cybersecurity</title>
-<meta name="description" content="Explore the practical IT and cybersecurity labs of Bishwas Acharya, including Windows/Linux fundamentals, network analysis, and safe computing practices.">
+<title>{{ site.data.cms_pages.labs.title | escape }}</title>
+<meta name="description" content="{{ site.data.cms_pages.labs.description | escape }}">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://bishwasacharya.com.np/labs.html">
 
@@ -54,6 +54,8 @@ description: "Explore the practical IT and cybersecurity labs of Bishwas Acharya
       <a href="about.html">About</a>
       <a href="skills.html">Skills</a>
       <a href="projects.html">Projects</a>
+      <a href="labs.html">Labs</a>
+      <a href="certifications.html">Certificates</a>
       <a href="blog.html">Blog</a>
       <a href="resume.html">Resume</a>
       <a href="contact.html">Contact</a>
@@ -67,65 +69,25 @@ description: "Explore the practical IT and cybersecurity labs of Bishwas Acharya
 </header>
 
 <main id="main">
-  <section class="page-hero">
-    <div class="container">
-      <div class="breadcrumb"><a href="index.html">Home</a> / Labs</div>
-      <div class="eyebrow">Practical Learning</div>
-      <h1>IT & Cybersecurity <span class="gradient-text">Labs</span></h1>
-      <p class="lead">A record of hands-on experiments, troubleshooting practice, and authorized cybersecurity learning.</p>
-    </div>
-  </section>
+{% include collection-page-hero.html key="labs" label="Labs" %}
 
   <section class="section">
     <div class="container">
       <div class="labs-list reveal">
-        <article class="lab-item">
-          <div class="lab-number">01</div>
-          <div class="lab-content">
-            <h3>Windows & Linux Fundamentals</h3>
-            <p>Practice with operating system installation, command lines, file management, and permissions.</p>
-            <div class="tag-row"><span class="tag">Windows</span><span class="tag">Linux</span></div>
-          </div>
-          <span class="lab-status">In Progress</span>
-        </article>
-
-        <article class="lab-item">
-          <div class="lab-number">02</div>
-          <div class="lab-content">
-            <h3>Network Analysis & Troubleshooting</h3>
-            <p>Learn basic packet capture, IP addressing, and network connectivity troubleshooting.</p>
-            <div class="tag-row"><span class="tag">Wireshark</span><span class="tag">IP Addressing</span></div>
-          </div>
-          <span class="lab-status">Planned</span>
-        </article>
-
-        <article class="lab-item">
-          <div class="lab-number">03</div>
-          <div class="lab-content">
-            <h3>Computer Hardware & Maintenance</h3>
-            <p>Studying computer components, software installation, and basic hardware troubleshooting.</p>
-            <div class="tag-row"><span class="tag">Hardware</span><span class="tag">Maintenance</span></div>
-          </div>
-          <span class="lab-status">In Progress</span>
-        </article>
-
-        <article class="lab-item">
-          <div class="lab-number">04</div>
-          <div class="lab-content">
-            <h3>Safe Computing & Security Basics</h3>
-            <p>Learning introductory security concepts, password safety, and safe browsing practices.</p>
-            <div class="tag-row"><span class="tag">Cybersecurity</span><span class="tag">Safe Computing</span></div>
-          </div>
-          <span class="lab-status">In Progress</span>
-        </article>
+        {% assign lab_items = site.labs | sort: "order" %}
+        {% for lab in lab_items %}
+        <article class="lab-item"><div class="lab-number">{{ forloop.index | prepend: '0' }}</div>
+          <div class="lab-content"><h3>{{ lab.title | escape }}</h3><p>{{ lab.description | escape }}</p><div class="tag-row">{% for tool in lab.tools %}<span class="tag">{{ tool | escape }}</span>{% endfor %}</div></div>
+          <span class="lab-status">{{ lab.status | escape }}</span></article>
+        {% endfor %}
       </div>
       <p class="note" style="text-align: center; margin-top: 30px;">
-        These are learning topics. Publish evidence only after performing the experiment and documenting its results.
+        {{ site.data.cms_pages.labs.note | escape }}
       </p>
       
       <!-- Learning Link -->
       <div style="text-align: center; margin-top: 40px;">
-        <a class="btn btn-primary" href="learning.html">See my full Learning Journey ↗</a>
+        <a class="btn btn-primary" href="{{ site.data.cms_pages.labs.button.url | escape }}">{{ site.data.cms_pages.labs.button.label | escape }}</a>
       </div>
       
     </div>

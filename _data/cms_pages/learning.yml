@@ -1,0 +1,37 @@
+﻿title: "Learning | Bishwas Acharya"
+description: "Learning journey of Bishwas Acharya — IT support, networking and cybersecurity milestones."
+
+hero:
+  eyebrow: "Learning journey"
+  title: "Always"
+  highlight: "learning something new."
+  lead: "A timeline of the concepts, labs and projects I am working through on the path toward IT support and cybersecurity."
+
+timeline:
+  - period: "Present"
+    title: "Windows, Linux & Networking Foundations"
+    description: "Building daily comfort with operating systems, IP addressing, and core networking concepts. Practising in safe, authorized lab environments only."
+
+  - period: "Ongoing"
+    title: "IT Support Skills"
+    description: "Studying computer hardware, software installation, troubleshooting, and help desk practices."
+
+  - period: "Recent"
+    title: "Cybersecurity Essentials"
+    description: "Completed an introductory cybersecurity learning program (OPMAHATO) and studying safe-computing practices."
+
+  - period: "Recent"
+    title: "Personal Portfolio Website"
+    description: "Built this responsive portfolio with theme switching, scroll progress, and accessible navigation."
+
+  - period: "Foundation"
+    title: "BCA — Bachelor of Computer Applications"
+    description: "Studying at Kabhre Multiple Campus, covering programming, databases, operating systems, and networking."
+
+cta:
+  eyebrow: "Currently learning"
+  title: "Want to learn together?"
+  description: "I am always open to study groups, lab partners and conversations about IT and cybersecurity."
+  button:
+    label: "Say hello ↗"
+    url: "contact.html"

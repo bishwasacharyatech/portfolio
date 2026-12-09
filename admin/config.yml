@@ -24,34 +24,39 @@ collections:
       - { label: "Featured Image", name: "image", widget: "image", required: false }
       - { label: "Body", name: "body", widget: "markdown" }
 
-  # 2. Projects
   - name: "projects"
     label: "Projects"
     folder: "_projects"
     create: true
+    delete: true
     slug: "{{slug}}"
+    sortable_fields: ["order", "title"]
     fields:
       - { label: "Title", name: "title", widget: "string" }
-      - { label: "Kicker / Category", name: "kicker", widget: "string", default: "Web & Security" }
+      - { label: "Kicker", name: "kicker", widget: "string" }
       - { label: "Summary", name: "description", widget: "text" }
-      - { label: "Tech Stack (comma separated)", name: "tags", widget: "list" }
+      - { label: "Filter Category", name: "category", widget: "select", options: ["web", "security"] }
+      - { label: "Tech Stack", name: "tags", widget: "list" }
+      - { label: "Status", name: "status", widget: "string" }
+      - { label: "Link Label", name: "link_label", widget: "string", required: false }
+      - { label: "Link URL", name: "link_url", widget: "string", required: false }
       - { label: "GitHub URL", name: "github", widget: "string", required: false }
       - { label: "Live Demo URL", name: "demo", widget: "string", required: false }
       - { label: "Order", name: "order", widget: "number", default: 1 }
       - { label: "Details", name: "body", widget: "markdown", required: false }
 
-  # 3. Labs
   - name: "labs"
     label: "Labs"
     folder: "_labs"
     create: true
+    delete: true
     slug: "{{slug}}"
+    sortable_fields: ["order", "title"]
     fields:
       - { label: "Lab Title", name: "title", widget: "string" }
-      - { label: "Platform / Environment", name: "platform", widget: "string", default: "Kali Linux / VirtualBox" }
       - { label: "Summary", name: "description", widget: "text" }
       - { label: "Tools Used", name: "tools", widget: "list" }
-      - { label: "Repository / Writeup Link", name: "link", widget: "string", required: false }
+      - { label: "Status", name: "status", widget: "select", options: ["Planned", "In Progress", "Completed"] }
       - { label: "Order", name: "order", widget: "number", default: 1 }
       - { label: "Lab Notes", name: "body", widget: "markdown", required: false }
 
@@ -73,46 +78,467 @@ collections:
       - { label: "Featured on Home", name: "featured", widget: "boolean", default: true }
       - { label: "Order", name: "order", widget: "number", default: 1 }
 
-  # 5. Static Page Data (Home, Skills, About, Contact)
-  - name: "pages"
-    label: "Site Pages & Skills"
+  - name: "site_pages"
+    label: "Website Pages"
     files:
-      - label: "Home Page"
-        name: "home"
-        file: "_data/home.yml"
+      - label: "Home"
+        name: "index"
+        file: "_data/cms_pages/index.yml"
         fields:
-          - { label: "Eyebrow", name: "eyebrow", widget: "string" }
-          - { label: "Hero Headline", name: "headline", widget: "string" }
-          - { label: "Hero Lead Paragraph", name: "lead", widget: "text" }
-          - { label: "Status Badge", name: "status", widget: "string" }
-          - label: "Focus Areas (3 Cards)"
-            name: "focus_areas"
+          - { label: "SEO Title", name: "title", widget: "string" }
+          - { label: "SEO Description", name: "description", widget: "text" }
+
+          - label: "Hero Section"
+            name: "hero"
+            widget: "object"
+            fields:
+              - { label: "Eyebrow", name: "eyebrow", widget: "string" }
+              - { label: "Greeting", name: "greeting", widget: "string" }
+              - { label: "Name", name: "name", widget: "string" }
+              - { label: "Tagline", name: "tagline", widget: "string" }
+              - { label: "Introduction", name: "description", widget: "text" }
+              - label: "Primary Button"
+                name: "primary_button"
+                widget: "object"
+                fields:
+                  - { label: "Text", name: "label", widget: "string" }
+                  - { label: "URL", name: "url", widget: "string" }
+              - label: "Secondary Button"
+                name: "secondary_button"
+                widget: "object"
+                fields:
+                  - { label: "Text", name: "label", widget: "string" }
+                  - { label: "URL", name: "url", widget: "string" }
+              - { label: "Availability Status", name: "status", widget: "string" }
+              - { label: "Location", name: "location", widget: "string" }
+              - { label: "Education Label", name: "education", widget: "string" }
+              - { label: "Profile Photo Path", name: "photo", widget: "string" }
+              - { label: "Photo Alt Text", name: "photo_alt", widget: "string" }
+              - { label: "Photo Caption", name: "photo_caption", widget: "string" }
+
+          - label: "Focus Section"
+            name: "focus"
+            widget: "object"
+            fields:
+              - { label: "Eyebrow", name: "eyebrow", widget: "string" }
+              - { label: "Heading", name: "title", widget: "string" }
+              - { label: "Highlighted Heading", name: "highlight", widget: "string" }
+              - { label: "Description", name: "description", widget: "text" }
+              - label: "Focus Cards"
+                name: "items"
+                widget: "list"
+                fields:
+                  - { label: "Icon", name: "icon", widget: "string" }
+                  - { label: "Kicker", name: "kicker", widget: "string" }
+                  - { label: "Title", name: "title", widget: "string" }
+                  - { label: "Description", name: "description", widget: "text" }
+
+          - label: "Certificates Section"
+            name: "certificates"
+            widget: "object"
+            fields:
+              - { label: "Eyebrow", name: "eyebrow", widget: "string" }
+              - { label: "Heading", name: "title", widget: "string" }
+              - { label: "Highlighted Heading", name: "highlight", widget: "string" }
+              - label: "All Certificates Button"
+                name: "button"
+                widget: "object"
+                fields:
+                  - { label: "Text", name: "label", widget: "string" }
+                  - { label: "URL", name: "url", widget: "string" }
+              - label: "Homepage Certificate Cards"
+                name: "items"
+                widget: "list"
+                fields:
+                  - { label: "Icon", name: "icon", widget: "string" }
+                  - { label: "Certificate Type", name: "type", widget: "string" }
+                  - { label: "Title", name: "title", widget: "string" }
+                  - { label: "Issuer", name: "issuer", widget: "text" }
+                  - { label: "Certificate File Path", name: "file", widget: "string" }
+                  - { label: "View Button Text", name: "view_label", widget: "string" }
+                  - { label: "Details Button Text", name: "details_label", widget: "string" }
+                  - { label: "Details URL", name: "details_url", widget: "string" }
+
+          - label: "Contact Section"
+            name: "contact"
+            widget: "object"
+            fields:
+              - { label: "Eyebrow", name: "eyebrow", widget: "string" }
+              - { label: "Heading", name: "title", widget: "string" }
+              - { label: "Description", name: "description", widget: "text" }
+              - label: "Button"
+                name: "button"
+                widget: "object"
+                fields:
+                  - { label: "Text", name: "label", widget: "string" }
+                  - { label: "URL", name: "url", widget: "string" }
+      - label: "About"
+        name: "about"
+        file: "_data/cms_pages/about.yml"
+        fields:
+          - { label: "SEO Title", name: "title", widget: "string" }
+          - { label: "SEO Description", name: "description", widget: "text" }
+
+          - label: "Hero Section"
+            name: "hero"
+            widget: "object"
+            fields:
+              - { label: "Small Heading", name: "eyebrow", widget: "string" }
+              - { label: "Main Heading", name: "title", widget: "string" }
+              - { label: "Highlighted Heading", name: "highlight", widget: "string" }
+              - { label: "Introduction", name: "lead", widget: "text" }
+
+          - label: "Biography"
+            name: "biography"
+            widget: "object"
+            fields:
+              - { label: "Small Heading", name: "eyebrow", widget: "string" }
+              - { label: "Heading", name: "title", widget: "string" }
+              - { label: "Highlighted Heading", name: "highlight", widget: "string" }
+              - label: "Paragraphs"
+                name: "paragraphs"
+                widget: "list"
+                field: { label: "Paragraph", name: "paragraph", widget: "text" }
+
+          - label: "Quick Facts"
+            name: "quick_facts"
+            widget: "object"
+            fields:
+              - { label: "Section Heading", name: "eyebrow", widget: "string" }
+              - label: "Fact Items"
+                name: "items"
+                widget: "list"
+                fields:
+                  - { label: "Label", name: "label", widget: "string" }
+                  - { label: "Value", name: "value", widget: "string" }
+
+          - label: "Buttons"
+            name: "buttons"
             widget: "list"
             fields:
-              - { label: "Icon", name: "icon", widget: "string" }
-              - { label: "Kicker", name: "kicker", widget: "string" }
+              - { label: "Button Text", name: "label", widget: "string" }
+              - { label: "Destination URL", name: "url", widget: "string" }
+              - { label: "Button Style", name: "style", widget: "select", options: ["primary", "secondary"] }
+
+          - label: "How I Work Section"
+            name: "process"
+            widget: "object"
+            fields:
+              - { label: "Small Heading", name: "eyebrow", widget: "string" }
+              - { label: "Heading", name: "title", widget: "string" }
+              - { label: "Highlighted Heading", name: "highlight", widget: "string" }
+              - { label: "Description", name: "description", widget: "text" }
+              - label: "Process Steps"
+                name: "steps"
+                widget: "list"
+                fields:
+                  - { label: "Number", name: "number", widget: "string" }
+                  - { label: "Step Title", name: "title", widget: "string" }
+                  - { label: "Step Description", name: "description", widget: "text" }
+      - label: "Skills"
+        name: "skills"
+        file: "_data/cms_pages/skills.yml"
+        fields:
+          - { label: "SEO Title", name: "title", widget: "string" }
+          - { label: "SEO Description", name: "description", widget: "text" }
+
+          - label: "Hero Section"
+            name: "hero"
+            widget: "object"
+            fields:
+              - { label: "Small Heading", name: "eyebrow", widget: "string" }
+              - { label: "Main Heading", name: "title", widget: "string" }
+              - { label: "Highlighted Heading", name: "highlight", widget: "string" }
+              - { label: "Introduction", name: "lead", widget: "text" }
+
+          - label: "Skill Groups"
+            name: "groups"
+            widget: "list"
+            fields:
+              - { label: "Number", name: "number", widget: "string" }
+              - { label: "Group Name", name: "title", widget: "string" }
+              - label: "Skills"
+                name: "skills"
+                widget: "list"
+                fields:
+                  - { label: "Skill Name", name: "name", widget: "string" }
+                  - { label: "Skill Details", name: "detail", widget: "string" }
+
+          - label: "Call to Action"
+            name: "cta"
+            widget: "object"
+            fields:
+              - { label: "Small Heading", name: "eyebrow", widget: "string" }
+              - { label: "Heading", name: "title", widget: "string" }
+              - { label: "Description", name: "description", widget: "text" }
+              - label: "Buttons"
+                name: "buttons"
+                widget: "list"
+                fields:
+                  - { label: "Button Text", name: "label", widget: "string" }
+                  - { label: "Destination URL", name: "url", widget: "string" }
+                  - { label: "Button Style", name: "style", widget: "select", options: ["primary", "secondary"] }
+      - label: "Learning"
+        name: "learning"
+        file: "_data/cms_pages/learning.yml"
+        fields:
+          - { label: "SEO Title", name: "title", widget: "string" }
+          - { label: "SEO Description", name: "description", widget: "text" }
+
+          - label: "Hero Section"
+            name: "hero"
+            widget: "object"
+            fields:
+              - { label: "Small Heading", name: "eyebrow", widget: "string" }
+              - { label: "Main Heading", name: "title", widget: "string" }
+              - { label: "Highlighted Heading", name: "highlight", widget: "string" }
+              - { label: "Introduction", name: "lead", widget: "text" }
+
+          - label: "Timeline Entries"
+            name: "timeline"
+            widget: "list"
+            fields:
+              - { label: "Period", name: "period", widget: "string" }
               - { label: "Title", name: "title", widget: "string" }
               - { label: "Description", name: "description", widget: "text" }
 
-      - label: "Skills"
-        name: "skills"
-        file: "_data/skills.yml"
+          - label: "Call to Action"
+            name: "cta"
+            widget: "object"
+            fields:
+              - { label: "Small Heading", name: "eyebrow", widget: "string" }
+              - { label: "Heading", name: "title", widget: "string" }
+              - { label: "Description", name: "description", widget: "text" }
+              - label: "Button"
+                name: "button"
+                widget: "object"
+                fields:
+                  - { label: "Button Text", name: "label", widget: "string" }
+                  - { label: "Destination URL", name: "url", widget: "string" }
+      - label: "Resume"
+        name: "resume"
+        file: "_data/cms_pages/resume.yml"
         fields:
-          - label: "Skill Categories"
-            name: "categories"
+          - { label: "SEO Title", name: "title", widget: "string" }
+          - { label: "SEO Description", name: "description", widget: "text" }
+
+          - label: "Page Header"
+            name: "hero"
+            widget: "object"
+            fields:
+              - { label: "Eyebrow", name: "eyebrow", widget: "string" }
+              - { label: "Heading", name: "title", widget: "string" }
+              - { label: "Highlighted Heading", name: "highlight", widget: "string" }
+              - { label: "Description", name: "description", widget: "text" }
+
+          - label: "Profile"
+            name: "profile"
+            widget: "object"
+            fields:
+              - { label: "Name", name: "name", widget: "string" }
+              - { label: "Professional Headline", name: "headline", widget: "string" }
+              - label: "Contact Details"
+                name: "contacts"
+                widget: "list"
+                fields:
+                  - { label: "Label", name: "label", widget: "string" }
+                  - { label: "Displayed Value", name: "value", widget: "string" }
+                  - { label: "Link URL (optional)", name: "url", widget: "string", required: false }
+
+          - label: "Career Objective"
+            name: "objective"
+            widget: "object"
+            fields:
+              - { label: "Heading", name: "heading", widget: "string" }
+              - { label: "Description", name: "description", widget: "text" }
+
+          - label: "Education"
+            name: "education"
+            widget: "object"
+            fields:
+              - { label: "Section Heading", name: "heading", widget: "string" }
+              - label: "Education Entries"
+                name: "items"
+                widget: "list"
+                fields:
+                  - { label: "Qualification", name: "title", widget: "string" }
+                  - { label: "Institution", name: "institution", widget: "string" }
+                  - { label: "Period / Status", name: "period", widget: "string" }
+
+          - label: "Technical Knowledge"
+            name: "technical_knowledge"
+            widget: "object"
+            fields:
+              - { label: "Section Heading", name: "heading", widget: "string" }
+              - label: "Knowledge Areas"
+                name: "items"
+                widget: "list"
+                fields:
+                  - { label: "Category", name: "category", widget: "string" }
+                  - { label: "Description", name: "description", widget: "text" }
+
+          - label: "Training & Participation"
+            name: "training"
+            widget: "object"
+            fields:
+              - { label: "Section Heading", name: "heading", widget: "string" }
+              - label: "Training Entries"
+                name: "items"
+                widget: "list"
+                fields:
+                  - { label: "Training Title", name: "title", widget: "string" }
+                  - { label: "Provider", name: "provider", widget: "string" }
+                  - { label: "Date", name: "period", widget: "string" }
+                  - { label: "Duration", name: "duration", widget: "string" }
+                  - { label: "Details", name: "points", widget: "list" }
+                  - { label: "Verification URL", name: "verification_url", widget: "string", required: false }
+
+          - label: "Practical Learning"
+            name: "practical_learning"
+            widget: "object"
+            fields:
+              - { label: "Section Heading", name: "heading", widget: "string" }
+              - { label: "Learning Activities", name: "items", widget: "list" }
+
+          - label: "Personal Strengths"
+            name: "strengths"
+            widget: "object"
+            fields:
+              - { label: "Section Heading", name: "heading", widget: "string" }
+              - { label: "Strengths", name: "items", widget: "list" }
+
+          - label: "Career Interests"
+            name: "career_interests"
+            widget: "object"
+            fields:
+              - { label: "Section Heading", name: "heading", widget: "string" }
+              - { label: "Interests", name: "items", widget: "list" }
+
+          - label: "PDF Download"
+            name: "download"
+            widget: "object"
+            fields:
+              - { label: "Button Text", name: "label", widget: "string" }
+              - { label: "PDF File Path", name: "file", widget: "string" }
+      - label: "Projects Page"
+        name: "projects_page"
+        file: "_data/cms_pages/projects.yml"
+        fields:
+          - { label: "SEO Title", name: "title", widget: "string" }
+          - { label: "SEO Description", name: "description", widget: "text" }
+          - label: "Page Header"
+            name: "hero"
+            widget: "object"
+            fields:
+              - { label: "Eyebrow", name: "eyebrow", widget: "string" }
+              - { label: "Heading", name: "title", widget: "string" }
+              - { label: "Highlighted Heading", name: "highlight", widget: "string" }
+              - { label: "Description", name: "description", widget: "text" }
+          - label: "Project Filters"
+            name: "filters"
             widget: "list"
             fields:
-              - { label: "Category Title", name: "title", widget: "string" }
-              - { label: "Skills List", name: "items", widget: "list" }
+              - { label: "Filter Label", name: "label", widget: "string" }
+              - { label: "Filter Value", name: "value", widget: "string" }
 
-      - label: "About & Contact"
-        name: "about"
-        file: "_data/about.yml"
+      - label: "Labs Page"
+        name: "labs_page"
+        file: "_data/cms_pages/labs.yml"
         fields:
-          - { label: "Bio Summary", name: "bio", widget: "markdown" }
-          - { label: "Education", name: "education", widget: "string" }
-          - { label: "Location", name: "location", widget: "string" }
-          - { label: "Email", name: "email", widget: "string" }
-          - { label: "Phone", name: "phone", widget: "string" }
-          - { label: "GitHub URL", name: "github", widget: "string" }
-          - { label: "LinkedIn URL", name: "linkedin", widget: "string" }
+          - { label: "SEO Title", name: "title", widget: "string" }
+          - { label: "SEO Description", name: "description", widget: "text" }
+          - label: "Page Header"
+            name: "hero"
+            widget: "object"
+            fields:
+              - { label: "Eyebrow", name: "eyebrow", widget: "string" }
+              - { label: "Heading", name: "title", widget: "string" }
+              - { label: "Highlighted Heading", name: "highlight", widget: "string" }
+              - { label: "Description", name: "description", widget: "text" }
+          - { label: "Learning Note", name: "note", widget: "text" }
+          - label: "Learning Journey Button"
+            name: "button"
+            widget: "object"
+            fields:
+              - { label: "Button Label", name: "label", widget: "string" }
+              - { label: "Button URL", name: "url", widget: "string" }
+
+      - label: "Certificates Page"
+        name: "certifications_page"
+        file: "_data/cms_pages/certifications.yml"
+        fields:
+          - { label: "SEO Title", name: "title", widget: "string" }
+          - { label: "SEO Description", name: "description", widget: "text" }
+          - label: "Page Header"
+            name: "hero"
+            widget: "object"
+            fields:
+              - { label: "Eyebrow", name: "eyebrow", widget: "string" }
+              - { label: "Heading", name: "title", widget: "string" }
+              - { label: "Highlighted Heading", name: "highlight", widget: "string" }
+              - { label: "Description", name: "description", widget: "text" }
+
+      - label: "Blog Page"
+        name: "blog_page"
+        file: "_data/cms_pages/blog.yml"
+        fields:
+          - { label: "SEO Title", name: "title", widget: "string" }
+          - { label: "SEO Description", name: "description", widget: "text" }
+          - label: "Page Header"
+            name: "hero"
+            widget: "object"
+            fields:
+              - { label: "Eyebrow", name: "eyebrow", widget: "string" }
+              - { label: "Heading", name: "title", widget: "string" }
+              - { label: "Highlighted Heading", name: "highlight", widget: "string" }
+              - { label: "Description", name: "description", widget: "text" }
+          - label: "Bottom Section"
+            name: "bottom_section"
+            widget: "object"
+            fields:
+              - { label: "Description", name: "description", widget: "string" }
+              - { label: "Button Label", name: "button_label", widget: "string" }
+              - { label: "Button URL", name: "button_url", widget: "string" }
+      - label: "Contact"
+        name: "contact"
+        file: "_data/cms_pages/contact.yml"
+        fields:
+          - { label: "SEO Title", name: "title", widget: "string" }
+          - { label: "SEO Description", name: "description", widget: "text" }
+
+          - label: "Page Header"
+            name: "hero"
+            widget: "object"
+            fields:
+              - { label: "Eyebrow", name: "eyebrow", widget: "string" }
+              - { label: "Heading", name: "title", widget: "string" }
+              - { label: "Highlighted Heading", name: "highlight", widget: "string" }
+              - { label: "Description", name: "description", widget: "text" }
+
+          - label: "Direct Contact Section"
+            name: "direct_contact"
+            widget: "object"
+            fields:
+              - { label: "Eyebrow", name: "eyebrow", widget: "string" }
+              - { label: "Heading", name: "title", widget: "string" }
+              - label: "Contact Details"
+                name: "items"
+                widget: "list"
+                fields:
+                  - { label: "Icon", name: "icon", widget: "string" }
+                  - { label: "Label", name: "label", widget: "string" }
+                  - { label: "Displayed Value", name: "value", widget: "string" }
+              - { label: "Contact Note", name: "note", widget: "text" }
+
+          - label: "Message Form"
+            name: "message_form"
+            widget: "object"
+            fields:
+              - { label: "Eyebrow", name: "eyebrow", widget: "string" }
+              - { label: "Heading", name: "title", widget: "string" }
+              - { label: "Name Field Label", name: "name_label", widget: "string" }
+              - { label: "Email Field Label", name: "email_label", widget: "string" }
+              - { label: "Message Field Label", name: "message_label", widget: "string" }
+              - { label: "Message Placeholder", name: "message_placeholder", widget: "string" }
+              - { label: "Submit Button Text", name: "button_label", widget: "string" }
+              - { label: "Form Note", name: "note", widget: "text" }

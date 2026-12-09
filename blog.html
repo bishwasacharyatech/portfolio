@@ -7,9 +7,9 @@ description: "Technical Articles and learning notes by Bishwas Acharya."
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="Technical Articles and learning notes by Bishwas Acharya.">
+<meta name="description" content="{{ site.data.cms_pages.blog.description | escape }}">
 <meta name="theme-color" content="#0d1117" id="theme-color-meta">
-<title>Blog | Bishwas Acharya</title>
+<title>{{ site.data.cms_pages.blog.title | escape }}</title>
 
 {% include social-meta.html %}
 
@@ -52,6 +52,8 @@ description: "Technical Articles and learning notes by Bishwas Acharya."
       <a href="about.html">About</a>
       <a href="skills.html">Skills</a>
       <a href="projects.html">Projects</a>
+      <a href="labs.html">Labs</a>
+      <a href="certifications.html">Certificates</a>
       <a href="blog.html">Blog</a>
       <a href="resume.html">Resume</a>
       <a href="contact.html">Contact</a>
@@ -65,14 +67,7 @@ description: "Technical Articles and learning notes by Bishwas Acharya."
 </header>
 
 <main id="main">
-  <section class="page-hero">
-    <div class="container">
-      <div class="breadcrumb"><a href="index.html">Home</a> / Blog</div>
-      <div class="eyebrow">Sharing Knowledge</div>
-      <h1>Technical <span class="gradient-text">Articles</span></h1>
-      <p class="lead">Notes, explanations and lessons from my learning.</p>
-    </div>
-  </section>
+{% include collection-page-hero.html key="blog" label="Blog" %}
 
   <section class="section">
     <div class="container">
@@ -81,12 +76,12 @@ description: "Technical Articles and learning notes by Bishwas Acharya."
         <!-- This Jekyll loop automatically pulls in your Markdown posts -->
         {% for post in site.posts %}
         <article class="card project-card reveal">
-          <div class="card-kicker">Blog Post</div>
-          <h3>{{ post.title }}</h3>
-          <p>{{ post.description }}</p>
+          <div class="card-kicker">{{ post.category | default: "Technology" | escape }}</div>
+          <h3>{{ post.title | escape }}</h3>
+          <p>{{ post.description | escape }}</p>
           <div class="project-bottom">
-            <span class="project-status">{{ post.date | date: "%b %d, %Y" }}</span>
-            <a class="btn btn-primary btn-small" href="{{ post.url }}">Read Article ↗</a>
+            <span class="project-status">{{ post.date | date: "%b %d, %Y" }} &middot; {{ post.read_time | default: "Read article" | escape }}</span>
+            <a class="btn btn-primary btn-small" href="{{ post.url }}">Read Article &#8599;</a>
           </div>
         </article>
         {% endfor %}
@@ -95,8 +90,8 @@ description: "Technical Articles and learning notes by Bishwas Acharya."
       
       <!-- Link to Learning Page -->
       <div style="text-align: center; margin-top: 50px;">
-        <p class="muted">Want to see a timeline of my technical milestones?</p>
-        <a class="btn btn-secondary" href="learning.html">View My Learning Journey ↗</a>
+        <p class="muted">{{ site.data.cms_pages.blog.bottom_section.description | escape }}</p>
+        <a class="btn btn-secondary" href="{{ site.data.cms_pages.blog.bottom_section.button_url | escape }}">{{ site.data.cms_pages.blog.bottom_section.button_label | escape }}</a>
       </div>
 
     </div>

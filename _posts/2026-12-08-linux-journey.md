@@ -3,8 +3,9 @@ layout: post
 title: "My Linux Journey: Exploring Ubuntu, Fedora, Linux Mint and Kali Linux"
 description: "My hands-on Linux learning journey through Ubuntu, Fedora, Linux Mint, Kali Linux, dual booting, Live USBs and virtual machines."
 date: 2026-12-08
+category: "Linux & Operating Systems"
+read_time: "5 min read"
 ---
-
 My interest in IT Support and cybersecurity gradually pushed me to explore something beyond the operating system I was already familiar with: Linux.
 
 I wanted to understand how different operating systems work, become more comfortable with Linux environments and explore tools that are commonly used in IT and cybersecurity. Instead of sticking with one distribution, I experimented with several Linux distributions over time.

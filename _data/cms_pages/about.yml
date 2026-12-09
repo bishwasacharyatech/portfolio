@@ -1,0 +1,57 @@
+﻿title: "About Bishwas Acharya | BCA Student in Kavrepalanchok, Nepal"
+description: "Learn more about Bishwas Acharya, a BCA student at Kabhre Multiple Campus seeking an IT Support or Cybersecurity internship. Discover his background, career goals, and technical learning journey."
+
+hero:
+  eyebrow: "About me"
+  title: "Curious about systems,"
+  highlight: "ready to support."
+  lead: "I am a BCA student from Kavrepalanchok, Nepal, building a practical foundation in IT support, networking, operating systems, and cybersecurity."
+
+biography:
+  eyebrow: "Who I am"
+  title: "Learning by"
+  highlight: "doing."
+  paragraphs:
+    - "My interest in technology started with a simple question: how do computer systems actually work, and how do we keep them safe? That curiosity led me to pursue a Bachelor of Computer Applications (BCA) at Kabhre Multiple Campus."
+    - "I am currently seeking an entry-level IT Support / Help Desk or Cybersecurity Internship to develop practical experience in troubleshooting, computer maintenance, operating systems, networking, and security. I am building foundational IT and cybersecurity knowledge through academic study and independent learning."
+    - "I am ready to learn, follow instructions, and contribute to a technical team. My long-term goal is to grow into a security-focused IT role while continuing to build my practical skills."
+
+quick_facts:
+  eyebrow: "Quick facts"
+  items:
+    - label: "Name"
+      value: "Bishwas Acharya"
+    - label: "Location"
+      value: "Kavrepalanchok, Nepal"
+    - label: "Education"
+      value: "BCA at Kabhre Multiple Campus"
+    - label: "Career Goal"
+      value: "IT Support / Cybersecurity"
+    - label: "Learning"
+      value: "Windows · Linux · Networking"
+    - label: "Email"
+      value: "bishwasacharya.tech@gmail.com"
+
+buttons:
+  - label: "Contact me ↗"
+    url: "contact.html"
+    style: "primary"
+  - label: "View Resume"
+    url: "resume.html"
+    style: "secondary"
+
+process:
+  eyebrow: "How I work"
+  title: "A simple"
+  highlight: "process."
+  description: "Learn the fundamentals, practice in real environments, document the outcome, then repeat."
+  steps:
+    - number: "01"
+      title: "Learn"
+      description: "Study core concepts in operating systems, networking and security before touching tools."
+    - number: "02"
+      title: "Practice"
+      description: "Apply what I learn through small labs, projects and safe, ethical testing environments."
+    - number: "03"
+      title: "Document"
+      description: "Write down what worked, what failed and what I would do differently next time."

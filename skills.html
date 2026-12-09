@@ -8,8 +8,8 @@ description: "Explore the technical skills of Bishwas Acharya, including Operati
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#0d1117" id="theme-color-meta">
-<title>Technical Skills | Bishwas Acharya - IT Support, Networking & Cybersecurity</title>
-<meta name="description" content="Explore the technical skills of Bishwas Acharya, including Operating Systems (Windows, Linux), Networking (IP addressing), IT Support, Cybersecurity, and Programming (Python, Java, JavaScript).">
+<title>{{ site.data.cms_pages.skills.title | escape }}</title>
+<meta name="description" content="{{ site.data.cms_pages.skills.description | escape }}">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://bishwasacharya.com.np/skills.html">
 
@@ -54,6 +54,8 @@ description: "Explore the technical skills of Bishwas Acharya, including Operati
       <a href="about.html">About</a>
       <a href="skills.html">Skills</a>
       <a href="projects.html">Projects</a>
+      <a href="labs.html">Labs</a>
+      <a href="certifications.html">Certificates</a>
       <a href="blog.html">Blog</a>
       <a href="resume.html">Resume</a>
       <a href="contact.html">Contact</a>
@@ -66,79 +68,7 @@ description: "Explore the technical skills of Bishwas Acharya, including Operati
   </div>
 </header>
 
-<main id="main">
-
-  <section class="page-hero">
-    <div class="container">
-      <div class="breadcrumb"><a href="index.html">Home</a> / Skills</div>
-      <div class="eyebrow">Technical Knowledge</div>
-      <h1>Tools and concepts I am <span class="gradient-text">building on.</span></h1>
-      <p class="lead">A growing set of technical foundations across systems, networks, support, security, and software development.</p>
-    </div>
-  </section>
-
-  <section class="section">
-    <div class="container">
-
-      <div class="skill-group reveal">
-        <h3>Operating Systems <span class="mono muted">01</span></h3>
-        <div class="skill-list">
-          <span class="skill-chip">Windows<small>basic administration</small></span>
-          <span class="skill-chip">Linux<small>command line · permissions</small></span>
-          <span class="skill-chip">Computer Fundamentals<small>operations · file management</small></span>
-        </div>
-      </div>
-
-      <div class="skill-group reveal">
-        <h3>Networking <span class="mono muted">02</span></h3>
-        <div class="skill-list">
-          <span class="skill-chip">IP Addressing<small>IPv4 · subnets</small></span>
-          <span class="skill-chip">Network Fundamentals<small>protocols · communication</small></span>
-          <span class="skill-chip">Troubleshooting<small>connectivity · diagnostics</small></span>
-        </div>
-      </div>
-
-      <div class="skill-group reveal">
-        <h3>IT Support & Cybersecurity <span class="mono muted">03</span></h3>
-        <div class="skill-list">
-          <span class="skill-chip">Help Desk Support<small>ticketing · user assistance</small></span>
-          <span class="skill-chip">Computer Maintenance<small>hardware · software</small></span>
-          <span class="skill-chip">Safe Computing<small>security basics · best practices</small></span>
-          <span class="skill-chip">Cybersecurity Fundamentals<small>introductory concepts</small></span>
-        </div>
-      </div>
-
-      <div class="skill-group reveal">
-        <h3>Programming & Web <span class="mono muted">04</span></h3>
-        <div class="skill-list">
-          <span class="skill-chip">Python<small>scripting · automation</small></span>
-          <span class="skill-chip">Java<small>object-oriented basics</small></span>
-          <span class="skill-chip">JavaScript<small>basic interactivity</small></span>
-          <span class="skill-chip">HTML &amp; CSS<small>structure · styling</small></span>
-          <span class="skill-chip">AI Prompt Engineering<small>NAVT Certified · ethical AI</small></span>
-        </div>
-      </div>
-
-    </div>
-  </section>
-
-  <section class="section section-tight">
-    <div class="container">
-      <div class="card reveal cta-row">
-        <div>
-          <div class="eyebrow">Next step</div>
-          <h2 class="cta-title">Want to see how I learned these skills?</h2>
-          <p class="muted cta-text">Take a look at my practical learning labs, the projects I am building, and my learning timeline.</p>
-        </div>
-        <div style="display: flex; gap: 12px; flex-wrap: wrap;">
-          <a class="btn btn-primary" href="labs.html">View Labs ↗</a>
-          <a class="btn btn-secondary" href="learning.html">My Timeline</a>
-        </div>
-      </div>
-    </div>
-  </section>
-
-</main>
+{% include skills-page-content.html %}
 
 <footer class="site-footer">
   <div class="container footer-inner">
