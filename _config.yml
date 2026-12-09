@@ -14,3 +14,10 @@ exclude:
   - Gemfile.lock
   - node_modules
   - vendor
+
+  defaults:
+  - scope:
+      path: "_posts"
+      type: "posts"
+    values:
+      layout: "post"
