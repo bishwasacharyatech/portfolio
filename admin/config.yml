@@ -5,6 +5,17 @@ backend:
   identity_url: https://auth.decapbridge.com/sites/d2cb61ff-79b0-4c2b-a76d-cbd3c7000eed
   gateway_url: https://gateway.decapbridge.com
 
+  commit_messages:
+    create: Create {{collection}} “{{slug}}” - {{author-name}} <{{author-login}}> via DecapBridge
+    update: Update {{collection}} “{{slug}}” - {{author-name}} <{{author-login}}> via DecapBridge
+    delete: Delete {{collection}} “{{slug}}” - {{author-name}} <{{author-login}}> via DecapBridge
+    uploadMedia: Upload “{{path}}” - {{author-name}} <{{author-login}}> via DecapBridge
+    deleteMedia: Delete “{{path}}” - {{author-name}} <{{author-login}}> via DecapBridge
+    openAuthoring: Message {{message}} - {{author-name}} <{{author-login}}> via DecapBridge
+
+logo_url: https://decapbridge.com/decapcms-with-bridge.svg
+site_url: https://bishwasacharya.com.np
+
 media_folder: "assets/images/uploads"
 public_folder: "/assets/images/uploads"
 
@@ -16,12 +27,10 @@ collections:
     create: true
     slug: "{{year}}-{{month}}-{{day}}-{{slug}}"
     fields:
+      - { label: "Layout", name: "layout", widget: "hidden", default: "post" }
       - { label: "Title", name: "title", widget: "string" }
       - { label: "Publish Date", name: "date", widget: "datetime" }
-      - { label: "Category", name: "category", widget: "string", default: "Linux & Cybersecurity" }
-      - { label: "Read Time", name: "read_time", widget: "string", default: "4 min read" }
-      - { label: "Excerpt / Summary", name: "description", widget: "text" }
-      - { label: "Featured Image", name: "image", widget: "image", required: false }
+      - { label: "Description", name: "description", widget: "text", required: false }
       - { label: "Body", name: "body", widget: "markdown" }
 
   # 2. Projects
@@ -32,11 +41,11 @@ collections:
     slug: "{{slug}}"
     fields:
       - { label: "Title", name: "title", widget: "string" }
-      - { label: "Kicker / Category", name: "kicker", widget: "string", default: "Web & Security" }
-      - { label: "Summary", name: "description", widget: "text" }
-      - { label: "Tech Stack (comma separated)", name: "tags", widget: "list" }
-      - { label: "GitHub URL", name: "github", widget: "string", required: false }
-      - { label: "Live Demo URL", name: "demo", widget: "string", required: false }
+      - { label: "Category", name: "category", widget: "string", default: "Web & Coding" }
+      - { label: "Summary", name: "summary", widget: "text" }
+      - { label: "Tech Stack", name: "tags", widget: "list", default: ["Linux", "Git"] }
+      - { label: "GitHub URL", name: "github_url", widget: "string", required: false }
+      - { label: "Live URL", name: "live_url", widget: "string", required: false }
       - { label: "Order", name: "order", widget: "number", default: 1 }
       - { label: "Details", name: "body", widget: "markdown", required: false }
 
@@ -48,10 +57,9 @@ collections:
     slug: "{{slug}}"
     fields:
       - { label: "Lab Title", name: "title", widget: "string" }
-      - { label: "Platform / Environment", name: "platform", widget: "string", default: "Kali Linux / VirtualBox" }
-      - { label: "Summary", name: "description", widget: "text" }
-      - { label: "Tools Used", name: "tools", widget: "list" }
-      - { label: "Repository / Writeup Link", name: "link", widget: "string", required: false }
+      - { label: "Environment", name: "environment", widget: "string", default: "Kali Linux / VirtualBox" }
+      - { label: "Summary", name: "summary", widget: "text" }
+      - { label: "Tools Used", name: "tools", widget: "list", required: false }
       - { label: "Order", name: "order", widget: "number", default: 1 }
       - { label: "Lab Notes", name: "body", widget: "markdown", required: false }
 
@@ -62,18 +70,14 @@ collections:
     create: true
     slug: "{{slug}}"
     fields:
-      - { label: "Icon", name: "icon", widget: "string", default: "🏅" }
       - { label: "Type", name: "type", widget: "string", default: "CERTIFICATE OF PARTICIPATION" }
       - { label: "Title", name: "title", widget: "string" }
-      - { label: "Issuer", name: "issuer", widget: "text" }
-      - { label: "Details (Issued, Duration, ID)", name: "details", widget: "list", required: false }
+      - { label: "Issuer", name: "issuer", widget: "string" }
       - { label: "Certificate PDF / Image", name: "file", widget: "file" }
-      - { label: "Verify / Secondary Link Label", name: "verify_label", widget: "string", required: false }
-      - { label: "Verify / Secondary URL", name: "verify_url", widget: "string", required: false }
       - { label: "Featured on Home", name: "featured", widget: "boolean", default: true }
       - { label: "Order", name: "order", widget: "number", default: 1 }
 
-  # 5. Static Page Data (Home, Skills, About, Contact)
+  # 5. Site Pages & Skills (Data Files)
   - name: "pages"
     label: "Site Pages & Skills"
     files:
@@ -82,18 +86,9 @@ collections:
         file: "_data/home.yml"
         fields:
           - { label: "Eyebrow", name: "eyebrow", widget: "string" }
-          - { label: "Hero Headline", name: "headline", widget: "string" }
-          - { label: "Hero Lead Paragraph", name: "lead", widget: "text" }
-          - { label: "Status Badge", name: "status", widget: "string" }
-          - { label: "Focus Areas (3 Cards)"
-            name: "focus_areas"
-            widget: "list"
-            fields:
-              - { label: "Icon", name: "icon", widget: "string" }
-              - { label: "Kicker", name: "kicker", widget: "string" }
-              - { label: "Title", name: "title", widget: "string" }
-              - { label: "Description", name: "description", widget: "text" }
-
+          - { label: "Headline", name: "headline", widget: "string" }
+          - { label: "Lead Paragraph", name: "lead", widget: "text" }
+          - { label: "Availability Status", name: "status", widget: "string" }
       - label: "Skills"
         name: "skills"
         file: "_data/skills.yml"
@@ -102,17 +97,13 @@ collections:
             name: "categories"
             widget: "list"
             fields:
-              - { label: "Category Title", name: "title", widget: "string" }
-              - { label: "Skills List", name: "items", widget: "list" }
-
+              - { label: "Category Name", name: "name", widget: "string" }
+              - { label: "Items", name: "items", widget: "list" }
       - label: "About & Contact"
         name: "about"
         file: "_data/about.yml"
         fields:
-          - { label: "Bio Summary", name: "bio", widget: "markdown" }
-          - { label: "Education", name: "education", widget: "string" }
-          - { label: "Location", name: "location", widget: "string" }
+          - { label: "Bio", name: "bio", widget: "markdown" }
           - { label: "Email", name: "email", widget: "string" }
           - { label: "Phone", name: "phone", widget: "string" }
-          - { label: "GitHub URL", name: "github", widget: "string" }
-          - { label: "LinkedIn URL", name: "linkedin", widget: "string" }
+          - { label: "Location", name: "location", widget: "string" }
