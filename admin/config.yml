@@ -20,6 +20,7 @@ media_folder: "assets/images/uploads"
 public_folder: "/assets/images/uploads"
 
 collections:
+  # 1. Blog Posts
   - name: "blog"
     label: "Blog Posts"
     folder: "_posts"
@@ -31,3 +32,78 @@ collections:
       - { label: "Publish Date", name: "date", widget: "datetime" }
       - { label: "Description", name: "description", widget: "text", required: false }
       - { label: "Body", name: "body", widget: "markdown" }
+
+  # 2. Projects
+  - name: "projects"
+    label: "Projects"
+    folder: "_projects"
+    create: true
+    slug: "{{slug}}"
+    fields:
+      - { label: "Title", name: "title", widget: "string" }
+      - { label: "Category", name: "category", widget: "string", default: "Web & Coding" }
+      - { label: "Summary", name: "summary", widget: "text" }
+      - { label: "Tech Stack", name: "tags", widget: "list", default: ["Linux", "Git"] }
+      - { label: "GitHub URL", name: "github_url", widget: "string", required: false }
+      - { label: "Live URL", name: "live_url", widget: "string", required: false }
+      - { label: "Order", name: "order", widget: "number", default: 1 }
+      - { label: "Details", name: "body", widget: "markdown", required: false }
+
+  # 3. Labs
+  - name: "labs"
+    label: "Labs"
+    folder: "_labs"
+    create: true
+    slug: "{{slug}}"
+    fields:
+      - { label: "Lab Title", name: "title", widget: "string" }
+      - { label: "Environment", name: "environment", widget: "string", default: "Kali Linux / VirtualBox" }
+      - { label: "Summary", name: "summary", widget: "text" }
+      - { label: "Tools Used", name: "tools", widget: "list", required: false }
+      - { label: "Order", name: "order", widget: "number", default: 1 }
+      - { label: "Lab Notes", name: "body", widget: "markdown", required: false }
+
+  # 4. Certificates
+  - name: "certificates"
+    label: "Certificates"
+    folder: "_certificates"
+    create: true
+    slug: "{{slug}}"
+    fields:
+      - { label: "Type", name: "type", widget: "string", default: "CERTIFICATE OF PARTICIPATION" }
+      - { label: "Title", name: "title", widget: "string" }
+      - { label: "Issuer", name: "issuer", widget: "string" }
+      - { label: "Certificate PDF / Image", name: "file", widget: "file" }
+      - { label: "Featured on Home", name: "featured", widget: "boolean", default: true }
+      - { label: "Order", name: "order", widget: "number", default: 1 }
+
+  # 5. Site Pages & Skills (Data Files)
+  - name: "pages"
+    label: "Site Pages & Skills"
+    files:
+      - label: "Home Page"
+        name: "home"
+        file: "_data/home.yml"
+        fields:
+          - { label: "Eyebrow", name: "eyebrow", widget: "string" }
+          - { label: "Headline", name: "headline", widget: "string" }
+          - { label: "Lead Paragraph", name: "lead", widget: "text" }
+          - { label: "Availability Status", name: "status", widget: "string" }
+      - label: "Skills"
+        name: "skills"
+        file: "_data/skills.yml"
+        fields:
+          - label: "Skill Categories"
+            name: "categories"
+            widget: "list"
+            fields:
+              - { label: "Category Name", name: "name", widget: "string" }
+              - { label: "Items", name: "items", widget: "list" }
+      - label: "About & Contact"
+        name: "about"
+        file: "_data/about.yml"
+        fields:
+          - { label: "Bio", name: "bio", widget: "markdown" }
+          - { label: "Email", name: "email", widget: "string" }
+          - { label: "Phone", name: "phone", widget: "string" }
+          - { label: "Location", name: "location", widget: "string" }

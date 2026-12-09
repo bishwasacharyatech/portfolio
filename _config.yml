@@ -1,5 +1,5 @@
 title: "Bishwas Acharya | IT Support & Cybersecurity Student in Nepal"
-description: "BCA student from Nepal seeking IT Support internships. Building foundations in Networking, Linux, and Cybersecurity."
+description: "Bishwas Acharya is a BCA student from Kavrepalanchok, Nepal, seeking an entry-level IT Support / Help Desk or Cybersecurity Internship. Focused on networking, Linux, Windows, and cybersecurity fundamentals."
 url: "https://bishwasacharya.com.np"
 baseurl: ""
 image: "/assets/social-preview.jpg"
@@ -14,6 +14,14 @@ exclude:
   - Gemfile.lock
   - node_modules
   - vendor
+
+collections:
+  projects:
+    output: false
+  labs:
+    output: false
+  certificates:
+    output: false
 
 defaults:
   - scope:
