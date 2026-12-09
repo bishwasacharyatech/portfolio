@@ -15,7 +15,7 @@ exclude:
   - node_modules
   - vendor
 
-  defaults:
+defaults:
   - scope:
       path: "_posts"
       type: "posts"
