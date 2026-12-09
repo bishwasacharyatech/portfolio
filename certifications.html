@@ -8,7 +8,7 @@ description: "View the verified cybersecurity and AI certificates of Bishwas Ach
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#0d1117" id="theme-color-meta">
-<title>Certifications | Bishwas Acharya - Cybersecurity & AI</title>
+<title>Certifications | Bishwas Acharya - Cybersecurity &amp; AI</title>
 <meta name="description" content="View the verified cybersecurity and AI certificates of Bishwas Acharya, including Cybersecurity Essentials, Securing the AI Era, and NAVT Prompt Engineering.">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://bishwasacharya.com.np/certifications.html">
@@ -56,7 +56,8 @@ description: "View the verified cybersecurity and AI certificates of Bishwas Ach
       <a href="projects.html">Projects</a>
       <a href="labs.html">Labs</a>
       <a href="certifications.html">Certificates</a>
-      <a href="blog.html">Blog</a> <a href="resume.html">Resume</a>
+      <a href="blog.html">Blog</a>
+      <a href="resume.html">Resume</a>
       <a href="contact.html">Contact</a>
     </nav>
     <div class="nav-actions">
@@ -71,77 +72,40 @@ description: "View the verified cybersecurity and AI certificates of Bishwas Ach
   <section class="page-hero">
     <div class="container">
       <div class="breadcrumb"><a href="index.html">Home</a> / Certifications</div>
-      <div class="eyebrow">Training & Recognition</div>
-      <h1>Certifications & <span class="gradient-text">Training</span></h1>
+      <div class="eyebrow">Training &amp; Recognition</div>
+      <h1>Certifications &amp; <span class="gradient-text">Training</span></h1>
       <p class="lead">Training and credentials I have completed.</p>
     </div>
   </section>
 
   <section class="section">
     <div class="container">
-      <article class="certificate-card card reveal" style="margin-bottom: 24px;">
-        <div class="certificate-icon" aria-hidden="true">🏅</div>
+      {% assign all_certs = site.certificates | sort: "order" %}
+      {% for cert in all_certs %}
+      <article class="certificate-card card reveal"{% unless forloop.last %} style="margin-bottom: 24px;"{% endunless %}>
+        <div class="certificate-icon" aria-hidden="true">{{ cert.icon | default: "🏅" }}</div>
         <div class="certificate-info">
-          <span class="card-kicker">CERTIFICATE OF PARTICIPATION</span>
-          <h3>Cybersecurity Essentials for Everyone</h3>
-          <p>
-            Issued by OPMAHATO.COM.NP<br>
-            Trainer: Er. Om Prakash Mahato
-          </p>
+          <span class="card-kicker">{{ cert.type }}</span>
+          <h3>{{ cert.title }}</h3>
+          <p>{{ cert.issuer | newline_to_br }}</p>
+          {% if cert.details %}
           <div class="certificate-details">
-            <span>Issued: October 27–28, 2026</span>
-            <span>Duration: 3 hours</span>
-            <span>ID: OPM-7140-6C3C-43BE</span>
+            {% for item in cert.details %}
+            <span>{{ item }}</span>
+            {% endfor %}
           </div>
+          {% endif %}
           <div class="certificate-actions">
-            <a class="btn btn-primary" href="assets/certificates/cybersecurity-essentials.pdf" target="_blank" rel="noopener noreferrer">View Certificate ↗</a>
-            <a class="btn btn-secondary" href="https://opmahato.com.np/verify/71406c3c43be" target="_blank" rel="noopener noreferrer">Verify Online ↗</a>
+            {% if cert.file %}
+            <a class="btn btn-primary" href="{{ cert.file | relative_url }}" target="_blank" rel="noopener noreferrer">View Certificate ↗</a>
+            {% endif %}
+            {% if cert.verify_url %}
+            <a class="btn btn-secondary" href="{{ cert.verify_url }}" target="_blank" rel="noopener noreferrer">{{ cert.verify_label | default: "Verify Online ↗" }}</a>
+            {% endif %}
           </div>
         </div>
       </article>
-
-      <article class="certificate-card card reveal" style="margin-bottom: 24px;">
-        <div class="certificate-icon" aria-hidden="true">🛡️</div>
-        <div class="certificate-info">
-          <span class="card-kicker">CERTIFICATE OF PARTICIPATION</span>
-          <h3>Securing the AI Era: Agentic AI, Emerging Cyber Threats and Digital Trust</h3>
-          <p>
-            Issued by OPMAHATO.COM.NP<br>
-            Trainer: Er. Om Prakash Mahato
-          </p>
-          <div class="certificate-details">
-            <span>Issued: November 17, 2026</span>
-            <span>Duration: 1 hour</span>
-            <span>Format: Online</span>
-            <span>ID: OPM-8EB1-AC2E-24FC</span>
-          </div>
-          <div class="certificate-actions">
-            <a class="btn btn-primary" href="assets/certificates/cybersecurity-essentials-2.pdf" target="_blank" rel="noopener noreferrer">View Certificate ↗</a>
-            <a class="btn btn-secondary" href="https://opmahato.com.np/verify/8eb1ac2e24fc" target="_blank" rel="noopener noreferrer">Verify Online ↗</a>
-          </div>
-        </div>
-      </article>
-
-      <article class="certificate-card card reveal">
-        <div class="certificate-icon" aria-hidden="true">🧠</div>
-        <div class="certificate-info">
-          <span class="card-kicker">CERTIFICATE OF ATTENDANCE</span>
-          <h3>Mastering AI with Effective Prompt Engineering</h3>
-          <p>
-            Issued by National Academy of Vocational Training (NAVT)<br>
-            Ministry of Youth, Labour and Employment, Government of Nepal
-          </p>
-          <div class="certificate-details">
-            <span>Issued: November 17, 2026</span>
-            <span>Duration: 2 hours</span>
-            <span>Format: Online</span>
-          </div>
-          <div class="certificate-actions">
-            <a class="btn btn-primary" href="assets/certificates/navt-ai-prompt-engineering.pdf" target="_blank" rel="noopener noreferrer">View Certificate ↗</a>
-            <a class="btn btn-secondary" href="https://navt.gov.np/" target="_blank" rel="noopener noreferrer">About NAVT ↗</a>
-          </div>
-        </div>
-      </article>
+      {% endfor %}
     </div>
   </section>
 </main>
@@ -152,9 +116,11 @@ description: "View the verified cybersecurity and AI certificates of Bishwas Ach
     <div class="footer-links">
       <a href="https://github.com/bishwasacharyatech" target="_blank" rel="noopener">GitHub</a>
       <a href="https://linkedin.com/in/bishwasacharya" target="_blank" rel="noopener">LinkedIn</a>
-      <a href="blog.html">Blog</a> <a href="resume.html">Resume</a>
+      <a href="blog.html">Blog</a>
+      <a href="resume.html">Resume</a>
       <a href="contact.html">Contact</a>
       <a href="mailto:bishwasacharya.tech@gmail.com">Email</a>
+      <a href="/admin/">Admin</a>
     </div>
     <span class="mono">LEARN · BUILD · SECURE</span>
   </div>
