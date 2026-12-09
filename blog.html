@@ -52,9 +52,8 @@ description: "Technical Articles and learning notes by Bishwas Acharya."
       <a href="about.html">About</a>
       <a href="skills.html">Skills</a>
       <a href="projects.html">Projects</a>
-      <a href="labs.html">Labs</a>
-      <a href="certifications.html">Certificates</a>
-      <a href="blog.html">Blog</a> <a href="resume.html">Resume</a>
+      <a href="blog.html">Blog</a>
+      <a href="resume.html">Resume</a>
       <a href="contact.html">Contact</a>
     </nav>
     <div class="nav-actions">
@@ -78,22 +77,28 @@ description: "Technical Articles and learning notes by Bishwas Acharya."
   <section class="section">
     <div class="container">
       <div class="grid grid-2">
+        
+        <!-- This Jekyll loop automatically pulls in your Markdown posts -->
+        {% for post in site.posts %}
         <article class="card project-card reveal">
-          <div class="card-kicker">Linux · Operating Systems</div>
-          <h3>My Linux Journey: Exploring Ubuntu, Fedora, Linux Mint and Kali Linux</h3>
-          <p>My hands-on journey exploring Linux distributions through dual booting, Live USBs and virtual machines.</p>
-          <div class="tag-row">
-            <span class="tag">Linux</span>
-            <span class="tag">Ubuntu</span>
-            <span class="tag">Kali Linux</span>
-            <span class="tag">Virtualization</span>
-          </div>
+          <div class="card-kicker">Blog Post</div>
+          <h3>{{ post.title }}</h3>
+          <p>{{ post.description }}</p>
           <div class="project-bottom">
-            <span class="project-status">Learning Notes</span>
-            <a class="btn btn-primary btn-small" href="blog-post-linux-journey.html">Read Article ↗</a>
+            <span class="project-status">{{ post.date | date: "%b %d, %Y" }}</span>
+            <a class="btn btn-primary btn-small" href="{{ post.url }}">Read Article ↗</a>
           </div>
         </article>
+        {% endfor %}
+
       </div>
+      
+      <!-- Link to Learning Page -->
+      <div style="text-align: center; margin-top: 50px;">
+        <p class="muted">Want to see a timeline of my technical milestones?</p>
+        <a class="btn btn-secondary" href="learning.html">View My Learning Journey ↗</a>
+      </div>
+
     </div>
   </section>
 </main>
@@ -104,7 +109,8 @@ description: "Technical Articles and learning notes by Bishwas Acharya."
     <div class="footer-links">
       <a href="https://github.com/bishwasacharyatech" target="_blank" rel="noopener">GitHub</a>
       <a href="https://linkedin.com/in/bishwasacharya" target="_blank" rel="noopener">LinkedIn</a>
-      <a href="blog.html">Blog</a> <a href="resume.html">Resume</a>
+      <a href="resume.html">Resume</a>
+      <a href="learning.html">Learning</a>
       <a href="contact.html">Contact</a>
       <a href="mailto:bishwasacharya.tech@gmail.com">Email</a>
     </div>

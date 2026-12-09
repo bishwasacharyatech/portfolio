@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#0d1117" id="theme-color-meta">
+  <title>{{ page.title }} | Bishwas Acharya</title>
+  <meta name="description" content="{{ page.description }}">
+  <link rel="canonical" href="https://bishwasacharya.com.np{{ page.url }}">
+  
+  {% include social-meta.html %}
+
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon_io/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon_io/favicon-16x16.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/favicon_io/apple-touch-icon.png">
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap">
+  <link rel="stylesheet" href="/assets/style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container nav">
+    <a class="brand" href="/index.html">
+      <img src="/assets/profile.jpg" alt="Bishwas Acharya" class="brand-avatar">
+      <span>Bishwas <span class="accent">Acharya</span></span>
+    </a>
+    <nav class="nav-links" id="primary-nav" data-nav>
+      <a href="/index.html">Home</a>
+      <a href="/about.html">About</a>
+      <a href="/skills.html">Skills</a>
+      <a href="/projects.html">Projects</a>
+      <a href="/blog.html">Blog</a>
+      <a href="/resume.html">Resume</a>
+      <a href="/contact.html">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="page-hero">
+    <div class="container">
+      <div class="breadcrumb"><a href="/index.html">Home</a> / <a href="/blog.html">Blog</a> / Article</div>
+      <div class="eyebrow">Blog Post</div>
+      <h1>{{ page.title }}</h1>
+      <p class="mono">{{ page.date | date: "%B %d, %Y" }}</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <article class="card reveal" style="max-width: 850px; margin: 0 auto; padding: 40px;">
+        <div class="prose">
+          {{ content }}
+        </div>
+        <div style="margin-top: 40px; border-top: 1px solid var(--line); padding-top: 20px;">
+          <a href="/blog.html" class="btn btn-secondary btn-small">← Back to Blog</a>
+        </div>
+      </article>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <span>© 2026 Bishwas Acharya. Build to secure.</span>
+    <div class="footer-links">
+      <a href="https://github.com/bishwasacharyatech">GitHub</a>
+      <a href="https://linkedin.com/in/bishwasacharya">LinkedIn</a>
+      <a href="/resume.html">Resume</a>
+      <a href="/contact.html">Contact</a>
+    </div>
+  </div>
+</footer>
+</body>
+</html>
