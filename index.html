@@ -1,19 +1,26 @@
+
 ---
 title: "Bishwas Acharya | IT Support & Cybersecurity Student in Nepal"
 description: "Bishwas Acharya is a BCA student from Kavrepalanchok, Nepal, seeking an entry-level IT Support / Help Desk or Cybersecurity Internship. Focused on networking, Linux, Windows, and cybersecurity fundamentals."
 ---
 <!doctype html>
 <html lang="en" data-theme="dark">
+
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+
 <meta name="theme-color" content="#0d1117" id="theme-color-meta">
 
 <title>Bishwas Acharya | IT Support & Cybersecurity Student in Nepal</title>
+
 <meta name="description" content="Bishwas Acharya is a BCA student from Kavrepalanchok, Nepal, seeking an entry-level IT Support / Help Desk or Cybersecurity Internship. Focused on networking, Linux, Windows, and cybersecurity fundamentals.">
+
 <meta name="keywords" content="Bishwas Acharya, IT Support Nepal, Help Desk Intern Nepal, Cybersecurity Student Nepal, BCA Kabhre Multiple Campus, Networking Nepal, Linux Student">
+
 <meta name="author" content="Bishwas Acharya">
 <meta name="robots" content="index, follow">
+
 <link rel="canonical" href="https://bishwasacharya.com.np/">
 
 {% include social-meta.html %}
@@ -45,41 +52,109 @@ description: "Bishwas Acharya is a BCA student from Kavrepalanchok, Nepal, seeki
     "https://github.com/bishwasacharyatech",
     "https://linkedin.com/in/bishwasacharya"
   ],
-  "knowsAbout": ["IT Support", "Cybersecurity", "Networking", "Linux", "Windows", "Python", "Java", "JavaScript", "AI Prompt Engineering"]
+  "knowsAbout": [
+    "IT Support",
+    "Cybersecurity",
+    "Networking",
+    "Linux",
+    "Windows",
+    "Python",
+    "Java",
+    "JavaScript",
+    "AI Prompt Engineering"
+  ]
 }
 </script>
 
 <script>
-  (function () {
-    try {
-      var t = localStorage.getItem('bishwas-theme');
-      if (t) {
-        document.documentElement.dataset.theme = t;
-        var m = document.querySelector('meta[name="theme-color"]');
-        if (m) m.content = t === 'light' ? '#f5f8fc' : '#0d1117';
+(function () {
+  try {
+    var t = localStorage.getItem('bishwas-theme');
+
+    if (t) {
+      document.documentElement.dataset.theme = t;
+
+      var m = document.querySelector('meta[name="theme-color"]');
+
+      if (m) {
+        m.content = t === 'light' ? '#f5f8fc' : '#0d1117';
       }
-    } catch (e) {}
-    document.documentElement.classList.add('js');
-  })();
+    }
+  } catch (e) {}
+
+  document.documentElement.classList.add('js');
+})();
 </script>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap">
+
 <link rel="stylesheet" href="assets/style.css">
+
+<!-- Admin Login Button Styling -->
+<style>
+.admin-login {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  white-space: nowrap;
+  border: 1px solid var(--border);
+  font-size: 12px;
+  transition: all 0.2s ease;
+}
+
+.admin-login:hover {
+  border-color: var(--accent);
+  opacity: 1;
+}
+
+@media (max-width: 900px) {
+  .admin-login {
+    font-size: 11px;
+    padding: 8px 10px;
+  }
+}
+
+@media (max-width: 480px) {
+  .admin-login {
+    display: none;
+  }
+}
+</style>
+
 </head>
+
 <body>
 
 <a class="skip-link" href="#main">Skip to content</a>
+
 <div class="progress-line" aria-hidden="true"></div>
 
+<!-- HEADER -->
 <header class="site-header">
+
   <div class="container nav">
+
     <a class="brand" href="index.html" aria-label="Bishwas Acharya home">
-      <img src="assets/profile.jpg" alt="Bishwas Acharya" class="brand-avatar">
+
+      <img
+        src="assets/profile.jpg"
+        alt="Bishwas Acharya"
+        class="brand-avatar">
+
       <span>Bishwas <span class="accent">Acharya</span></span>
+
     </a>
-    <nav class="nav-links" id="primary-nav" data-nav aria-label="Main navigation">
+
+    <!-- PUBLIC NAVIGATION -->
+    <nav class="nav-links"
+         id="primary-nav"
+         data-nav
+         aria-label="Main navigation">
+
       <a href="index.html">Home</a>
       <a href="about.html">About</a>
       <a href="skills.html">Skills</a>
@@ -89,158 +164,459 @@ description: "Bishwas Acharya is a BCA student from Kavrepalanchok, Nepal, seeki
       <a href="blog.html">Blog</a>
       <a href="resume.html">Resume</a>
       <a href="contact.html">Contact</a>
+
     </nav>
+
+    <!-- HEADER ACTIONS -->
     <div class="nav-actions">
-      <button class="icon-btn" data-theme-toggle type="button" aria-label="Switch to light theme">☼</button>
-      <a class="btn btn-primary btn-small" href="contact.html">Get in touch ↗</a>
-      <button class="menu-btn" data-menu-toggle type="button" aria-label="Open menu" aria-expanded="false" aria-controls="primary-nav">☰</button>
+
+      <!-- THEME TOGGLE -->
+      <button
+        class="icon-btn"
+        data-theme-toggle
+        type="button"
+        aria-label="Switch to light theme">
+
+        ☼
+
+      </button>
+
+      <!-- ADMIN LOGIN -->
+      <a
+        class="btn btn-secondary btn-small admin-login"
+        href="/admin/"
+        aria-label="Admin login">
+
+        <span aria-hidden="true">♙</span>
+        Admin Login
+
+      </a>
+
+      <!-- CONTACT BUTTON -->
+      <a
+        class="btn btn-primary btn-small"
+        href="contact.html">
+
+        Get in touch ↗
+
+      </a>
+
+      <!-- MOBILE MENU -->
+      <button
+        class="menu-btn"
+        data-menu-toggle
+        type="button"
+        aria-label="Open menu"
+        aria-expanded="false"
+        aria-controls="primary-nav">
+
+        ☰
+
+      </button>
+
     </div>
+
   </div>
+
 </header>
 
+
 <main id="main">
+
+  <!-- HERO SECTION -->
   <section class="container hero">
+
     <div class="hero-copy">
-      <div class="eyebrow">IT Support · Cybersecurity · Computer Applications</div>
+
+      <div class="eyebrow">
+        IT Support · Cybersecurity · Computer Applications
+      </div>
+
       <h1>
         Hi, I'm <span class="gradient-text">Bishwas Acharya.</span>
+
         <span>Ready to learn, support, and secure.</span>
       </h1>
-      <p class="lead">BCA student from Nepal seeking an entry-level IT Support / Help Desk or Cybersecurity Internship to develop practical experience in troubleshooting, computer maintenance, operating systems, networking, and security.</p>
+
+      <p class="lead">
+        BCA student from Nepal seeking an entry-level IT Support /
+        Help Desk or Cybersecurity Internship to develop practical
+        experience in troubleshooting, computer maintenance,
+        operating systems, networking, and security.
+      </p>
+
       <div class="hero-actions">
-        <a class="btn btn-primary" href="projects.html">Explore my work ↗</a>
-        <a class="btn btn-secondary" href="resume.html">View my Resume</a>
+
+        <a class="btn btn-primary" href="projects.html">
+          Explore my work ↗
+        </a>
+
+        <a class="btn btn-secondary" href="resume.html">
+          View my Resume
+        </a>
+
       </div>
+
       <div class="hero-meta">
-        <span><i class="status-dot" aria-hidden="true"></i> Open to Internships</span>
+
+        <span>
+          <i class="status-dot" aria-hidden="true"></i>
+          Open to Internships
+        </span>
+
         <span>⌖ Nepal</span>
         <span>⌘ BCA Student</span>
+
       </div>
+
     </div>
 
     <figure class="hero-photo">
-      <img src="assets/profile.jpg" alt="Portrait of Bishwas Acharya" width="900" height="1200" loading="eager" fetchpriority="high" decoding="async">
+
+      <img
+        src="assets/profile.jpg"
+        alt="Portrait of Bishwas Acharya"
+        width="900"
+        height="1200"
+        loading="eager"
+        fetchpriority="high"
+        decoding="async">
+
       <figcaption class="hero-photo-badge">
-        <i class="status-dot" aria-hidden="true"></i> Aspiring IT & Cybersecurity Professional
+
+        <i class="status-dot" aria-hidden="true"></i>
+        Aspiring IT & Cybersecurity Professional
+
       </figcaption>
+
     </figure>
+
   </section>
 
+
+  <!-- FOCUS SECTION -->
   <section class="section section-tight">
+
     <div class="container">
+
       <div class="section-head reveal">
+
         <div>
+
           <div class="eyebrow">What I focus on</div>
-          <h2>Technology with a <span class="accent">security mindset.</span></h2>
+
+          <h2>
+            Technology with a
+            <span class="accent">security mindset.</span>
+          </h2>
+
         </div>
-        <p>I am building knowledge step by step, connecting core computer science concepts with practical IT and security work.</p>
+
+        <p>
+          I am building knowledge step by step, connecting core
+          computer science concepts with practical IT and security work.
+        </p>
+
       </div>
+
 
       <div class="grid grid-3">
+
         <article class="card reveal">
+
           <div class="card-icon" aria-hidden="true">⌁</div>
+
           <div class="card-kicker">01 / Systems</div>
+
           <h3>Operating Systems</h3>
-          <p>Learning basic computer and operating-system concepts, currently focusing on Windows and Linux.</p>
+
+          <p>
+            Learning basic computer and operating-system concepts,
+            currently focusing on Windows and Linux.
+          </p>
+
         </article>
+
+
         <article class="card reveal">
+
           <div class="card-icon" aria-hidden="true">◎</div>
+
           <div class="card-kicker">02 / Networks</div>
+
           <h3>Networking Fundamentals</h3>
-          <p>Building an understanding of IP addressing, network communication, and infrastructure.</p>
+
+          <p>
+            Building an understanding of IP addressing,
+            network communication, and infrastructure.
+          </p>
+
         </article>
+
+
         <article class="card reveal">
+
           <div class="card-icon" aria-hidden="true">⛨</div>
+
           <div class="card-kicker">03 / Support & Security</div>
+
           <h3>IT Support & Cybersecurity</h3>
-          <p>Studying troubleshooting, computer maintenance, safe-computing practices, and cybersecurity fundamentals.</p>
+
+          <p>
+            Studying troubleshooting, computer maintenance,
+            safe-computing practices, and cybersecurity fundamentals.
+          </p>
+
         </article>
+
       </div>
+
     </div>
+
   </section>
 
+
+  <!-- CERTIFICATES SECTION -->
   <section class="section">
+
     <div class="container">
+
       <div class="section-head reveal">
+
         <div>
+
           <div class="eyebrow">Proof of work</div>
-          <h2>Training & <span class="accent">Credentials.</span></h2>
+
+          <h2>
+            Training & <span class="accent">Credentials.</span>
+          </h2>
+
         </div>
-        <a class="btn btn-secondary btn-small" href="certifications.html">All Certificates ↗</a>
+
+        <a class="btn btn-secondary btn-small"
+           href="certifications.html">
+
+          All Certificates ↗
+
+        </a>
+
       </div>
 
-      <article class="certificate-card card reveal" style="margin-bottom: 20px;">
+
+      <article class="certificate-card card reveal"
+               style="margin-bottom: 20px;">
+
         <div class="certificate-icon" aria-hidden="true">🏅</div>
+
         <div class="certificate-info">
-          <span class="card-kicker">CERTIFICATE OF PARTICIPATION</span>
+
+          <span class="card-kicker">
+            CERTIFICATE OF PARTICIPATION
+          </span>
+
           <h3>Cybersecurity Essentials for Everyone</h3>
-          <p>Issued by OPMAHATO.COM.NP · Trainer: Er. Om Prakash Mahato</p>
+
+          <p>
+            Issued by OPMAHATO.COM.NP ·
+            Trainer: Er. Om Prakash Mahato
+          </p>
+
           <div class="certificate-actions">
-            <a class="btn btn-primary btn-small" href="assets/certificates/cybersecurity-essentials.pdf" target="_blank" rel="noopener noreferrer">View Certificate ↗</a>
-            <a class="btn btn-secondary btn-small" href="certifications.html">Details</a>
+
+            <a class="btn btn-primary btn-small"
+               href="assets/certificates/cybersecurity-essentials.pdf"
+               target="_blank"
+               rel="noopener noreferrer">
+
+              View Certificate ↗
+
+            </a>
+
+            <a class="btn btn-secondary btn-small"
+               href="certifications.html">
+
+              Details
+
+            </a>
+
           </div>
+
         </div>
+
       </article>
 
-      <article class="certificate-card card reveal" style="margin-bottom: 20px;">
+
+      <article class="certificate-card card reveal"
+               style="margin-bottom: 20px;">
+
         <div class="certificate-icon" aria-hidden="true">🛡️</div>
+
         <div class="certificate-info">
-          <span class="card-kicker">CERTIFICATE OF PARTICIPATION</span>
-          <h3>Securing the AI Era: Agentic AI, Emerging Cyber Threats and Digital Trust</h3>
-          <p>Issued by OPMAHATO.COM.NP · Trainer: Er. Om Prakash Mahato</p>
+
+          <span class="card-kicker">
+            CERTIFICATE OF PARTICIPATION
+          </span>
+
+          <h3>
+            Securing the AI Era: Agentic AI, Emerging Cyber Threats
+            and Digital Trust
+          </h3>
+
+          <p>
+            Issued by OPMAHATO.COM.NP ·
+            Trainer: Er. Om Prakash Mahato
+          </p>
+
           <div class="certificate-actions">
-            <a class="btn btn-primary btn-small" href="assets/certificates/cybersecurity-essentials-2.pdf" target="_blank" rel="noopener noreferrer">View Certificate ↗</a>
-            <a class="btn btn-secondary btn-small" href="certifications.html">Details</a>
+
+            <a class="btn btn-primary btn-small"
+               href="assets/certificates/cybersecurity-essentials-2.pdf"
+               target="_blank"
+               rel="noopener noreferrer">
+
+              View Certificate ↗
+
+            </a>
+
+            <a class="btn btn-secondary btn-small"
+               href="certifications.html">
+
+              Details
+
+            </a>
+
           </div>
+
         </div>
+
       </article>
+
 
       <article class="certificate-card card reveal">
+
         <div class="certificate-icon" aria-hidden="true">🧠</div>
+
         <div class="certificate-info">
-          <span class="card-kicker">CERTIFICATE OF ATTENDANCE</span>
+
+          <span class="card-kicker">
+            CERTIFICATE OF ATTENDANCE
+          </span>
+
           <h3>Mastering AI with Effective Prompt Engineering</h3>
-          <p>Issued by National Academy of Vocational Training (NAVT), Government of Nepal</p>
+
+          <p>
+            Issued by National Academy of Vocational Training (NAVT),
+            Government of Nepal
+          </p>
+
           <div class="certificate-actions">
-            <a class="btn btn-primary btn-small" href="assets/certificates/navt-ai-prompt-engineering.pdf" target="_blank" rel="noopener noreferrer">View Certificate ↗</a>
-            <a class="btn btn-secondary btn-small" href="certifications.html">Details</a>
+
+            <a class="btn btn-primary btn-small"
+               href="assets/certificates/navt-ai-prompt-engineering.pdf"
+               target="_blank"
+               rel="noopener noreferrer">
+
+              View Certificate ↗
+
+            </a>
+
+            <a class="btn btn-secondary btn-small"
+               href="certifications.html">
+
+              Details
+
+            </a>
+
           </div>
+
         </div>
+
       </article>
+
     </div>
+
   </section>
 
+
+  <!-- CONTACT CTA -->
   <section class="section section-tight">
+
     <div class="container">
+
       <div class="card reveal cta-row">
+
         <div>
+
           <div class="eyebrow">Let's connect</div>
-          <h2 class="cta-title">Looking for an IT Support or Cybersecurity Intern in Nepal?</h2>
-          <p class="muted cta-text">I am ready to learn, follow instructions, and contribute to a technical team.</p>
+
+          <h2 class="cta-title">
+            Looking for an IT Support or Cybersecurity Intern in Nepal?
+          </h2>
+
+          <p class="muted cta-text">
+            I am ready to learn, follow instructions,
+            and contribute to a technical team.
+          </p>
+
         </div>
-        <a class="btn btn-primary" href="contact.html">Contact me ↗</a>
+
+        <a class="btn btn-primary" href="contact.html">
+          Contact me ↗
+        </a>
+
       </div>
+
     </div>
+
   </section>
+
 </main>
 
+
+<!-- FOOTER -->
 <footer class="site-footer">
+
   <div class="container footer-inner">
+
     <span>© 2026 Bishwas Acharya. Build to secure.</span>
+
     <div class="footer-links">
-      <a href="https://github.com/bishwasacharyatech" target="_blank" rel="noopener">GitHub</a>
-      <a href="https://linkedin.com/in/bishwasacharya" target="_blank" rel="noopener">LinkedIn</a>
+
+      <a href="https://github.com/bishwasacharyatech"
+         target="_blank"
+         rel="noopener noreferrer">
+        GitHub
+      </a>
+
+      <a href="https://linkedin.com/in/bishwasacharya"
+         target="_blank"
+         rel="noopener noreferrer">
+        LinkedIn
+      </a>
+
       <a href="blog.html">Blog</a>
       <a href="resume.html">Resume</a>
       <a href="contact.html">Contact</a>
       <a href="mailto:bishwasacharya.tech@gmail.com">Email</a>
-      <a href="/admin/">Admin</a>
+
     </div>
+
     <span class="mono">LEARN · BUILD · SECURE</span>
+
   </div>
+
 </footer>
 
-<button class="back-top" type="button" aria-label="Back to top">↑</button>
+
+<!-- BACK TO TOP -->
+<button class="back-top"
+        type="button"
+        aria-label="Back to top">
+  ↑
+</button>
+
+
 <script src="assets/app.js"></script>
+
 </body>
 </html>
