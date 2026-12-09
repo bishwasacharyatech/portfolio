@@ -1,6 +1,9 @@
 backend:
   name: git-gateway
+  repo: bishwasacharyatech/portfolio
   branch: main
+  identity_url: https://auth.decapbridge.com/sites/d2cb61ff-79b0-4c2b-a76d-cbd3c7000eed
+  gateway_url: https://gateway.decapbridge.com
 
 media_folder: "assets/images/uploads"
 public_folder: "/assets/images/uploads"
@@ -82,7 +85,7 @@ collections:
           - { label: "Hero Headline", name: "headline", widget: "string" }
           - { label: "Hero Lead Paragraph", name: "lead", widget: "text" }
           - { label: "Status Badge", name: "status", widget: "string" }
-          - label: "Focus Areas (3 Cards)"
+          - { label: "Focus Areas (3 Cards)"
             name: "focus_areas"
             widget: "list"
             fields:
