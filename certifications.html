@@ -8,8 +8,8 @@ description: "View the verified cybersecurity and AI certificates of Bishwas Ach
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#0d1117" id="theme-color-meta">
-<title>Certifications | Bishwas Acharya - Cybersecurity &amp; AI</title>
-<meta name="description" content="View the verified cybersecurity and AI certificates of Bishwas Acharya, including Cybersecurity Essentials, Securing the AI Era, and NAVT Prompt Engineering.">
+<title>{{ site.data.cms_pages.certifications.title | escape }}</title>
+<meta name="description" content="{{ site.data.cms_pages.certifications.description | escape }}">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://bishwasacharya.com.np/certifications.html">
 
@@ -69,14 +69,7 @@ description: "View the verified cybersecurity and AI certificates of Bishwas Ach
 </header>
 
 <main id="main">
-  <section class="page-hero">
-    <div class="container">
-      <div class="breadcrumb"><a href="index.html">Home</a> / Certifications</div>
-      <div class="eyebrow">Training &amp; Recognition</div>
-      <h1>Certifications &amp; <span class="gradient-text">Training</span></h1>
-      <p class="lead">Training and credentials I have completed.</p>
-    </div>
-  </section>
+{% include collection-page-hero.html key="certifications" label="Certifications" %}
 
   <section class="section">
     <div class="container">
@@ -120,7 +113,6 @@ description: "View the verified cybersecurity and AI certificates of Bishwas Ach
       <a href="resume.html">Resume</a>
       <a href="contact.html">Contact</a>
       <a href="mailto:bishwasacharya.tech@gmail.com">Email</a>
-      <a href="/admin/">Admin</a>
     </div>
     <span class="mono">LEARN · BUILD · SECURE</span>
   </div>

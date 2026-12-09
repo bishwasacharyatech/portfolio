@@ -1,0 +1,16 @@
+title: "Projects | Bishwas Acharya - Web & Security Projects"
+description: "View the web development and cybersecurity projects built by Bishwas Acharya, including a Cyber Crime Complaint System and Password Strength Checker."
+
+hero:
+  eyebrow: "Selected work"
+  title: "Things I have built and"
+  highlight: "things I am building."
+  description: "A mix of academic projects, learning utilities and experiments. Filter by category to explore."
+
+filters:
+  - label: "All"
+    value: "all"
+  - label: "Web"
+    value: "web"
+  - label: "Security"
+    value: "security"

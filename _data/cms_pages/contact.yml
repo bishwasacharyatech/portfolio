@@ -1,0 +1,39 @@
+﻿title: "Contact Bishwas Acharya | IT Support & Cybersecurity Intern Nepal"
+description: "Get in touch with Bishwas Acharya for IT Support or Cybersecurity internships, help desk roles, or technical collaboration in Nepal. Email: bishwasacharya.tech@gmail.com."
+
+hero:
+  eyebrow: "Contact"
+  title: "Let's"
+  highlight: "connect."
+  description: "For IT support or cybersecurity internships, professional discussions, collaboration and technical opportunities."
+
+direct_contact:
+  eyebrow: "Direct contact"
+  title: "Reach me directly"
+  items:
+    - icon: "✉"
+      label: "Email"
+      value: "bishwasacharya.tech@gmail.com"
+    - icon: "📞"
+      label: "Phone"
+      value: "9763629762"
+    - icon: "⌖"
+      label: "Location"
+      value: "Kavrepalanchok, Nepal"
+    - icon: "⌘"
+      label: "GitHub"
+      value: "github.com/bishwasacharyatech"
+    - icon: "in"
+      label: "LinkedIn"
+      value: "linkedin.com/in/bishwasacharya"
+  note: "I usually reply within a few days. For urgent matters, email or phone is best."
+
+message_form:
+  eyebrow: "Send a message"
+  title: "Tell me about your opportunity"
+  name_label: "Your name"
+  email_label: "Email address"
+  message_label: "Message"
+  message_placeholder: "Tell me a little about what you have in mind…"
+  button_label: "Send message ↗"
+  note: "This form opens your email app with the message pre-filled. Nothing is stored on this site."

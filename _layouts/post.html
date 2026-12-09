@@ -43,9 +43,12 @@
   <section class="page-hero">
     <div class="container">
       <div class="breadcrumb"><a href="/index.html">Home</a> / <a href="/blog.html">Blog</a> / Article</div>
-      <div class="eyebrow">Blog Post</div>
-      <h1>{{ page.title }}</h1>
-      <p class="mono">{{ page.date | date: "%B %d, %Y" }}</p>
+      <div class="eyebrow">{{ page.category | default: "Technology" | escape }}</div>
+      <h1>{{ page.title | escape }}</h1>
+      <p class="mono">
+        {{ page.date | date: "%B %d, %Y" }}
+        {% if page.read_time %} &middot; {{ page.read_time | escape }}{% endif %}
+      </p>
     </div>
   </section>
 

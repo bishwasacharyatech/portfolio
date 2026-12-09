@@ -1,4 +1,3 @@
-# _certificates/mastering-ai-with-effective-prompt-engineering.md
 ---
 icon: 🧠
 type: CERTIFICATE OF ATTENDANCE

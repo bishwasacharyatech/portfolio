@@ -1,0 +1,118 @@
+﻿<main id="main">
+
+  <section class="container hero">
+    <div class="hero-copy">
+      <div class="eyebrow">{{ site.data.cms_pages.index.hero.eyebrow | escape }}</div>
+
+      <h1>
+        {{ site.data.cms_pages.index.hero.greeting | escape }}
+        <span class="gradient-text">{{ site.data.cms_pages.index.hero.name | escape }}</span>
+        <span>{{ site.data.cms_pages.index.hero.tagline | escape }}</span>
+      </h1>
+
+      <p class="lead">{{ site.data.cms_pages.index.hero.description | escape }}</p>
+
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="{{ site.data.cms_pages.index.hero.primary_button.url | relative_url }}">
+          {{ site.data.cms_pages.index.hero.primary_button.label | escape }}
+        </a>
+        <a class="btn btn-secondary" href="{{ site.data.cms_pages.index.hero.secondary_button.url | relative_url }}">
+          {{ site.data.cms_pages.index.hero.secondary_button.label | escape }}
+        </a>
+      </div>
+
+      <div class="hero-meta">
+        <span><i class="status-dot" aria-hidden="true"></i>{{ site.data.cms_pages.index.hero.status | escape }}</span>
+        <span>⌖ {{ site.data.cms_pages.index.hero.location | escape }}</span>
+        <span>⌘ {{ site.data.cms_pages.index.hero.education | escape }}</span>
+      </div>
+    </div>
+
+    <figure class="hero-photo">
+      <img
+        src="{{ site.data.cms_pages.index.hero.photo | relative_url }}"
+        alt="{{ site.data.cms_pages.index.hero.photo_alt | escape }}"
+        width="900"
+        height="1200"
+        loading="eager"
+        fetchpriority="high"
+        decoding="async">
+      <figcaption class="hero-photo-badge">
+        <i class="status-dot" aria-hidden="true"></i>
+        {{ site.data.cms_pages.index.hero.photo_caption | escape }}
+      </figcaption>
+    </figure>
+  </section>
+
+  <section class="section section-tight">
+    <div class="container">
+      <div class="section-head reveal">
+        <div>
+          <div class="eyebrow">{{ site.data.cms_pages.index.focus.eyebrow | escape }}</div>
+          <h2>{{ site.data.cms_pages.index.focus.title | escape }} <span class="accent">{{ site.data.cms_pages.index.focus.highlight | escape }}</span></h2>
+        </div>
+        <p>{{ site.data.cms_pages.index.focus.description | escape }}</p>
+      </div>
+
+      <div class="grid grid-3">
+        {% for item in site.data.cms_pages.index.focus.items %}
+          <article class="card reveal">
+            <div class="card-icon" aria-hidden="true">{{ item.icon | escape }}</div>
+            <div class="card-kicker">{{ item.kicker | escape }}</div>
+            <h3>{{ item.title | escape }}</h3>
+            <p>{{ item.description | escape }}</p>
+          </article>
+        {% endfor %}
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head reveal">
+        <div>
+          <div class="eyebrow">{{ site.data.cms_pages.index.certificates.eyebrow | escape }}</div>
+          <h2>{{ site.data.cms_pages.index.certificates.title | escape }} <span class="accent">{{ site.data.cms_pages.index.certificates.highlight | escape }}</span></h2>
+        </div>
+        <a class="btn btn-secondary btn-small" href="{{ site.data.cms_pages.index.certificates.button.url | relative_url }}">
+          {{ site.data.cms_pages.index.certificates.button.label | escape }}
+        </a>
+      </div>
+
+      {% for item in site.data.cms_pages.index.certificates.items %}
+        <article class="certificate-card card reveal" style="margin-bottom: 20px;">
+          <div class="certificate-icon" aria-hidden="true">{{ item.icon | escape }}</div>
+          <div class="certificate-info">
+            <span class="card-kicker">{{ item.type | escape }}</span>
+            <h3>{{ item.title | escape }}</h3>
+            <p>{{ item.issuer | escape }}</p>
+            <div class="certificate-actions">
+              <a class="btn btn-primary btn-small" href="{{ item.file | relative_url }}" target="_blank" rel="noopener noreferrer">
+                {{ item.view_label | escape }}
+              </a>
+              <a class="btn btn-secondary btn-small" href="{{ item.details_url | relative_url }}">
+                {{ item.details_label | escape }}
+              </a>
+            </div>
+          </div>
+        </article>
+      {% endfor %}
+    </div>
+  </section>
+
+  <section class="section section-tight">
+    <div class="container">
+      <div class="card reveal cta-row">
+        <div>
+          <div class="eyebrow">{{ site.data.cms_pages.index.contact.eyebrow | escape }}</div>
+          <h2 class="cta-title">{{ site.data.cms_pages.index.contact.title | escape }}</h2>
+          <p class="muted cta-text">{{ site.data.cms_pages.index.contact.description | escape }}</p>
+        </div>
+        <a class="btn btn-primary" href="{{ site.data.cms_pages.index.contact.button.url | relative_url }}">
+          {{ site.data.cms_pages.index.contact.button.label | escape }}
+        </a>
+      </div>
+    </div>
+  </section>
+
+</main>

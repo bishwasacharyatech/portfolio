@@ -1,4 +1,3 @@
-# _certificates/cybersecurity-essentials-for-everyone.md
 ---
 icon: 🏅
 type: CERTIFICATE OF PARTICIPATION

@@ -1,0 +1,9 @@
+﻿{% assign page_data = site.data.cms_pages[include.key] %}
+<section class="page-hero">
+  <div class="container">
+    <div class="breadcrumb"><a href="index.html">Home</a> / {{ include.label }}</div>
+    <div class="eyebrow">{{ page_data.hero.eyebrow | escape }}</div>
+    <h1>{{ page_data.hero.title | escape }} <span class="gradient-text">{{ page_data.hero.highlight | escape }}</span></h1>
+    <p class="lead">{{ page_data.hero.description | escape }}</p>
+  </div>
+</section>

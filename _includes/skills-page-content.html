@@ -1,0 +1,42 @@
+﻿<main id="main">
+  <section class="page-hero">
+    <div class="container">
+      <div class="breadcrumb"><a href="{{ 'index.html' | relative_url }}">Home</a> / Skills</div>
+      <div class="eyebrow">{{ site.data.cms_pages.skills.hero.eyebrow | escape }}</div>
+      <h1>{{ site.data.cms_pages.skills.hero.title | escape }} <span class="gradient-text">{{ site.data.cms_pages.skills.hero.highlight | escape }}</span></h1>
+      <p class="lead">{{ site.data.cms_pages.skills.hero.lead | escape }}</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      {% for group in site.data.cms_pages.skills.groups %}
+        <div class="skill-group reveal">
+          <h3>{{ group.title | escape }} <span class="mono muted">{{ group.number | escape }}</span></h3>
+          <div class="skill-list">
+            {% for skill in group.skills %}
+              <span class="skill-chip">{{ skill.name | escape }}<small>{{ skill.detail | escape }}</small></span>
+            {% endfor %}
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+  </section>
+
+  <section class="section section-tight">
+    <div class="container">
+      <div class="card reveal cta-row">
+        <div>
+          <div class="eyebrow">{{ site.data.cms_pages.skills.cta.eyebrow | escape }}</div>
+          <h2 class="cta-title">{{ site.data.cms_pages.skills.cta.title | escape }}</h2>
+          <p class="muted cta-text">{{ site.data.cms_pages.skills.cta.description | escape }}</p>
+        </div>
+        <div style="display: flex; gap: 12px; flex-wrap: wrap;">
+          {% for button in site.data.cms_pages.skills.cta.buttons %}
+            <a class="btn btn-{{ button.style | escape }}" href="{{ button.url | relative_url }}">{{ button.label | escape }}</a>
+          {% endfor %}
+        </div>
+      </div>
+    </div>
+  </section>
+</main>

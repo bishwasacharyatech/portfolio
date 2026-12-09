@@ -1,4 +1,3 @@
-# _certificates/securing-the-ai-era.md
 ---
 icon: 🛡️
 type: CERTIFICATE OF PARTICIPATION

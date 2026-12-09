@@ -1,0 +1,112 @@
+﻿title: "Resume | Bishwas Acharya - IT Support & Cybersecurity Profile"
+description: "View the professional resume of Bishwas Acharya, BCA student and aspiring IT Support or Cybersecurity Professional in Nepal. Download the PDF or view his education and skills online."
+
+hero:
+  eyebrow: "Professional Profile"
+  title: "My"
+  highlight: "Resume"
+  description: "My qualifications, technical background, and career interests."
+
+profile:
+  name: "BISHWAS ACHARYA"
+  headline: "BCA STUDENT | ASPIRING IT SUPPORT & CYBERSECURITY PROFESSIONAL"
+  contacts:
+    - label: "Location"
+      value: "Kavrepalanchok, Nepal"
+    - label: "Phone"
+      value: "9763629762"
+      url: "tel:9763629762"
+    - label: "Email"
+      value: "bishwasacharya.tech@gmail.com"
+      url: "mailto:bishwasacharya.tech@gmail.com"
+    - label: "GitHub"
+      value: "github.com/bishwasacharyatech"
+      url: "https://github.com/bishwasacharyatech"
+    - label: "LinkedIn"
+      value: "linkedin.com/in/bishwasacharya"
+      url: "https://linkedin.com/in/bishwasacharya"
+
+objective:
+  heading: "Career Objective"
+  description: "BCA student seeking an entry-level IT Support / Help Desk or Cybersecurity Internship to develop practical experience in troubleshooting, computer maintenance, operating systems, networking, and technical support. Building foundational IT and cybersecurity knowledge through academic study and independent learning. Ready to learn, follow instructions, and contribute to a technical team."
+
+education:
+  heading: "Education"
+  items:
+    - title: "Bachelor of Computer Applications (BCA)"
+      institution: "Kabhre Multiple Campus, Kavrepalanchok, Nepal"
+      period: "Currently studying"
+
+technical_knowledge:
+  heading: "Technical Knowledge"
+  items:
+    - category: "Operating Systems"
+      description: "Basic computer and operating-system concepts; currently learning Windows and Linux."
+    - category: "Networking"
+      description: "Introductory networking concepts, IP addressing, and network fundamentals."
+    - category: "Computer Fundamentals"
+      description: "Basic computer operations, file management, and software installation concepts."
+    - category: "Cybersecurity"
+      description: "Introductory security concepts and safe-computing practices."
+    - category: "Programming"
+      description: "Basic knowledge of Python, Java, and JavaScript, with academic exposure to computer-science fundamentals."
+    - category: "Artificial Intelligence"
+      description: "Prompt engineering, drafting documents with AI, and ethical AI usage."
+    - category: "Web Technologies"
+      description: "Basic HTML, CSS, and JavaScript knowledge."
+
+training:
+  heading: "Training & Participation"
+  items:
+    - title: "Mastering AI with Effective Prompt Engineering"
+      provider: "National Academy of Vocational Training (NAVT)"
+      period: "November 17, 2026"
+      duration: "2 hours (Online)"
+      points:
+        - "Learned to use AI tools with confidence and draft documents ethically."
+        - "Gained skills in writing clear prompts and creating presentations, images, and short videos."
+    - title: "Securing the AI Era: Agentic AI, Emerging Cyber Threats and Digital Trust"
+      provider: "OPMAHATO.COM.NP"
+      period: "November 16, 2026"
+      duration: "1 hour (Online)"
+      points:
+        - "Participated in a webinar on emerging cyber threats and digital trust in the AI era."
+        - "Certificate ID: OPM-8EB1-AC2E-24FC"
+      verification_url: "https://opmahato.com.np/verify/8eb1ac2e24fc"
+    - title: "Cybersecurity Essentials for Everyone"
+      provider: "OPMAHATO.COM.NP"
+      period: "October 27–28, 2026"
+      duration: "3 hours total"
+      points:
+        - "Participated in an introductory cybersecurity learning program."
+        - "Certificate ID: OPM-7140-6C3C-43BE"
+      verification_url: "https://opmahato.com.np/verify/71406c3c43be"
+
+practical_learning:
+  heading: "Practical Learning"
+  items:
+    - "Developing familiarity with Windows and Linux environments."
+    - "Studying computer hardware, software, and networking fundamentals."
+    - "Practising basic web-development and programming concepts."
+    - "Learning cybersecurity fundamentals through guided study and practical exercises."
+
+strengths:
+  heading: "Personal Strengths"
+  items:
+    - "Willingness to learn new technologies"
+    - "Patient approach to problem-solving"
+    - "Interest in understanding computer systems"
+    - "Able to follow instructions and work independently"
+
+career_interests:
+  heading: "Career Interests"
+  items:
+    - "IT Support"
+    - "Help Desk Support"
+    - "Desktop Support"
+    - "Cybersecurity"
+    - "Computer & Network Troubleshooting"
+
+download:
+  label: "Download PDF Version ↗"
+  file: "assets/resume/bishwas-acharya-cv.pdf"
