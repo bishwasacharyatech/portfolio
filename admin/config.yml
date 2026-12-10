@@ -1,3 +1,4 @@
+
 backend:
   name: git-gateway
   repo: bishwasacharyatech/portfolio
@@ -8,91 +9,289 @@ backend:
 media_folder: "assets/images/uploads"
 public_folder: "/assets/images/uploads"
 
+# --------------------------------------------------
+# COLLECTIONS
+# --------------------------------------------------
+
 collections:
-  # 1. Blog Posts
+
+  # 1. BLOG POSTS
   - name: "blog"
     label: "Blog Posts"
+    label_singular: "Post"
+    description: "Write and publish articles on your website."
     folder: "_posts"
     create: true
+    delete: false
     slug: "{{year}}-{{month}}-{{day}}-{{slug}}"
-    fields:
-      - { label: "Title", name: "title", widget: "string" }
-      - { label: "Publish Date", name: "date", widget: "datetime" }
-      - { label: "Category", name: "category", widget: "string", default: "Linux & Cybersecurity" }
-      - { label: "Read Time", name: "read_time", widget: "string", default: "4 min read" }
-      - { label: "Excerpt / Summary", name: "description", widget: "text" }
-      - { label: "Featured Image", name: "image", widget: "image", required: false }
-      - { label: "Body", name: "body", widget: "markdown" }
+    summary: "{{title}} - {{date}}"
+    sortable_fields:
+      - date
+      - title
 
+    fields:
+      - label: "Post Title"
+        name: "title"
+        widget: "string"
+        hint: "Enter the title readers will see."
+
+      - label: "Publish Date"
+        name: "date"
+        widget: "datetime"
+        default: "{{now}}"
+        hint: "The current date and time are filled automatically."
+
+      - label: "Category"
+        name: "category"
+        widget: "string"
+        default: "Linux & Cybersecurity"
+        hint: "Example: Linux, Technology, Tutorials."
+
+      - label: "Reading Time"
+        name: "read_time"
+        widget: "string"
+        default: "4 min read"
+        hint: "Enter an estimated reading time, such as 5 min read."
+
+      - label: "Short Description"
+        name: "description"
+        widget: "text"
+        hint: "Write a short introduction to your article."
+
+      - label: "Featured Image"
+        name: "image"
+        widget: "image"
+        required: false
+        hint: "Upload the main image for your article."
+
+      - label: "Article Content"
+        name: "body"
+        widget: "richtext"
+        hint: "Write your article. Use headings, bold text, links, lists, quotes and images."
+
+  # 2. PROJECTS
   - name: "projects"
     label: "Projects"
+    label_singular: "Project"
+    description: "Manage the projects displayed on your portfolio."
     folder: "_projects"
     create: true
-    delete: true
+    delete: false
     slug: "{{slug}}"
-    sortable_fields: ["order", "title"]
-    fields:
-      - { label: "Title", name: "title", widget: "string" }
-      - { label: "Kicker", name: "kicker", widget: "string" }
-      - { label: "Summary", name: "description", widget: "text" }
-      - { label: "Filter Category", name: "category", widget: "select", options: ["web", "security"] }
-      - { label: "Tech Stack", name: "tags", widget: "list" }
-      - { label: "Status", name: "status", widget: "string" }
-      - { label: "Link Label", name: "link_label", widget: "string", required: false }
-      - { label: "Link URL", name: "link_url", widget: "string", required: false }
-      - { label: "GitHub URL", name: "github", widget: "string", required: false }
-      - { label: "Live Demo URL", name: "demo", widget: "string", required: false }
-      - { label: "Order", name: "order", widget: "number", default: 1 }
-      - { label: "Details", name: "body", widget: "markdown", required: false }
+    summary: "{{title}} - {{status}}"
+    sortable_fields:
+      - order
+      - title
 
+    fields:
+      - label: "Project Title"
+        name: "title"
+        widget: "string"
+        hint: "Enter your project name."
+
+      - label: "Small Heading"
+        name: "kicker"
+        widget: "string"
+        hint: "A short label displayed above the project title."
+
+      - label: "Project Summary"
+        name: "description"
+        widget: "text"
+        hint: "Explain what the project does in a few sentences."
+
+      - label: "Project Category"
+        name: "category"
+        widget: "select"
+        options:
+          - label: "Web"
+            value: "web"
+          - label: "Security"
+            value: "security"
+
+      - label: "Technologies Used"
+        name: "tags"
+        widget: "list"
+        hint: "Add technologies one by one."
+
+      - label: "Project Status"
+        name: "status"
+        widget: "string"
+        hint: "Example: Completed, In Development."
+
+      - label: "Link Button Text"
+        name: "link_label"
+        widget: "string"
+        required: false
+
+      - label: "Link URL"
+        name: "link_url"
+        widget: "string"
+        required: false
+
+      - label: "GitHub Repository URL"
+        name: "github"
+        widget: "string"
+        required: false
+
+      - label: "Live Demo URL"
+        name: "demo"
+        widget: "string"
+        required: false
+
+      - label: "Display Order"
+        name: "order"
+        widget: "number"
+        default: 1
+        value_type: "int"
+
+      - label: "Project Details"
+        name: "body"
+        widget: "richtext"
+        required: false
+        hint: "Explain the project, features, development process and technical details."
+
+  # 3. LABS
   - name: "labs"
     label: "Labs"
+    label_singular: "Lab"
+    description: "Manage practical experiments and technical learning."
     folder: "_labs"
     create: true
-    delete: true
+    delete: false
     slug: "{{slug}}"
-    sortable_fields: ["order", "title"]
-    fields:
-      - { label: "Lab Title", name: "title", widget: "string" }
-      - { label: "Summary", name: "description", widget: "text" }
-      - { label: "Tools Used", name: "tools", widget: "list" }
-      - { label: "Status", name: "status", widget: "select", options: ["Planned", "In Progress", "Completed"] }
-      - { label: "Order", name: "order", widget: "number", default: 1 }
-      - { label: "Lab Notes", name: "body", widget: "markdown", required: false }
+    summary: "{{title}} - {{status}}"
+    sortable_fields:
+      - order
+      - title
 
-  # 4. Certificates
+    fields:
+      - label: "Lab Title"
+        name: "title"
+        widget: "string"
+
+      - label: "Short Description"
+        name: "description"
+        widget: "text"
+        hint: "Describe the experiment or practical activity."
+
+      - label: "Tools and Technologies"
+        name: "tools"
+        widget: "list"
+        hint: "Add each tool separately."
+
+      - label: "Lab Status"
+        name: "status"
+        widget: "select"
+        options:
+          - "Planned"
+          - "In Progress"
+          - "Completed"
+
+      - label: "Display Order"
+        name: "order"
+        widget: "number"
+        default: 1
+        value_type: "int"
+
+      - label: "Lab Notes"
+        name: "body"
+        widget: "richtext"
+        required: false
+        hint: "Write experiment steps, observations, results and lessons learned."
+
+  # 4. CERTIFICATES
   - name: "certificates"
     label: "Certificates"
+    label_singular: "Certificate"
+    description: "Upload and manage your certificates."
     folder: "_certificates"
     create: true
+    delete: false
     slug: "{{slug}}"
-    fields:
-      - { label: "Icon", name: "icon", widget: "string", default: "🏅" }
-      - { label: "Type", name: "type", widget: "string", default: "CERTIFICATE OF PARTICIPATION" }
-      - { label: "Title", name: "title", widget: "string" }
-      - { label: "Issuer", name: "issuer", widget: "text" }
-      - { label: "Details (Issued, Duration, ID)", name: "details", widget: "list", required: false }
-      - { label: "Certificate PDF / Image", name: "file", widget: "file" }
-      - { label: "Verify / Secondary Link Label", name: "verify_label", widget: "string", required: false }
-      - { label: "Verify / Secondary URL", name: "verify_url", widget: "string", required: false }
-      - { label: "Featured on Home", name: "featured", widget: "boolean", default: true }
-      - { label: "Order", name: "order", widget: "number", default: 1 }
+    summary: "{{title}} - {{issuer}}"
+    sortable_fields:
+      - order
+      - title
 
+    fields:
+      - label: "Certificate Icon"
+        name: "icon"
+        widget: "string"
+        default: "\U0001F3C5"
+        hint: "Choose an icon: medal, shield or graduation cap."
+
+      - label: "Certificate Type"
+        name: "type"
+        widget: "string"
+        default: "CERTIFICATE OF COMPLETION"
+
+      - label: "Certificate Title"
+        name: "title"
+        widget: "string"
+
+      - label: "Issuing Organization"
+        name: "issuer"
+        widget: "text"
+
+      - label: "Certificate Details"
+        name: "details"
+        widget: "list"
+        required: false
+        hint: "Add issue date, duration, certificate ID or other details."
+
+      - label: "Certificate PDF or Image"
+        name: "file"
+        widget: "file"
+        hint: "Upload the original certificate PDF or image."
+
+      - label: "Verification Button Text"
+        name: "verify_label"
+        widget: "string"
+        required: false
+        default: "Verify Certificate"
+
+      - label: "Verification URL"
+        name: "verify_url"
+        widget: "string"
+        required: false
+
+      - label: "Feature on Homepage"
+        name: "featured"
+        widget: "boolean"
+        default: true
+
+      - label: "Display Order"
+        name: "order"
+        widget: "number"
+        default: 1
+        value_type: "int"
+
+  # 5. WEBSITE PAGES
   - name: "site_pages"
     label: "Website Pages"
+    description: "Edit the text, headings, sections and buttons on your website."
+
     files:
+
+      # HOME PAGE
       - label: "Home"
         name: "index"
         file: "_data/cms_pages/index.yml"
         fields:
-          - { label: "SEO Title", name: "title", widget: "string" }
-          - { label: "SEO Description", name: "description", widget: "text" }
+
+          - label: "SEO Title"
+            name: "title"
+            widget: "string"
+
+          - label: "SEO Description"
+            name: "description"
+            widget: "text"
 
           - label: "Hero Section"
             name: "hero"
             widget: "object"
             fields:
-              - { label: "Eyebrow", name: "eyebrow", widget: "string" }
+              - { label: "Small Heading", name: "eyebrow", widget: "string" }
               - { label: "Greeting", name: "greeting", widget: "string" }
               - { label: "Name", name: "name", widget: "string" }
               - { label: "Tagline", name: "tagline", widget: "string" }
@@ -101,18 +300,18 @@ collections:
                 name: "primary_button"
                 widget: "object"
                 fields:
-                  - { label: "Text", name: "label", widget: "string" }
-                  - { label: "URL", name: "url", widget: "string" }
+                  - { label: "Button Text", name: "label", widget: "string" }
+                  - { label: "Destination URL", name: "url", widget: "string" }
               - label: "Secondary Button"
                 name: "secondary_button"
                 widget: "object"
                 fields:
-                  - { label: "Text", name: "label", widget: "string" }
-                  - { label: "URL", name: "url", widget: "string" }
+                  - { label: "Button Text", name: "label", widget: "string" }
+                  - { label: "Destination URL", name: "url", widget: "string" }
               - { label: "Availability Status", name: "status", widget: "string" }
               - { label: "Location", name: "location", widget: "string" }
               - { label: "Education Label", name: "education", widget: "string" }
-              - { label: "Profile Photo Path", name: "photo", widget: "string" }
+              - { label: "Profile Photo", name: "photo", widget: "image" }
               - { label: "Photo Alt Text", name: "photo_alt", widget: "string" }
               - { label: "Photo Caption", name: "photo_caption", widget: "string" }
 
@@ -120,7 +319,7 @@ collections:
             name: "focus"
             widget: "object"
             fields:
-              - { label: "Eyebrow", name: "eyebrow", widget: "string" }
+              - { label: "Small Heading", name: "eyebrow", widget: "string" }
               - { label: "Heading", name: "title", widget: "string" }
               - { label: "Highlighted Heading", name: "highlight", widget: "string" }
               - { label: "Description", name: "description", widget: "text" }
@@ -129,32 +328,32 @@ collections:
                 widget: "list"
                 fields:
                   - { label: "Icon", name: "icon", widget: "string" }
-                  - { label: "Kicker", name: "kicker", widget: "string" }
-                  - { label: "Title", name: "title", widget: "string" }
+                  - { label: "Small Heading", name: "kicker", widget: "string" }
+                  - { label: "Card Title", name: "title", widget: "string" }
                   - { label: "Description", name: "description", widget: "text" }
 
           - label: "Certificates Section"
             name: "certificates"
             widget: "object"
             fields:
-              - { label: "Eyebrow", name: "eyebrow", widget: "string" }
+              - { label: "Small Heading", name: "eyebrow", widget: "string" }
               - { label: "Heading", name: "title", widget: "string" }
               - { label: "Highlighted Heading", name: "highlight", widget: "string" }
               - label: "All Certificates Button"
                 name: "button"
                 widget: "object"
                 fields:
-                  - { label: "Text", name: "label", widget: "string" }
-                  - { label: "URL", name: "url", widget: "string" }
+                  - { label: "Button Text", name: "label", widget: "string" }
+                  - { label: "Destination URL", name: "url", widget: "string" }
               - label: "Homepage Certificate Cards"
                 name: "items"
                 widget: "list"
                 fields:
                   - { label: "Icon", name: "icon", widget: "string" }
                   - { label: "Certificate Type", name: "type", widget: "string" }
-                  - { label: "Title", name: "title", widget: "string" }
-                  - { label: "Issuer", name: "issuer", widget: "text" }
-                  - { label: "Certificate File Path", name: "file", widget: "string" }
+                  - { label: "Certificate Title", name: "title", widget: "string" }
+                  - { label: "Issuing Organization", name: "issuer", widget: "text" }
+                  - { label: "Certificate File", name: "file", widget: "file" }
                   - { label: "View Button Text", name: "view_label", widget: "string" }
                   - { label: "Details Button Text", name: "details_label", widget: "string" }
                   - { label: "Details URL", name: "details_url", widget: "string" }
@@ -163,15 +362,17 @@ collections:
             name: "contact"
             widget: "object"
             fields:
-              - { label: "Eyebrow", name: "eyebrow", widget: "string" }
+              - { label: "Small Heading", name: "eyebrow", widget: "string" }
               - { label: "Heading", name: "title", widget: "string" }
               - { label: "Description", name: "description", widget: "text" }
-              - label: "Button"
+              - label: "Contact Button"
                 name: "button"
                 widget: "object"
                 fields:
-                  - { label: "Text", name: "label", widget: "string" }
-                  - { label: "URL", name: "url", widget: "string" }
+                  - { label: "Button Text", name: "label", widget: "string" }
+                  - { label: "Destination URL", name: "url", widget: "string" }
+
+      # ABOUT PAGE
       - label: "About"
         name: "about"
         file: "_data/cms_pages/about.yml"
@@ -195,7 +396,7 @@ collections:
               - { label: "Small Heading", name: "eyebrow", widget: "string" }
               - { label: "Heading", name: "title", widget: "string" }
               - { label: "Highlighted Heading", name: "highlight", widget: "string" }
-              - label: "Paragraphs"
+              - label: "Biography Paragraphs"
                 name: "paragraphs"
                 widget: "list"
                 field: { label: "Paragraph", name: "paragraph", widget: "text" }
@@ -209,8 +410,8 @@ collections:
                 name: "items"
                 widget: "list"
                 fields:
-                  - { label: "Label", name: "label", widget: "string" }
-                  - { label: "Value", name: "value", widget: "string" }
+                  - { label: "Fact Label", name: "label", widget: "string" }
+                  - { label: "Fact Value", name: "value", widget: "string" }
 
           - label: "Buttons"
             name: "buttons"
@@ -232,9 +433,11 @@ collections:
                 name: "steps"
                 widget: "list"
                 fields:
-                  - { label: "Number", name: "number", widget: "string" }
+                  - { label: "Step Number", name: "number", widget: "string" }
                   - { label: "Step Title", name: "title", widget: "string" }
                   - { label: "Step Description", name: "description", widget: "text" }
+
+      # SKILLS PAGE
       - label: "Skills"
         name: "skills"
         file: "_data/cms_pages/skills.yml"
@@ -255,7 +458,7 @@ collections:
             name: "groups"
             widget: "list"
             fields:
-              - { label: "Number", name: "number", widget: "string" }
+              - { label: "Group Number", name: "number", widget: "string" }
               - { label: "Group Name", name: "title", widget: "string" }
               - label: "Skills"
                 name: "skills"
@@ -278,6 +481,8 @@ collections:
                   - { label: "Button Text", name: "label", widget: "string" }
                   - { label: "Destination URL", name: "url", widget: "string" }
                   - { label: "Button Style", name: "style", widget: "select", options: ["primary", "secondary"] }
+
+      # LEARNING PAGE
       - label: "Learning"
         name: "learning"
         file: "_data/cms_pages/learning.yml"
@@ -294,12 +499,12 @@ collections:
               - { label: "Highlighted Heading", name: "highlight", widget: "string" }
               - { label: "Introduction", name: "lead", widget: "text" }
 
-          - label: "Timeline Entries"
+          - label: "Learning Timeline"
             name: "timeline"
             widget: "list"
             fields:
               - { label: "Period", name: "period", widget: "string" }
-              - { label: "Title", name: "title", widget: "string" }
+              - { label: "Learning Title", name: "title", widget: "string" }
               - { label: "Description", name: "description", widget: "text" }
 
           - label: "Call to Action"
@@ -315,6 +520,8 @@ collections:
                 fields:
                   - { label: "Button Text", name: "label", widget: "string" }
                   - { label: "Destination URL", name: "url", widget: "string" }
+
+      # RESUME PAGE
       - label: "Resume"
         name: "resume"
         file: "_data/cms_pages/resume.yml"
@@ -326,7 +533,7 @@ collections:
             name: "hero"
             widget: "object"
             fields:
-              - { label: "Eyebrow", name: "eyebrow", widget: "string" }
+              - { label: "Small Heading", name: "eyebrow", widget: "string" }
               - { label: "Heading", name: "title", widget: "string" }
               - { label: "Highlighted Heading", name: "highlight", widget: "string" }
               - { label: "Description", name: "description", widget: "text" }
@@ -341,7 +548,7 @@ collections:
                 name: "contacts"
                 widget: "list"
                 fields:
-                  - { label: "Label", name: "label", widget: "string" }
+                  - { label: "Contact Label", name: "label", widget: "string" }
                   - { label: "Displayed Value", name: "value", widget: "string" }
                   - { label: "Link URL (optional)", name: "url", widget: "string", required: false }
 
@@ -418,8 +625,10 @@ collections:
             name: "download"
             widget: "object"
             fields:
-              - { label: "Button Text", name: "label", widget: "string" }
-              - { label: "PDF File Path", name: "file", widget: "string" }
+              - { label: "Download Button Text", name: "label", widget: "string" }
+              - { label: "PDF File", name: "file", widget: "file" }
+
+      # PROJECTS PAGE
       - label: "Projects Page"
         name: "projects_page"
         file: "_data/cms_pages/projects.yml"
@@ -430,7 +639,7 @@ collections:
             name: "hero"
             widget: "object"
             fields:
-              - { label: "Eyebrow", name: "eyebrow", widget: "string" }
+              - { label: "Small Heading", name: "eyebrow", widget: "string" }
               - { label: "Heading", name: "title", widget: "string" }
               - { label: "Highlighted Heading", name: "highlight", widget: "string" }
               - { label: "Description", name: "description", widget: "text" }
@@ -441,6 +650,7 @@ collections:
               - { label: "Filter Label", name: "label", widget: "string" }
               - { label: "Filter Value", name: "value", widget: "string" }
 
+      # LABS PAGE
       - label: "Labs Page"
         name: "labs_page"
         file: "_data/cms_pages/labs.yml"
@@ -451,7 +661,7 @@ collections:
             name: "hero"
             widget: "object"
             fields:
-              - { label: "Eyebrow", name: "eyebrow", widget: "string" }
+              - { label: "Small Heading", name: "eyebrow", widget: "string" }
               - { label: "Heading", name: "title", widget: "string" }
               - { label: "Highlighted Heading", name: "highlight", widget: "string" }
               - { label: "Description", name: "description", widget: "text" }
@@ -460,9 +670,10 @@ collections:
             name: "button"
             widget: "object"
             fields:
-              - { label: "Button Label", name: "label", widget: "string" }
-              - { label: "Button URL", name: "url", widget: "string" }
+              - { label: "Button Text", name: "label", widget: "string" }
+              - { label: "Destination URL", name: "url", widget: "string" }
 
+      # CERTIFICATIONS PAGE
       - label: "Certificates Page"
         name: "certifications_page"
         file: "_data/cms_pages/certifications.yml"
@@ -473,11 +684,12 @@ collections:
             name: "hero"
             widget: "object"
             fields:
-              - { label: "Eyebrow", name: "eyebrow", widget: "string" }
+              - { label: "Small Heading", name: "eyebrow", widget: "string" }
               - { label: "Heading", name: "title", widget: "string" }
               - { label: "Highlighted Heading", name: "highlight", widget: "string" }
               - { label: "Description", name: "description", widget: "text" }
 
+      # BLOG PAGE
       - label: "Blog Page"
         name: "blog_page"
         file: "_data/cms_pages/blog.yml"
@@ -488,7 +700,7 @@ collections:
             name: "hero"
             widget: "object"
             fields:
-              - { label: "Eyebrow", name: "eyebrow", widget: "string" }
+              - { label: "Small Heading", name: "eyebrow", widget: "string" }
               - { label: "Heading", name: "title", widget: "string" }
               - { label: "Highlighted Heading", name: "highlight", widget: "string" }
               - { label: "Description", name: "description", widget: "text" }
@@ -497,8 +709,10 @@ collections:
             widget: "object"
             fields:
               - { label: "Description", name: "description", widget: "string" }
-              - { label: "Button Label", name: "button_label", widget: "string" }
+              - { label: "Button Text", name: "button_label", widget: "string" }
               - { label: "Button URL", name: "button_url", widget: "string" }
+
+      # CONTACT PAGE
       - label: "Contact"
         name: "contact"
         file: "_data/cms_pages/contact.yml"
@@ -510,7 +724,7 @@ collections:
             name: "hero"
             widget: "object"
             fields:
-              - { label: "Eyebrow", name: "eyebrow", widget: "string" }
+              - { label: "Small Heading", name: "eyebrow", widget: "string" }
               - { label: "Heading", name: "title", widget: "string" }
               - { label: "Highlighted Heading", name: "highlight", widget: "string" }
               - { label: "Description", name: "description", widget: "text" }
@@ -519,14 +733,14 @@ collections:
             name: "direct_contact"
             widget: "object"
             fields:
-              - { label: "Eyebrow", name: "eyebrow", widget: "string" }
+              - { label: "Small Heading", name: "eyebrow", widget: "string" }
               - { label: "Heading", name: "title", widget: "string" }
               - label: "Contact Details"
                 name: "items"
                 widget: "list"
                 fields:
                   - { label: "Icon", name: "icon", widget: "string" }
-                  - { label: "Label", name: "label", widget: "string" }
+                  - { label: "Contact Label", name: "label", widget: "string" }
                   - { label: "Displayed Value", name: "value", widget: "string" }
               - { label: "Contact Note", name: "note", widget: "text" }
 
@@ -534,7 +748,7 @@ collections:
             name: "message_form"
             widget: "object"
             fields:
-              - { label: "Eyebrow", name: "eyebrow", widget: "string" }
+              - { label: "Small Heading", name: "eyebrow", widget: "string" }
               - { label: "Heading", name: "title", widget: "string" }
               - { label: "Name Field Label", name: "name_label", widget: "string" }
               - { label: "Email Field Label", name: "email_label", widget: "string" }
