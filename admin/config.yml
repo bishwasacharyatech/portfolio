@@ -6,6 +6,10 @@ backend:
   identity_url: https://auth.decapbridge.com/sites/d2cb61ff-79b0-4c2b-a76d-cbd3c7000eed
   gateway_url: https://gateway.decapbridge.com
 
+logo:
+  src: /assets/logo/logo.jpg
+  show_in_header: false
+
 media_folder: "assets/images/uploads"
 public_folder: "/assets/images/uploads"
 
