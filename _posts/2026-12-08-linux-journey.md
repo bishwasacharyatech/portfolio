@@ -5,6 +5,7 @@ description: "My hands-on Linux learning journey through Ubuntu, Fedora, Linux M
 date: 2026-12-08
 category: "Linux & Operating Systems"
 read_time: "5 min read"
+permalink: /blog-post-linux-journey.html
 ---
 My interest in IT Support and cybersecurity gradually pushed me to explore something beyond the operating system I was already familiar with: Linux.
 
