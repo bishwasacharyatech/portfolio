@@ -1,10 +1,13 @@
-
 backend:
   name: git-gateway
   repo: bishwasacharyatech/portfolio
   branch: main
   identity_url: https://auth.decapbridge.com/sites/d2cb61ff-79b0-4c2b-a76d-cbd3c7000eed
   gateway_url: https://gateway.decapbridge.com
+
+site_url: https://bishwasacharya.com.np
+display_url: https://bishwasacharya.com.np
+locale: "en"
 
 logo:
   src: /assets/logo/logo.jpg
@@ -126,11 +129,13 @@ collections:
         name: "link_label"
         widget: "string"
         required: false
+        hint: "Text on the main button, for example View on GitHub."
 
       - label: "Link URL"
         name: "link_url"
         widget: "string"
         required: false
+        hint: "Where the main button goes. Leave empty if the project has no link."
 
       - label: "GitHub Repository URL"
         name: "github"
@@ -209,6 +214,8 @@ collections:
     label_singular: "Certificate"
     description: "Upload and manage your certificates."
     folder: "_certificates"
+    media_folder: "/assets/certificates"
+    public_folder: "/assets/certificates"
     create: true
     delete: false
     slug: "{{slug}}"
@@ -220,9 +227,14 @@ collections:
     fields:
       - label: "Certificate Icon"
         name: "icon"
-        widget: "string"
+        widget: "select"
         default: "\U0001F3C5"
-        hint: "Choose an icon: medal, shield or graduation cap."
+        options:
+          - { label: "Medal", value: "\U0001F3C5" }
+          - { label: "Shield", value: "\U0001F6E1\uFE0F" }
+          - { label: "Brain", value: "\U0001F9E0" }
+          - { label: "Graduation cap", value: "\U0001F393" }
+        hint: "Choose the icon shown on the certificate card."
 
       - label: "Certificate Type"
         name: "type"
@@ -294,8 +306,9 @@ collections:
           - label: "Hero Section"
             name: "hero"
             widget: "object"
+            collapsed: true
             fields:
-              - { label: "Small Heading", name: "eyebrow", widget: "string" }
+              - { label: "Small Heading", name: "eyebrow", widget: "string", hint: "Tiny label shown above the main heading." }
               - { label: "Greeting", name: "greeting", widget: "string" }
               - { label: "Name", name: "name", widget: "string" }
               - { label: "Tagline", name: "tagline", widget: "string" }
@@ -303,12 +316,14 @@ collections:
               - label: "Primary Button"
                 name: "primary_button"
                 widget: "object"
+                collapsed: true
                 fields:
                   - { label: "Button Text", name: "label", widget: "string" }
                   - { label: "Destination URL", name: "url", widget: "string" }
               - label: "Secondary Button"
                 name: "secondary_button"
                 widget: "object"
+                collapsed: true
                 fields:
                   - { label: "Button Text", name: "label", widget: "string" }
                   - { label: "Destination URL", name: "url", widget: "string" }
@@ -322,10 +337,11 @@ collections:
           - label: "Focus Section"
             name: "focus"
             widget: "object"
+            collapsed: true
             fields:
-              - { label: "Small Heading", name: "eyebrow", widget: "string" }
+              - { label: "Small Heading", name: "eyebrow", widget: "string", hint: "Tiny label shown above the main heading." }
               - { label: "Heading", name: "title", widget: "string" }
-              - { label: "Highlighted Heading", name: "highlight", widget: "string" }
+              - { label: "Highlighted Heading", name: "highlight", widget: "string", hint: "The highlighted part of the heading." }
               - { label: "Description", name: "description", widget: "text" }
               - label: "Focus Cards"
                 name: "items"
@@ -339,13 +355,15 @@ collections:
           - label: "Certificates Section"
             name: "certificates"
             widget: "object"
+            collapsed: true
             fields:
-              - { label: "Small Heading", name: "eyebrow", widget: "string" }
+              - { label: "Small Heading", name: "eyebrow", widget: "string", hint: "Tiny label shown above the main heading." }
               - { label: "Heading", name: "title", widget: "string" }
-              - { label: "Highlighted Heading", name: "highlight", widget: "string" }
+              - { label: "Highlighted Heading", name: "highlight", widget: "string", hint: "The highlighted part of the heading." }
               - label: "All Certificates Button"
                 name: "button"
                 widget: "object"
+                collapsed: true
                 fields:
                   - { label: "Button Text", name: "label", widget: "string" }
                   - { label: "Destination URL", name: "url", widget: "string" }
@@ -365,13 +383,15 @@ collections:
           - label: "Contact Section"
             name: "contact"
             widget: "object"
+            collapsed: true
             fields:
-              - { label: "Small Heading", name: "eyebrow", widget: "string" }
+              - { label: "Small Heading", name: "eyebrow", widget: "string", hint: "Tiny label shown above the main heading." }
               - { label: "Heading", name: "title", widget: "string" }
               - { label: "Description", name: "description", widget: "text" }
               - label: "Contact Button"
                 name: "button"
                 widget: "object"
+                collapsed: true
                 fields:
                   - { label: "Button Text", name: "label", widget: "string" }
                   - { label: "Destination URL", name: "url", widget: "string" }
@@ -387,19 +407,21 @@ collections:
           - label: "Hero Section"
             name: "hero"
             widget: "object"
+            collapsed: true
             fields:
-              - { label: "Small Heading", name: "eyebrow", widget: "string" }
+              - { label: "Small Heading", name: "eyebrow", widget: "string", hint: "Tiny label shown above the main heading." }
               - { label: "Main Heading", name: "title", widget: "string" }
-              - { label: "Highlighted Heading", name: "highlight", widget: "string" }
+              - { label: "Highlighted Heading", name: "highlight", widget: "string", hint: "The highlighted part of the heading." }
               - { label: "Introduction", name: "lead", widget: "text" }
 
           - label: "Biography"
             name: "biography"
             widget: "object"
+            collapsed: true
             fields:
-              - { label: "Small Heading", name: "eyebrow", widget: "string" }
+              - { label: "Small Heading", name: "eyebrow", widget: "string", hint: "Tiny label shown above the main heading." }
               - { label: "Heading", name: "title", widget: "string" }
-              - { label: "Highlighted Heading", name: "highlight", widget: "string" }
+              - { label: "Highlighted Heading", name: "highlight", widget: "string", hint: "The highlighted part of the heading." }
               - label: "Biography Paragraphs"
                 name: "paragraphs"
                 widget: "list"
@@ -408,6 +430,7 @@ collections:
           - label: "Quick Facts"
             name: "quick_facts"
             widget: "object"
+            collapsed: true
             fields:
               - { label: "Section Heading", name: "eyebrow", widget: "string" }
               - label: "Fact Items"
@@ -428,10 +451,11 @@ collections:
           - label: "How I Work Section"
             name: "process"
             widget: "object"
+            collapsed: true
             fields:
-              - { label: "Small Heading", name: "eyebrow", widget: "string" }
+              - { label: "Small Heading", name: "eyebrow", widget: "string", hint: "Tiny label shown above the main heading." }
               - { label: "Heading", name: "title", widget: "string" }
-              - { label: "Highlighted Heading", name: "highlight", widget: "string" }
+              - { label: "Highlighted Heading", name: "highlight", widget: "string", hint: "The highlighted part of the heading." }
               - { label: "Description", name: "description", widget: "text" }
               - label: "Process Steps"
                 name: "steps"
@@ -452,10 +476,11 @@ collections:
           - label: "Hero Section"
             name: "hero"
             widget: "object"
+            collapsed: true
             fields:
-              - { label: "Small Heading", name: "eyebrow", widget: "string" }
+              - { label: "Small Heading", name: "eyebrow", widget: "string", hint: "Tiny label shown above the main heading." }
               - { label: "Main Heading", name: "title", widget: "string" }
-              - { label: "Highlighted Heading", name: "highlight", widget: "string" }
+              - { label: "Highlighted Heading", name: "highlight", widget: "string", hint: "The highlighted part of the heading." }
               - { label: "Introduction", name: "lead", widget: "text" }
 
           - label: "Skill Groups"
@@ -474,8 +499,9 @@ collections:
           - label: "Call to Action"
             name: "cta"
             widget: "object"
+            collapsed: true
             fields:
-              - { label: "Small Heading", name: "eyebrow", widget: "string" }
+              - { label: "Small Heading", name: "eyebrow", widget: "string", hint: "Tiny label shown above the main heading." }
               - { label: "Heading", name: "title", widget: "string" }
               - { label: "Description", name: "description", widget: "text" }
               - label: "Buttons"
@@ -497,10 +523,11 @@ collections:
           - label: "Hero Section"
             name: "hero"
             widget: "object"
+            collapsed: true
             fields:
-              - { label: "Small Heading", name: "eyebrow", widget: "string" }
+              - { label: "Small Heading", name: "eyebrow", widget: "string", hint: "Tiny label shown above the main heading." }
               - { label: "Main Heading", name: "title", widget: "string" }
-              - { label: "Highlighted Heading", name: "highlight", widget: "string" }
+              - { label: "Highlighted Heading", name: "highlight", widget: "string", hint: "The highlighted part of the heading." }
               - { label: "Introduction", name: "lead", widget: "text" }
 
           - label: "Learning Timeline"
@@ -514,13 +541,15 @@ collections:
           - label: "Call to Action"
             name: "cta"
             widget: "object"
+            collapsed: true
             fields:
-              - { label: "Small Heading", name: "eyebrow", widget: "string" }
+              - { label: "Small Heading", name: "eyebrow", widget: "string", hint: "Tiny label shown above the main heading." }
               - { label: "Heading", name: "title", widget: "string" }
               - { label: "Description", name: "description", widget: "text" }
               - label: "Button"
                 name: "button"
                 widget: "object"
+                collapsed: true
                 fields:
                   - { label: "Button Text", name: "label", widget: "string" }
                   - { label: "Destination URL", name: "url", widget: "string" }
@@ -536,15 +565,17 @@ collections:
           - label: "Page Header"
             name: "hero"
             widget: "object"
+            collapsed: true
             fields:
-              - { label: "Small Heading", name: "eyebrow", widget: "string" }
+              - { label: "Small Heading", name: "eyebrow", widget: "string", hint: "Tiny label shown above the main heading." }
               - { label: "Heading", name: "title", widget: "string" }
-              - { label: "Highlighted Heading", name: "highlight", widget: "string" }
+              - { label: "Highlighted Heading", name: "highlight", widget: "string", hint: "The highlighted part of the heading." }
               - { label: "Description", name: "description", widget: "text" }
 
           - label: "Profile"
             name: "profile"
             widget: "object"
+            collapsed: true
             fields:
               - { label: "Name", name: "name", widget: "string" }
               - { label: "Professional Headline", name: "headline", widget: "string" }
@@ -559,6 +590,7 @@ collections:
           - label: "Career Objective"
             name: "objective"
             widget: "object"
+            collapsed: true
             fields:
               - { label: "Heading", name: "heading", widget: "string" }
               - { label: "Description", name: "description", widget: "text" }
@@ -566,6 +598,7 @@ collections:
           - label: "Education"
             name: "education"
             widget: "object"
+            collapsed: true
             fields:
               - { label: "Section Heading", name: "heading", widget: "string" }
               - label: "Education Entries"
@@ -579,6 +612,7 @@ collections:
           - label: "Technical Knowledge"
             name: "technical_knowledge"
             widget: "object"
+            collapsed: true
             fields:
               - { label: "Section Heading", name: "heading", widget: "string" }
               - label: "Knowledge Areas"
@@ -591,6 +625,7 @@ collections:
           - label: "Training & Participation"
             name: "training"
             widget: "object"
+            collapsed: true
             fields:
               - { label: "Section Heading", name: "heading", widget: "string" }
               - label: "Training Entries"
@@ -607,6 +642,7 @@ collections:
           - label: "Practical Learning"
             name: "practical_learning"
             widget: "object"
+            collapsed: true
             fields:
               - { label: "Section Heading", name: "heading", widget: "string" }
               - { label: "Learning Activities", name: "items", widget: "list" }
@@ -614,6 +650,7 @@ collections:
           - label: "Personal Strengths"
             name: "strengths"
             widget: "object"
+            collapsed: true
             fields:
               - { label: "Section Heading", name: "heading", widget: "string" }
               - { label: "Strengths", name: "items", widget: "list" }
@@ -621,6 +658,7 @@ collections:
           - label: "Career Interests"
             name: "career_interests"
             widget: "object"
+            collapsed: true
             fields:
               - { label: "Section Heading", name: "heading", widget: "string" }
               - { label: "Interests", name: "items", widget: "list" }
@@ -628,6 +666,7 @@ collections:
           - label: "PDF Download"
             name: "download"
             widget: "object"
+            collapsed: true
             fields:
               - { label: "Download Button Text", name: "label", widget: "string" }
               - { label: "PDF File", name: "file", widget: "file" }
@@ -642,10 +681,11 @@ collections:
           - label: "Page Header"
             name: "hero"
             widget: "object"
+            collapsed: true
             fields:
-              - { label: "Small Heading", name: "eyebrow", widget: "string" }
+              - { label: "Small Heading", name: "eyebrow", widget: "string", hint: "Tiny label shown above the main heading." }
               - { label: "Heading", name: "title", widget: "string" }
-              - { label: "Highlighted Heading", name: "highlight", widget: "string" }
+              - { label: "Highlighted Heading", name: "highlight", widget: "string", hint: "The highlighted part of the heading." }
               - { label: "Description", name: "description", widget: "text" }
           - label: "Project Filters"
             name: "filters"
@@ -664,15 +704,17 @@ collections:
           - label: "Page Header"
             name: "hero"
             widget: "object"
+            collapsed: true
             fields:
-              - { label: "Small Heading", name: "eyebrow", widget: "string" }
+              - { label: "Small Heading", name: "eyebrow", widget: "string", hint: "Tiny label shown above the main heading." }
               - { label: "Heading", name: "title", widget: "string" }
-              - { label: "Highlighted Heading", name: "highlight", widget: "string" }
+              - { label: "Highlighted Heading", name: "highlight", widget: "string", hint: "The highlighted part of the heading." }
               - { label: "Description", name: "description", widget: "text" }
           - { label: "Learning Note", name: "note", widget: "text" }
           - label: "Learning Journey Button"
             name: "button"
             widget: "object"
+            collapsed: true
             fields:
               - { label: "Button Text", name: "label", widget: "string" }
               - { label: "Destination URL", name: "url", widget: "string" }
@@ -687,10 +729,11 @@ collections:
           - label: "Page Header"
             name: "hero"
             widget: "object"
+            collapsed: true
             fields:
-              - { label: "Small Heading", name: "eyebrow", widget: "string" }
+              - { label: "Small Heading", name: "eyebrow", widget: "string", hint: "Tiny label shown above the main heading." }
               - { label: "Heading", name: "title", widget: "string" }
-              - { label: "Highlighted Heading", name: "highlight", widget: "string" }
+              - { label: "Highlighted Heading", name: "highlight", widget: "string", hint: "The highlighted part of the heading." }
               - { label: "Description", name: "description", widget: "text" }
 
       # BLOG PAGE
@@ -703,14 +746,16 @@ collections:
           - label: "Page Header"
             name: "hero"
             widget: "object"
+            collapsed: true
             fields:
-              - { label: "Small Heading", name: "eyebrow", widget: "string" }
+              - { label: "Small Heading", name: "eyebrow", widget: "string", hint: "Tiny label shown above the main heading." }
               - { label: "Heading", name: "title", widget: "string" }
-              - { label: "Highlighted Heading", name: "highlight", widget: "string" }
+              - { label: "Highlighted Heading", name: "highlight", widget: "string", hint: "The highlighted part of the heading." }
               - { label: "Description", name: "description", widget: "text" }
           - label: "Bottom Section"
             name: "bottom_section"
             widget: "object"
+            collapsed: true
             fields:
               - { label: "Description", name: "description", widget: "string" }
               - { label: "Button Text", name: "button_label", widget: "string" }
@@ -727,17 +772,19 @@ collections:
           - label: "Page Header"
             name: "hero"
             widget: "object"
+            collapsed: true
             fields:
-              - { label: "Small Heading", name: "eyebrow", widget: "string" }
+              - { label: "Small Heading", name: "eyebrow", widget: "string", hint: "Tiny label shown above the main heading." }
               - { label: "Heading", name: "title", widget: "string" }
-              - { label: "Highlighted Heading", name: "highlight", widget: "string" }
+              - { label: "Highlighted Heading", name: "highlight", widget: "string", hint: "The highlighted part of the heading." }
               - { label: "Description", name: "description", widget: "text" }
 
           - label: "Direct Contact Section"
             name: "direct_contact"
             widget: "object"
+            collapsed: true
             fields:
-              - { label: "Small Heading", name: "eyebrow", widget: "string" }
+              - { label: "Small Heading", name: "eyebrow", widget: "string", hint: "Tiny label shown above the main heading." }
               - { label: "Heading", name: "title", widget: "string" }
               - label: "Contact Details"
                 name: "items"
@@ -751,8 +798,9 @@ collections:
           - label: "Message Form"
             name: "message_form"
             widget: "object"
+            collapsed: true
             fields:
-              - { label: "Small Heading", name: "eyebrow", widget: "string" }
+              - { label: "Small Heading", name: "eyebrow", widget: "string", hint: "Tiny label shown above the main heading." }
               - { label: "Heading", name: "title", widget: "string" }
               - { label: "Name Field Label", name: "name_label", widget: "string" }
               - { label: "Email Field Label", name: "email_label", widget: "string" }

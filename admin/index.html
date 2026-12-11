@@ -1,4 +1,3 @@
-
 <!doctype html>
 <html lang="en">
 <head>
@@ -192,15 +191,38 @@
         Website Administration System
       </div>
 
+      <p class="loading-footer">
+        <a href="../index.html" style="color:#60a5fa;text-decoration:none">&larr; Back to website</a>
+      </p>
+
     </div>
   </div>
 
-  <!-- Decap CMS -->
+  <noscript>
+    <p style="position:fixed;inset:0;display:grid;place-items:center;margin:0;padding:20px;background:#0b1020;color:#e5e7eb;font-family:system-ui,sans-serif;text-align:center;z-index:10000">
+      The admin dashboard needs JavaScript. Please enable it and reload.
+    </p>
+  </noscript>
+
+  <!-- Decap CMS: exact version + integrity hash, so a changed file on the CDN will not run -->
   <script
-    src="https://unpkg.com/decap-cms@^3.12.0/dist/decap-cms.js"
+    src="https://unpkg.com/decap-cms@3.18.0/dist/decap-cms.js"
+    integrity="sha384-Vu0vdYOBhK+2KywHCtNZ9sCqpzkwx358AT6pCSg8om/clLoDzpWYF41jrtEk/WMM"
+    crossorigin="anonymous"
     onload="document.getElementById('cms-loading')?.classList.add('hidden')"
-    onerror="document.querySelector('#cms-loading .connection-text').textContent='Unable to connect. Check your internet connection and refresh the page.'"
+    onerror="document.querySelector('#cms-loading .connection-text').textContent='Unable to load the dashboard. Check your internet connection and refresh the page.'"
   ></script>
+
+  <script>
+    // If the dashboard has not appeared after 15 seconds, say so instead of spinning forever.
+    setTimeout(function () {
+      var box = document.getElementById('cms-loading');
+      if (box && !box.classList.contains('hidden')) {
+        var t = box.querySelector('.connection-text');
+        if (t) t.textContent = 'This is taking longer than usual. Refresh the page, or check that you are online.';
+      }
+    }, 15000);
+  </script>
 
 </body>
 </html>
