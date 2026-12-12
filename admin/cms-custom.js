@@ -250,7 +250,7 @@
             scalarLines.length ? h('p', null, scalarLines.join(' · ')) : null,
             list.length ? h('div', { className: 'vbe-site-preview-grid' }, list.map(itemCard)) : null,
             !list.length && !scalarLines.length && !description && !object ? h('p', null, text(value)) : null);
-        }) : h('div', { className: 'vbe-site-preview-empty' }, 'Add page content in the editor to see it here.'))));
+        }) : h('div', { className: 'vbe-site-preview-empty' }, 'Add page content in the editor to see it here.')));
   }
   window.CMS.registerPreviewTemplate('site_pages', PageDraftPreview);
 })();
