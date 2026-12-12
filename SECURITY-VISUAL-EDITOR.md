@@ -23,7 +23,7 @@ No static-site editor can be made "hack-proof". These controls reduce risk and m
 
 ## Current implementation boundary
 
-The standalone GrapesJS page remains a browser-only prototype. It has no GitHub write path and does not publish; its local drafts are not a secure publishing mechanism. The schema-backed homepage visual builder is a Decap CMS custom widget and saves through the existing Git Gateway backend. Decap's editorial workflow is enabled so CMS saves create draft branches and pull requests rather than committing directly to `main`. The pull request must pass validation and be reviewed before merge. GitHub branch protection requiring the relevant checks has not yet been verified, and the DecapBridge token's Pull Requests permission has not yet been verified. Do not treat the workflow as production-ready until both are confirmed.
+The obsolete admin GrapesJS editor page (`admin/visual-editor.html` and `admin/visual-editor.js`) has been removed. The separate `builder-prototype/` directory remains an isolated, disposable demonstration and is not linked to the CMS or production publishing. The schema-backed homepage visual builder is the supported editor: it runs as a Decap CMS custom widget and saves through the existing Git Gateway backend. Decap's editorial workflow is enabled so CMS saves create draft branches and pull requests rather than committing directly to `main`. The pull request must pass validation and be reviewed before merge. GitHub branch protection requiring the relevant checks has not yet been verified, and the DecapBridge token's Pull Requests permission has not yet been verified. Do not treat the workflow as production-ready until both are confirmed.
 
 
 ## Editorial workflow requirement
