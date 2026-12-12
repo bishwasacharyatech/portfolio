@@ -1,0 +1,35 @@
+name: Validate visual editor content
+
+on:
+  pull_request:
+    paths:
+      - "_data/page_builder/**"
+      - "scripts/validate-page-builder.rb"
+      - ".github/workflows/validate-page-builder.yml"
+  push:
+    branches: [main]
+    paths:
+      - "_data/page_builder/**"
+      - "scripts/validate-page-builder.rb"
+      - ".github/workflows/validate-page-builder.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: validate-page-builder-\${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Ruby
+        uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: "3.3"
+      - name: Validate structured page data
+        run: ruby scripts/validate-page-builder.rb
