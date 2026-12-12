@@ -155,7 +155,7 @@
       if(active.type==='columns')propertyFields.push(field('Columns','columns','props','number'));
       if(active.type==='component')propertyFields.push(field('Shared component ID','component_id','props'));
       propertyFields.push(h('h4',{key:'layout-title'},'Layout & appearance'));
-      ['width','maxWidth','minHeight','padding','margin','gap','display','flexDirection','justifyContent','alignItems','fontSize','fontWeight','lineHeight','color','background','borderRadius','boxShadow'].forEach(function(k){propertyFields.push(field(k,k,'style'));});
+      ['display','position','width','height','minWidth','maxWidth','minHeight','maxHeight','margin','marginTop','marginRight','marginBottom','marginLeft','padding','paddingTop','paddingRight','paddingBottom','paddingLeft','gap','rowGap','columnGap','gridTemplateColumns','flexDirection','justifyContent','alignItems','alignSelf','fontFamily','fontSize','fontWeight','lineHeight','letterSpacing','textAlign','color','background','border','borderWidth','borderStyle','borderColor','borderRadius','boxShadow','opacity','overflow','objectFit','transform','transition','filter','textDecoration','cursor'].forEach(function(k){propertyFields.push(field(k,k,'style'));});
       propertyFields.push(h('h4',{key:'responsive-title'},'Responsive override · '+view));
       if(view!=='desktop') ['width','maxWidth','minHeight','padding','paddingTop','paddingRight','paddingBottom','paddingLeft','margin','marginTop','marginRight','marginBottom','marginLeft','gap','fontSize','lineHeight','transform'].forEach(function(k){
         var responsive=Object.assign({},active.responsive||{}), current=Object.assign({},responsive[view]||{});
