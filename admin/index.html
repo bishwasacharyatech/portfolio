@@ -205,20 +205,9 @@
     onload="document.getElementById('cms-loading')?.classList.add('hidden')"
     onerror="document.querySelector('#cms-loading .connection-text').textContent='Unable to load the dashboard. Check your internet connection and refresh the page.'"></script>
 
-  <!-- FIXED: Wrap custom scripts in load event to ensure window.CMS exists -->
-  <script>
-    window.addEventListener('load', function () {
-      if (window.CMS) {
-        var script1 = document.createElement('script');
-        script1.src = 'visual-builder.js';
-        document.body.appendChild(script1);
-
-        var script2 = document.createElement('script');
-        script2.src = 'cms-custom.js';
-        document.body.appendChild(script2);
-      }
-    });
-  </script>
+  <!-- Register custom Decap widgets before the CMS initializes on DOMContentLoaded. -->
+  <script src="visual-builder.js"></script>
+  <script src="cms-custom.js"></script>
 
   <script>
     // If the dashboard has not appeared after 15 seconds, say so instead of spinning forever.
