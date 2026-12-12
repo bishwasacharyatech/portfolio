@@ -1,6 +1,9 @@
 version: 1
 page: about
 title: "About Bishwas Acharya | BCA Student in Kavrepalanchok, Nepal"
+canonical: "https://bishwasacharya.com.np/about.html"
+image: "/assets/social-preview.jpg"
+robots: "index-follow"
 description: "Learn more about Bishwas Acharya, a BCA student at Kabhre Multiple Campus seeking an IT Support or Cybersecurity internship. Discover his background, career goals, and technical learning journey."
 design:
   color: "var(--text)"
