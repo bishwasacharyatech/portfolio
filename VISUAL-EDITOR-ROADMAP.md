@@ -23,6 +23,7 @@
 - Security review of the full dependency chain and production permissions. No static editor can be called hack-proof.
 
 ### Current release state
+- Latest CI run #303 passed on head `78f0df9ce88bf35acc07dd441d6f09378e172ac7`, including page/security validation, CMS/deployment YAML, JavaScript syntax, drag/drop interaction tests, and Jekyll build. This is not browser or publishing acceptance.
 - Feature work remains on the stacked draft PRs #8–#11; no merge or production deployment has occurred.
 - Passing CI is necessary but not sufficient. Do not mark this editor production-ready until the remaining browser, authentication, publishing, rollback, and repository-protection checks pass.
 
