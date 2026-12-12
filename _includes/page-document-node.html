@@ -103,15 +103,15 @@
 {% assign variant = include.node.props.variant | escape %}
 {% case node_type %}
   {% when "section" %}
-    <section id="{{ node_id }}" class="pd-node pd-section {{ variant }}" style="{{ node_style }}">{% for child in include.node.children %}{% include page-document-include.node.html node=child %}{% endfor %}</section>
+    <section id="{{ node_id }}" class="pd-node pd-section {{ variant }}" style="{{ node_style }}">{% for child in include.node.children %}{% include page-document-node.html node=child %}{% endfor %}</section>
   {% when "container" %}
-    <div id="{{ node_id }}" class="pd-node pd-container {{ variant }}" style="{{ node_style }}">{% for child in include.node.children %}{% include page-document-include.node.html node=child %}{% endfor %}</div>
+    <div id="{{ node_id }}" class="pd-node pd-container {{ variant }}" style="{{ node_style }}">{% for child in include.node.children %}{% include page-document-node.html node=child %}{% endfor %}</div>
   {% when "grid" %}
-    <div id="{{ node_id }}" class="pd-node pd-grid {{ variant }}" style="display:grid;{{ node_style }}">{% for child in include.node.children %}{% include page-document-include.node.html node=child %}{% endfor %}</div>
+    <div id="{{ node_id }}" class="pd-node pd-grid {{ variant }}" style="display:grid;{{ node_style }}">{% for child in include.node.children %}{% include page-document-node.html node=child %}{% endfor %}</div>
   {% when "columns" %}
-    <div id="{{ node_id }}" class="pd-node pd-columns {{ variant }}" style="display:grid;grid-template-columns:repeat({{ include.node.props.columns | default: 2 | at_least: 1 }},minmax(0,1fr));{{ node_style }}">{% for child in include.node.children %}{% include page-document-include.node.html node=child %}{% endfor %}</div>
+    <div id="{{ node_id }}" class="pd-node pd-columns {{ variant }}" style="display:grid;grid-template-columns:repeat({{ include.node.props.columns | default: 2 | at_least: 1 }},minmax(0,1fr));{{ node_style }}">{% for child in include.node.children %}{% include page-document-node.html node=child %}{% endfor %}</div>
   {% when "column" %}
-    <div id="{{ node_id }}" class="pd-node pd-column {{ variant }}" style="{{ node_style }}">{% for child in include.node.children %}{% include page-document-include.node.html node=child %}{% endfor %}</div>
+    <div id="{{ node_id }}" class="pd-node pd-column {{ variant }}" style="{{ node_style }}">{% for child in include.node.children %}{% include page-document-node.html node=child %}{% endfor %}</div>
   {% when "heading" %}
     {% assign heading_level = include.node.props.level | default: 2 %}
     {% if heading_level == 1 %}<h1 id="{{ node_id }}" class="pd-node {{ variant }}" style="{{ node_style }}">{{ include.node.props.text | escape }}</h1>
@@ -133,7 +133,7 @@
   {% when "list" %}
     <ul id="{{ node_id }}" class="pd-node {{ variant }}" style="{{ node_style }}">{% for item in include.node.props.items %}<li>{{ item | escape }}</li>{% endfor %}</ul>
   {% when "card" %}
-    <article id="{{ node_id }}" class="pd-node pd-card card {{ variant }}" style="{{ node_style }}">{% for child in include.node.children %}{% include page-document-include.node.html node=child %}{% endfor %}</article>
+    <article id="{{ node_id }}" class="pd-node pd-card card {{ variant }}" style="{{ node_style }}">{% for child in include.node.children %}{% include page-document-node.html node=child %}{% endfor %}</article>
   {% when "component" %}
     {% assign component_key = include.node.props.component_id | slugify %}
     {% assign shared_component = site.data.page_builder.components[component_key] %}
