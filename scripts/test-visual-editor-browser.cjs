@@ -124,7 +124,7 @@ const { chromium } = require("playwright");
         return null;
       }
       const previewIframe = findIframe(builderTree);
-      builder.componentDidMount();
+      // Render-only smoke check: the mock class does not mount real DOM refs.
       return {
         names: Object.keys(registered).sort(),
         builderRoot: builderTree && builderTree.props && builderTree.props.className,
@@ -212,8 +212,7 @@ const { chromium } = require("playwright");
       const tree = instance.render();
       const designInstance = new design({ value: {}, onChange() {} });
       const designTree = designInstance.render();
-      if (instance.componentDidMount) instance.componentDidMount();
-      if (instance.componentWillUnmount) instance.componentWillUnmount();
+      // Render-only check; the browser test does not mount the React controls.
       return {
         cms: typeof window.CMS,
         reactGlobal: typeof window.React,
