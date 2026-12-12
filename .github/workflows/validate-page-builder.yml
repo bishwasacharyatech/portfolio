@@ -40,6 +40,8 @@ jobs:
         run: ruby scripts/validate-page-builder.rb
       - name: Run page-builder security tests
         run: ruby scripts/test-page-builder-validator.rb
+      - name: Validate Decap CMS configuration YAML
+        run: ruby -e 'require "yaml"; YAML.safe_load_file("admin/config.yml", aliases: true)'
       - name: Check visual editor JavaScript syntax
         run: node --check admin/visual-builder.js
       - name: Build Jekyll site without deploying
