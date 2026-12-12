@@ -30,15 +30,15 @@
   // Treat fetched page markup as untrusted before placing it in the editor canvas.
   function sanitizeImportedMarkup(markup){
     const parsed=new DOMParser().parseFromString(markup,'text/html');
-    parsed.querySelectorAll('script,iframe,object,embed,base,meta,link').forEach(node=>node.remove());
+    parsed.querySelectorAll('script,iframe,object,embed,svg,math,style,base,meta,link').forEach(node=>node.remove());
     parsed.querySelectorAll('*').forEach(node=>{
       [...node.attributes].forEach(attribute=>{
         const name=attribute.name.toLowerCase(), value=attribute.value.trim();
-        if(name.startsWith('on') || name==='srcdoc' || name==='formaction'){
+        if(name.startsWith('on') || name==='srcdoc' || name==='formaction' || name==='srcset'){
           node.removeAttribute(attribute.name); return;
         }
         if(['href','src','xlink:href','action'].includes(name)){
-          const safe=/^(https:\/\/|mailto:|tel:|\/|\.\/|\.\.\/|#)/i.test(value) ||
+          const safe=/^(https:\/\/|mailto:|tel:|\/(?!\/)|\.\/|\.\.\/|#)/i.test(value) ||
             (name==='src' && node.tagName==='IMG' && /^data:image\/(png|jpeg|gif|webp);base64,/i.test(value));
           if(!safe) node.removeAttribute(attribute.name);
         }
