@@ -122,4 +122,21 @@ class PageDocumentValidatorTest < Minitest::Test
     assert_match(/hidden must be true or false/, err)
   end
 
+  def test_accepts_seo_metadata
+    document = valid_document.merge(
+      "canonical" => "https://example.com/page",
+      "image" => "/assets/social-preview.jpg",
+      "robots" => "index-follow"
+    )
+    _out, _err, status = validate(document)
+    assert status.success?
+  end
+
+  def test_rejects_unsupported_robots_directive
+    document = valid_document.merge("robots" => "index-everything")
+    _out, err, status = validate(document)
+    refute status.success?
+    assert_match(/robots contains unsupported directives/, err)
+  end
+
 end
