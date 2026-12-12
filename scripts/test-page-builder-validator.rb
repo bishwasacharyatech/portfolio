@@ -76,4 +76,14 @@ class PageBuilderValidatorTest < Minitest::Test
     _out, _err, status = validate(data)
     refute status.success?
   end
+
+  def test_accepts_tablet_and_mobile_overrides
+    data = Marshal.load(Marshal.dump(VALID_BASE))
+    data["sections"][0]["style"] = {
+      "tabletPadding" => "24px 4%", "mobilePadding" => "16px",
+      "tabletWidth" => "100%", "mobileFontSize" => "15px"
+    }
+    _out, _err, status = validate(data)
+    assert status.success?
+  end
 end
