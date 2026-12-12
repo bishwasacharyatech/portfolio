@@ -5,16 +5,26 @@
 ### Implemented
 - Canonical version-1 nested page-document schema and strict Ruby validator with depth/node limits, unique IDs, allowlisted node/property types, safe URLs/CSS, variants, SEO metadata, and constrained layout dimensions.
 - Recursive Jekyll renderer for nested layouts, shared components, dynamic posts/projects/labs/certificates collections, contact form/details, resume content, responsive overrides, hidden nodes, and global design tokens.
-- Decap CMS multi-page document collection and a custom editor widget with navigator, selectable canvas, inspector, block library, drag/drop, duplicate/delete, undo/redo, hide/lock, style variants, spacing/effects, collection settings, and viewport switching.
-- Homepage, About, Skills, Learning, Blog, Projects, Labs, Certifications, Contact, and Resume migrated to canonical page documents. Dynamic collection data and contact/resume records remain in their existing CMS/Jekyll sources.
-- Latest CI run #257 passed page validation/security tests, reusable component checks, CMS YAML, editor JavaScript syntax, and Jekyll build.
+- Decap CMS multi-page document collection and custom editor widget with navigator, inspector, block library, nested drag/drop, duplicate/delete, undo/redo, hide/lock, style controls, and responsive overrides.
+- Homepage, About, Skills, Learning, Blog, Projects, Labs, Certifications, Contact, and Resume migrated to canonical page documents. Dynamic records remain in their existing CMS/Jekyll collections.
+- Actual-site iframe preview for supported document routes. Existing rendered elements can be selected; unsaved content, style, image, link, visibility, nesting, and order changes are overlaid in the preview. Preview changes do not modify the public site until the CMS entry is explicitly saved and published.
+- Preview synchronization removes deleted nodes and resets preview styles to the original page styles before applying current unsaved values. Preview links and image paths are checked before being applied.
+- Drag/drop now rejects invalid grid/column child types and ancestor-to-descendant moves. A Node-based interaction test suite is included in CI.
+- Production Pages workflow now builds from the triggering revision, deploys only from `main`, and does not deploy pull-request builds. The obsolete `feature/visual-builder-prototype` checkout/copy step has been removed.
+- CI validates schema/security, reusable components, canonical documents, CMS YAML, production deployment workflow YAML, editor JavaScript syntax, drag/drop interaction rules, and Jekyll build.
 
-### Remaining
-- Canvas remains structural and is not a pixel-identical live Jekyll preview.
-- Global reusable style presets/classes, media upload/library, component dependency warnings, exact responsive parity, publish/deployment status, and rollback UI remain.
-- DecapBridge login/save/draft/publish flow is not browser-verified.
-- Branch protection and deployment gating are not verified; CI alone does not block unsafe publishing.
-- No production deployment or main-branch change has occurred.
+### Remaining before production release
+- Integrated media-library picker/asset management in the visual editor; the existing Decap media folder remains configured.
+- Global reusable style presets/classes with a dedicated management interface.
+- Browser acceptance tests for same-origin iframe access, direct selection, selection sync, editing, responsive widths, drag/drop, undo/redo, and page-by-page rendering parity. The iframe preview is an actual site page with an overlay, but newly created/specialized/dynamic nodes are not yet guaranteed pixel-identical to the Jekyll renderer.
+- End-to-end DecapBridge authentication, explicit Save, editorial draft creation, approval, GitHub merge, Pages deployment completion, and rollback have not been browser-verified.
+- Deployment status and rollback UI.
+- GitHub branch protection / ruleset and required-check enforcement have not been verified. The available GitHub integration cannot read the branch-protection endpoint, so this remains an owner-side repository setting to confirm.
+- Security review of the full dependency chain and production permissions. No static editor can be called hack-proof.
+
+### Current release state
+- Feature work remains on the stacked draft PRs #8–#11; no merge or production deployment has occurred.
+- Passing CI is necessary but not sufficient. Do not mark this editor production-ready until the remaining browser, authentication, publishing, rollback, and repository-protection checks pass.
 
 ## Product target
 
