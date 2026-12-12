@@ -5,7 +5,7 @@ require "uri"
 PATH_TO_DATA = ARGV[0] || "_data/page_builder/pages/example.yml"
 NODE_TYPES = %w[section container grid columns column heading text image button spacer divider list card component].freeze
 NODE_KEYS = %w[id type name props style responsive children hidden locked].freeze
-ROOT_KEYS = %w[version page title description design nodes].freeze
+ROOT_KEYS = %w[version page title description canonical image robots design nodes].freeze
 PROP_KEYS = %w[text markdown src alt href target label items level columns gap component_id caption height variant].freeze
 VARIANTS = %w[page-hero section section-tight container split section-head grid-2 grid-3 card prose lead eyebrow accent gradient-text muted hero-actions info-list info-row primary secondary].freeze
 STYLE_KEYS = %w[display position width height minWidth maxWidth minHeight maxHeight margin padding gap rowGap columnGap gridTemplateColumns flexDirection justifyContent alignItems alignSelf color background backgroundColor fontFamily fontSize fontWeight lineHeight letterSpacing textAlign textTransform border borderWidth borderStyle borderColor borderRadius boxShadow opacity overflow objectFit].freeze
@@ -143,6 +143,10 @@ fail_with("version must equal 1") unless document["version"] == 1
 fail_with("page must be a lowercase slug") unless document["page"].is_a?(String) && document["page"].match?(/\A[a-z0-9]+(?:-[a-z0-9]+)*\z/)
 safe_text!(document["title"], "title", 120) if document.key?("title")
 safe_text!(document["description"], "description", 300) if document.key?("description")
+%w[canonical image].each { |key| fail_with("#{key} must be a safe URL or asset path") if document.key?(key) && !safe_url?(document[key]) }
+if document.key?("robots")
+  fail_with("robots contains unsupported directives") unless %w[index-follow noindex-nofollow index-nofollow noindex-follow].include?(document["robots"])
+end
 fail_with("nodes must be a non-empty array") unless document["nodes"].is_a?(Array) && !document["nodes"].empty?
 validate_style!(document["design"], "design", DESIGN_KEYS) if document.key?("design")
 document["nodes"].each_with_index { |node, index| validate_node!(node, "nodes[#{index}]", 1) }
