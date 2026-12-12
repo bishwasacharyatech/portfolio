@@ -36,7 +36,7 @@ jobs:
           persist-credentials: false
 
       - name: Set up Ruby for validation
-        uses: ruby/setup-ruby@d04a0de5751d863a3a446549819cebffb0a6973 # v1.349.0
+        uses: ruby/setup-ruby@d04e0ade5751d863a3a446549819cebffb0a6973 # v1.349.0
         with:
           ruby-version: "3.3"
 
@@ -100,7 +100,7 @@ jobs:
         uses: actions/configure-pages@v5
 
       - name: Build production portfolio
-        uses: actions/jekyll-build-pages@44a6be6beabd48582f863aeeb6cb2151cc1716697 # v1.0.13
+        uses: actions/jekyll-build-pages@44a6e6beabd48582f863aeeb6cb2151cc1716697 # v1.0.13
         with:
           source: ./production
           destination: ./_site
