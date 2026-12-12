@@ -22,7 +22,7 @@
     if (type==='columns') n.props={columns:2};
     if (type==='spacer') n.props={height:'24px'};
     if (type==='list') n.props={items:['First item','Second item']};
-    if (type==='collection') n.props={collection:'posts',limit:6,showDescription:true,showTags:true};
+    if (type==='collection') n.props={collection:'posts',limit:6,showDescription:true,showTags:true,showDate:true};
     if (type==='component') n.props={component_id:''};
     return n;
   }
