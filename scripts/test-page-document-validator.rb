@@ -1,0 +1,79 @@
+require "minitest/autorun"
+require "tmpdir"
+require "yaml"
+require "open3"
+
+class PageDocumentValidatorTest < Minitest::Test
+  def validate(document)
+    Dir.mktmpdir("page-document") do |dir|
+      path = File.join(dir, "page.yml")
+      File.write(path, YAML.dump(document))
+      Open3.capture3("ruby", "scripts/validate-page-document.rb", path)
+    end
+  end
+
+  def valid_document
+    {
+      "version" => 1, "page" => "home", "title" => "Home",
+      "nodes" => [
+        { "id" => "hero-section", "type" => "section", "children" => [
+          { "id" => "hero-heading", "type" => "heading", "props" => { "text" => "Hello" }, "style" => { "fontSize" => "42px" } }
+        ] }
+      ]
+    }
+  end
+
+  def test_accepts_valid_nested_document
+    _out, _err, status = validate(valid_document)
+    assert status.success?
+  end
+
+  def test_rejects_unknown_node_type
+    document = valid_document
+    document["nodes"][0]["type"] = "script"
+    _out, err, status = validate(document)
+    refute status.success?
+    assert_match(/type is unsupported/, err)
+  end
+
+  def test_rejects_duplicate_ids
+    document = valid_document
+    document["nodes"][0]["children"] << { "id" => "hero-heading", "type" => "text", "props" => { "text" => "Duplicate" } }
+    _out, err, status = validate(document)
+    refute status.success?
+    assert_match(/duplicated/, err)
+  end
+
+  def test_rejects_javascript_url
+    document = valid_document
+    document["nodes"][0]["children"][0] = { "id" => "bad-button", "type" => "button", "props" => { "href" => "javascript:alert(1)" } }
+    _out, err, status = validate(document)
+    refute status.success?
+    assert_match(/safe URL or asset path/, err)
+  end
+
+  def test_rejects_unsafe_css
+    document = valid_document
+    document["nodes"][0]["style"] = { "background" => "url(https://evil.test/x)" }
+    _out, err, status = validate(document)
+    refute status.success?
+    assert_match(/unsafe CSS/, err)
+  end
+
+  def test_rejects_leaf_with_children
+    document = valid_document
+    document["nodes"][0]["children"][0]["children"] = [{ "id" => "nested-text", "type" => "text" }]
+    _out, err, status = validate(document)
+    refute status.success?
+    assert_match(/cannot contain child nodes/, err)
+  end
+
+  def test_rejects_excessive_nesting
+    node = { "id" => "deep-node", "type" => "section" }
+    13.times { |i| node = { "id" => "deep-#{i}-node", "type" => "section", "children" => [node] } }
+    document = valid_document.merge("nodes" => [node])
+    _out, err, status = validate(document)
+    refute status.success?
+    assert_match(/maximum nesting depth/, err)
+  end
+end
