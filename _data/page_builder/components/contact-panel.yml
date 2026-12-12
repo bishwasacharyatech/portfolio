@@ -1,7 +1,0 @@
-name: "Contact Panel"
-type: "cta"
-eyebrow: "Let's connect"
-title: "Have a project or opportunity in mind?"
-description: "Use this shared panel on any supported page. Edit this library entry once to update every page that references it."
-button_label: "Contact me"
-button_url: "contact.html"
