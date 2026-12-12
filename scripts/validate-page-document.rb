@@ -131,7 +131,7 @@ def validate_node!(node, path, depth)
 
   children = node.fetch("children", [])
   fail_with("#{path}.children must be an array") unless children.is_a?(Array)
-  if %w[heading text image button spacer divider list component].include?(type) && !children.empty?
+  if %w[heading text image button spacer divider list component collection].include?(type) && !children.empty?
     fail_with("#{path} (#{type}) cannot contain child nodes")
   end
   if %w[grid columns].include?(type) && children.any? { |child| !child.is_a?(Hash) || !%w[column card].include?(child["type"]) }
