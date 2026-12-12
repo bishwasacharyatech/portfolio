@@ -71,8 +71,9 @@
     });
 
     if (component.getClasses) {
-      var classes = component.getClasses().map(function (item) { return item.get('name'); })
-        .filter(function (name) { return /^[A-Za-z0-9_-]{1,60}$/.test(name); });
+      var classes = component.getClasses().map(function (item) {
+        return typeof item === 'string' ? item : (item && item.get ? item.get('name') : '');
+      }).filter(function (name) { return /^[A-Za-z0-9_-]{1,60}$/.test(name); });
       if (classes.length) attrs['class'] = Array.from(new Set((attrs['class'] || '').split(/\s+/).concat(classes).filter(Boolean))).join(' ');
     }
 
