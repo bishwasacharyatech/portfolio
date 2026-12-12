@@ -247,7 +247,7 @@
               onDragStart:function(){setDragIndex(index);},
               onDragOver:function(e){e.preventDefault();},
               onDrop:function(e){e.preventDefault();if(dragIndex!==null)move(dragIndex,index);setDragIndex(null);}},
-              h('button',{type:'button',className:'vbe-pick',onClick:function(){setSelected(index);}},(index+1)+'. '+(section.type||'section').replace(/_/g,' ')),
+              h('button',{type:'button',className:'vbe-pick',onClick:function(){setSelected(index);setSelectedItem(null);}},(index+1)+'. '+(section.type||'section').replace(/_/g,' ')),
               h('div',{className:'vbe-row-actions'},
                 h('button',{type:'button',title:'Move up',onClick:function(){move(index,index-1);}},'↑'),
                 h('button',{type:'button',title:'Move down',onClick:function(){move(index,index+1);}},'↓')
