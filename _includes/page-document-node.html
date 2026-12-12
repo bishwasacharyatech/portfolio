@@ -287,6 +287,8 @@
       </form>
       <p class="note">{{ contact_form_data.note | escape }}</p>
     </section>
+  {% when "resume_content" %}
+    <div id="{{ node_id }}" class="pd-node resume-document-content {{ variant }}" style="{{ node_style }}">{% include resume-document-body.html %}</div>
   {% when "component" %}
     {% assign component_key = include.node.props.component_id | slugify %}
     {% assign shared_component = site.data.page_builder.components[component_key] %}
