@@ -235,7 +235,9 @@
             value && !currentExists ? h('option',{value:value},'Current reference: '+value+' (not in library)') : null,
             filtered.map(function(item){return h('option',{key:item.id,value:item.id},(item.name||item.title||item.id)+' · '+item.type+' · '+item.id);})
           ),
-          h('small',{className:'vbe-muted'},componentStatus==='error'?'Could not load the public component index. Check the site build and reload.':componentStatus==='loading'?'Loading available shared components…':componentOptions.length?'Select a component. Changes to its library entry update every page that references it.':'No components found. Create one in the CMS Reusable Components collection, then reload this editor.')
+          h('small',{className:'vbe-muted'},componentStatus==='error'?'Could not load the public component index. Check the site build and reload.':componentStatus==='loading'?'Loading available shared components…':componentOptions.length?'Select a component. Changes to its library entry update every page that references it.':'No components found. Create one in the CMS Reusable Components collection, then reload this editor.'),
+          value ? h('button',{type:'button',className:'vbe-action',style:{marginTop:9,width:'100%'},onClick:function(){window.location.hash='#/collections/reusable_components/entries/'+encodeURIComponent(value);}},'Edit shared component ↗') : null,
+          value ? h('small',{className:'vbe-muted'},'Opens the Git-backed component editor. Your changes are saved as a CMS draft; they are not published until approved.') : null
         );
       }
       var control=kind==='textarea'?h('textarea',inputProps):h('input',Object.assign({type:kind==='url'?'url':kind==='image'?'text':'text',placeholder:kind==='image'?'Image path, e.g. /assets/photo.jpg':''},inputProps));
@@ -397,6 +399,45 @@
     );
   }
 
+  function ReusableComponentPreview(props) {
+    var entry = props && props.entry;
+    function read(key) {
+      if (!entry || typeof entry.getIn !== 'function') return '';
+      var value = entry.getIn(['data', key]);
+      if (value && typeof value.toJS === 'function') value = value.toJS();
+      return value == null ? '' : value;
+    }
+
+    var type = String(read('type') || 'text');
+    var name = String(read('name') || 'Untitled component');
+    var eyebrow = String(read('eyebrow') || '');
+    var title = String(read('title') || 'Your component title');
+    var description = String(read('description') || '');
+    var body = String(read('body') || '');
+    var icon = String(read('icon') || '');
+    var buttonLabel = String(read('button_label') || '');
+    var cardStyle = {
+      maxWidth: 760, margin: '24px auto', padding: 30, borderRadius: 18,
+      border: '1px solid #334155', background: '#111827', color: '#e5e7eb',
+      fontFamily: 'Inter,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif',
+      boxShadow: '0 16px 40px rgba(15,23,42,.18)'
+    };
+    var content = [];
+    if (eyebrow) content.push(h('div',{key:'eyebrow',style:{fontSize:12,fontWeight:700,letterSpacing:1.5,textTransform:'uppercase',color:'#60a5fa',marginBottom:10}},eyebrow));
+    if (type === 'feature_card' && icon) content.push(h('div',{key:'icon',style:{fontSize:34,marginBottom:12}},icon));
+    content.push(h(type === 'feature_card' ? 'h2' : 'h1',{key:'title',style:{fontSize:type==='feature_card'?26:32,lineHeight:1.2,margin:'0 0 14px',color:'#f8fafc'}},title));
+    if (description) content.push(h('p',{key:'description',style:{fontSize:16,lineHeight:1.7,color:'#cbd5e1',margin:'0 0 14px'}},description));
+    if (type === 'text' && body) content.push(h('div',{key:'body',style:{fontSize:15,lineHeight:1.8,color:'#d1d5db',whiteSpace:'pre-wrap'}},body));
+    if (type === 'cta' && buttonLabel) content.push(h('div',{key:'button',style:{display:'inline-block',marginTop:8,padding:'11px 17px',borderRadius:9,background:'#2563eb',color:'#fff',fontWeight:700}},buttonLabel));
+    if (!description && !body && !buttonLabel && type !== 'feature_card') content.push(h('p',{key:'empty',style:{color:'#94a3b8'}},'Add component content using the fields in the editor.'));
+    return h('div',{style:{padding:24,background:'#0b1220',minHeight:260}},
+      h('div',{style:{maxWidth:820,margin:'0 auto 14px',color:'#475569',fontSize:11,fontWeight:800,letterSpacing:1.2}},'LIVE PREVIEW · '+name.toUpperCase()+' · '+type.toUpperCase()),
+      h('article',{style:cardStyle},content),
+      h('p',{style:{maxWidth:760,margin:'0 auto',fontSize:12,lineHeight:1.6,color:'#64748b'}},'Preview updates as you edit the component fields. The published website uses the site theme and layout; this preview is representative, not a pixel-perfect page render.')
+    );
+  }
+
   window.CMS.registerWidget('visual_page_builder', VisualBuilderControl);
   window.CMS.registerWidget('visual_design_tokens', VisualDesignControl);
+  window.CMS.registerPreviewTemplate('reusable_components', ReusableComponentPreview);
 })();
