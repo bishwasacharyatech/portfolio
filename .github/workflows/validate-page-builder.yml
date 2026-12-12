@@ -12,9 +12,14 @@ on:
       - "scripts/**"
       - ".github/workflows/validate-page-builder.yml"
   push:
-    branches: [main, feature/advanced-visual-editor-security]
+    branches: [main, feature/visual-editor-phase-2]
     paths:
       - "_data/page_builder/**"
+      - "_includes/page-builder.html"
+      - "admin/config.yml"
+      - "admin/index.html"
+      - "admin/visual-builder.js"
+      - "SECURITY-VISUAL-EDITOR.md"
       - "scripts/**"
       - ".github/workflows/validate-page-builder.yml"
 
