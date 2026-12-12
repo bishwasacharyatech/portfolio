@@ -174,15 +174,18 @@
         {% assign collection_count = collection_count | plus: 1 %}
         {% if include.node.props.collection == "certificates" %}
           <article class="certificate-card card reveal">
-            {% if item.thumbnail %}<div class="cert-thumb"><img src="{{ item.thumbnail | relative_url }}" alt="Certificate: {{ item.title | escape }}" loading="lazy"></div>{% else %}<div class="certificate-icon" aria-hidden="true">{{ item.icon | default: "🏅" }}</div>{% endif %}
+            {% if item.thumbnail %}<div class="cert-thumb"><img src="{{ item.thumbnail | relative_url }}" alt="Certificate: {{ item.title | escape }}" loading="lazy"></div>{% else %}<div class="certificate-icon" aria-hidden="true">{{ item.icon | default: "🏅" | escape }}</div>{% endif %}
             <div class="certificate-info">
               <span class="card-kicker">{{ item.type | default: "CERTIFICATE" | escape }}</span>
               <h3>{{ item.title | escape }}</h3>
-              <p>{{ item.issuer | newline_to_br }}</p>
+              <p>{{ item.issuer | escape | newline_to_br }}</p>
               {% if item.details %}<div class="certificate-details">{% for detail in item.details %}<span>{{ detail | escape }}</span>{% endfor %}</div>{% endif %}
               <div class="certificate-actions">
                 {% if item.file %}<a class="btn btn-primary" href="{{ item.file | relative_url }}" target="_blank" rel="noopener noreferrer">View Certificate ↗</a>{% endif %}
-                {% if item.verify_url %}<a class="btn btn-secondary" href="{{ item.verify_url | escape }}" target="_blank" rel="noopener noreferrer">{{ item.verify_label | default: "Verify Online ↗" | escape }}</a>{% endif %}
+                {% if item.verify_url %}
+                  {% assign verify_scheme = item.verify_url | slice: 0, 8 %}
+                  {% if verify_scheme == "https://" %}<a class="btn btn-secondary" href="{{ item.verify_url | escape }}" target="_blank" rel="noopener noreferrer">{{ item.verify_label | default: "Verify Online ↗" | escape }}</a>{% endif %}
+                {% endif %}
               </div>
             </div>
           </article>
