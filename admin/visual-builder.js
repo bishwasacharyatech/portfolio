@@ -229,13 +229,13 @@
         var currentExists = componentOptions.some(function(item) { return item.id === value; });
         return h('div',{className:'vbe-field',key:key},
           h('span',null,label),
-          h('input',{type:'search',value:componentSearch,placeholder:'Search by component name or type…',onChange:function(e){setComponentSearch(e.target.value);}}),
-          h('select',{value:value||'',disabled:componentStatus!=='ready'||!componentOptions.length,onChange:function(e){onValue(e.target.value);},style:{marginTop:7}},
-            h('option',{value:''},componentStatus==='loading'?'Loading library…':componentStatus==='error'?'Library could not be loaded':'Choose a component…'),
-            value && !currentExists ? h('option',{value:value},'Current reference: '+value+' (not in library)') : null,
+          h('input',{type:'search',value:componentSearch,placeholder:'Search published components…',onChange:function(e){setComponentSearch(e.target.value);}}),
+          h('select',{value:currentExists ? value : '',disabled:componentStatus!=='ready'||!componentOptions.length,onChange:function(e){onValue(e.target.value);},style:{marginTop:7}},
+            h('option',{value:''},componentStatus==='loading'?'Loading library…':componentStatus==='error'?'Library could not be loaded':'Choose a published component…'),
             filtered.map(function(item){return h('option',{key:item.id,value:item.id},(item.name||item.title||item.id)+' · '+item.type+' · '+item.id);})
           ),
-          h('small',{className:'vbe-muted'},componentStatus==='error'?'Could not load the public component index. Check the site build and reload.':componentStatus==='loading'?'Loading available shared components…':componentOptions.length?'Select a component. Changes to its library entry update every page that references it.':'No components found. Create one in the CMS Reusable Components collection, then reload this editor.')
+          h('input',{type:'text',value:value||'',placeholder:'Or enter component ID (e.g. contact-panel)',pattern:'[a-z0-9]+(?:-[a-z0-9]+)*',onChange:function(e){onValue(e.target.value.trim().toLowerCase());},style:{marginTop:7}}),
+          h('small',{className:'vbe-muted'},componentStatus==='error'?'The published library index could not be loaded. You can still enter a component ID manually.':componentStatus==='loading'?'Loading published components; you can also enter an ID manually.':'Choose a published component or enter its file slug. A component must exist in the published library before the live page can render it.')
         );
       }
       var control=kind==='textarea'?h('textarea',inputProps):h('input',Object.assign({type:kind==='url'?'url':kind==='image'?'text':'text',placeholder:kind==='image'?'Image path, e.g. /assets/photo.jpg':''},inputProps));
