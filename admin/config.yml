@@ -2,8 +2,11 @@ backend:
   name: git-gateway
   repo: bishwasacharyatech/portfolio
   branch: main
+  squash_merges: true
   identity_url: https://auth.decapbridge.com/sites/d2cb61ff-79b0-4c2b-a76d-cbd3c7000eed
   gateway_url: https://gateway.decapbridge.com
+
+publish_mode: editorial_workflow
 
 site_url: https://bishwasacharya.com.np
 display_url: https://bishwasacharya.com.np
