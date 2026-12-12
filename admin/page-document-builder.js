@@ -13,6 +13,16 @@
   var VARIANTS = ['page-hero','section','section-tight','container','split','section-head','grid-2','grid-3','card','hero','hero-photo','card-icon','cta-row','prose','lead','eyebrow','accent','gradient-text','muted','hero-actions','info-list','info-row','primary','secondary'];
   function plain(v) { return v && typeof v.toJS === 'function' ? v.toJS() : (v || []); }
   function id() { return 'node-' + Math.random().toString(36).slice(2,10); }
+  function safePreviewUrl(value) {
+    if (typeof value !== 'string' || !value || /[\\s\\\\\\x00-\\x1f]/.test(value)) return false;
+    if (value.charAt(0)==='/') return value.indexOf('//')!==0 && value.split('/').indexOf('..')===-1;
+    if (value.indexOf('./')===0) return value.split('/').indexOf('..')===-1;
+    if (value.charAt(0)==='#') return true;
+    if (/^https:\\/\\//i.test(value)) { try { var u=new URL(value); return u.protocol==='https:' && !!u.hostname && !u.username && !u.password; } catch(e) { return false; } }
+    if (/^mailto:/i.test(value)) return /^mailto:[^@\\s]+@[^@\\s]+$/i.test(value);
+    if (/^tel:/i.test(value)) return /^tel:\\+?[0-9().-]{3,32}$/i.test(value);
+    return /^[A-Za-z0-9][A-Za-z0-9._\\/-]*$/.test(value) && value.split('/').indexOf('..')===-1;
+  }
   function defaults(type) {
     var n = {id:id(),type:type,props:{},style:{},children:[]};
     if (type==='heading') { n.props={text:'New heading',level:2}; }
@@ -148,7 +158,7 @@
           }
           else if(n.type==='image'){
             var img=el.querySelector('img');
-            if(img&&n.props.src)img.setAttribute('src',n.props.src);
+            if(img&&safePreviewUrl(n.props.src))img.setAttribute('src',n.props.src);\n            else if(img)img.removeAttribute('src');
             if(img)img.setAttribute('alt',n.props.alt||'');
             var cap=el.querySelector('figcaption');if(cap)cap.textContent=n.props.caption||'';
           }
@@ -208,13 +218,36 @@
     }
     function remove() {if(!selected || (active&&active.locked))return;commit(removeNode(nodes,selected));setSelected(null);}
     function containsNode(node,targetId){return (node.children||[]).some(function(child){return child.id===targetId||containsNode(child,targetId);});}
+    function parentOf(targetId) {
+      var result=null;
+      function scan(list,parent) {
+        (list||[]).some(function(n) {
+          if(n.id===targetId){result=parent;return true;}
+          return scan(n.children,n.id);
+        });
+      }
+      scan(nodes,null);
+      return result;
+    }
     function reorder(dragId,targetId) {
       if(!dragId||!targetId||dragId===targetId)return;
-      var dragged=findNode(nodes,dragId); if(!dragged || dragged.locked || containsNode(dragged,targetId))return;
-      var next=removeNode(nodes,dragId);
-      var target=findNode(next,targetId);
+      var dragged=findNode(nodes,dragId);
+      if(!dragged || dragged.locked || containsNode(dragged,targetId))return;
+      var target=findNode(nodes,targetId);
       if(!target || target.locked)return;
-      if(CONTAINERS.indexOf(target.type)!==-1) next=patchTree(next,targetId,Object.assign({},target,{children:(target.children||[]).concat([dragged])}));
+      var targetParent=parentOf(targetId);
+      var destinationIsContainer=CONTAINERS.indexOf(target.type)!==-1;
+      if(!destinationIsContainer && !targetParent && !target)return;
+      if(destinationIsContainer && ['grid','columns'].indexOf(target.type)!==-1 && ['column','card'].indexOf(dragged.type)===-1)return;
+      if(!destinationIsContainer && targetParent) {
+        var parentNode=findNode(nodes,targetParent);
+        if(parentNode && ['grid','columns'].indexOf(parentNode.type)!==-1 && ['column','card'].indexOf(dragged.type)===-1)return;
+      }
+      if(!destinationIsContainer && CONTAINERS.indexOf(target.type)===-1 && target.children && target.children.length)return;
+      var next=removeNode(nodes,dragId);
+      var remainingTarget=findNode(next,targetId);
+      if(!remainingTarget)return;
+      if(destinationIsContainer) next=patchTree(next,targetId,Object.assign({},remainingTarget,{children:(remainingTarget.children||[]).concat([dragged])}));
       else next=insertAt(next,targetId,dragged,true);
       commit(next);setSelected(dragId);setDragging(null);
     }
