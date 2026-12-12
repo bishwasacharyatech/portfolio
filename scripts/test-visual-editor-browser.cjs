@@ -48,7 +48,7 @@ const { chromium } = require("playwright");
     assert.match(builderSource, /registerWidget\(['"]visual_design_tokens['"]/);
     assert.match(builderSource, /function renderDraftSection/);
     assert.match(builderSource, /data-vbe-section/);
-    assert.match(builderSource, /Live site preview/);
+    assert.match(builderSource, /window\.VBEPreview\.renderDraftSection/);
     assert.match(builderSource, /function safeCssValue/);
     assert.match(builderSource, /position:relative;grid-column:1/);
     assert.match(builderSource, /VisualDesignWidget = createClass/);
@@ -59,10 +59,15 @@ const { chromium } = require("playwright");
     // (CMS.registerWidget, createClass, and h), without depending on CDN auth.
     await page.evaluate(() => {
       window.__registeredWidgets = {};
+      window.__registeredPreviews = {};
       window.CMS = {
         registerWidget(name, control) {
           window.__registeredWidgets[name] = control;
         },
+        registerPreviewTemplate(name, control) {
+          window.__registeredPreviews[name] = control;
+        },
+        registerPreviewStyle() {},
       };
       window.h = (type, props, ...children) => ({ type, props: props || {}, children });
       window.createClass = (spec) => class {
@@ -124,9 +129,7 @@ const { chromium } = require("playwright");
     assert.deepEqual(widgetRuntime.names, ["visual_design_tokens", "visual_page_builder"]);
     assert.equal(widgetRuntime.builderRoot, "vbe", "The page-builder control must render through Decap's class API");
     assert.equal(widgetRuntime.designRoot, "vbe", "The design-token control must render through Decap's class API");
-    assert.equal(widgetRuntime.previewTitle, "Live website draft preview");
-    assert.equal(widgetRuntime.previewSource, "/");
-    assert.equal(widgetRuntime.previewSandbox, "allow-same-origin");
+    assert.equal(widgetRuntime.previewTitle, null, "The left editor must not contain the preview iframe");
     await page.waitForTimeout(100);
     await page.evaluate(() => {
       const widget = window.__registeredWidgets.visual_page_builder;
@@ -139,6 +142,12 @@ const { chromium } = require("playwright");
       "http://127.0.0.1:4173/admin/cms-custom.js"
     );
     assert.equal(cmsCustomScript.status(), 200, "The CMS custom script must be served");
+    await page.addScriptTag({ url: "http://127.0.0.1:4173/admin/cms-custom.js" });
+    const previewRegistration = await page.evaluate(() => ({
+      registered: !!window.__registeredPreviews.home,
+      source: document.querySelector('script[src="/admin/cms-custom.js"]') !== null,
+    }));
+    assert.equal(previewRegistration.registered, true, "The homepage canvas must register in the right preview pane");
 
     const indexResponse = await page.request.get(
       "http://127.0.0.1:4173/assets/data/reusable-components.json"
@@ -218,7 +227,7 @@ const { chromium } = require("playwright");
     assert.deepEqual(realPageErrors, [], "The real Decap bundle must not throw browser errors");
     await realPage.close();
 
-    console.log("PASS: admin page, CMS collection contract, live iframe preview markup, mocked widget lifecycle, real Decap 3.18.0 widget registration/render, component index, and responsive entry link.");
+    console.log("PASS: admin page, CMS collection contract, right-pane preview registration, left-widget lifecycle, real Decap 3.18.0 widget registration/render, component index, and responsive entry link.");
     console.log("LIMIT: authenticated DecapBridge editing, saving, and publishing are not tested.");
   } finally {
     await browser.close();
