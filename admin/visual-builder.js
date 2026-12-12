@@ -138,7 +138,11 @@
     if (document.getElementById('visual-builder-styles')) return;
     var css = [
       '.vbe-fragment{display:contents}',
-      '.vbe{display:grid;grid-template-columns:220px minmax(320px,1fr) 290px;min-height:760px;background:#0b1020;color:#e5e7eb;border:1px solid #263653;border-radius:14px;overflow:hidden;font:13px/1.5 Inter,system-ui,sans-serif}',
+      '.vbe{display:grid;grid-template-columns:175px minmax(0,1fr);min-height:760px;background:#0b1020;color:#e5e7eb;border:1px solid #263653;border-radius:14px;overflow:visible;font:13px/1.5 Inter,system-ui,sans-serif}',
+      '.vbe-inspector{grid-column:2;border-left:0;max-height:calc(100vh - 150px);overflow:auto}',
+      '.vbe-main{position:fixed;z-index:1000;top:132px;right:0;bottom:0;width:calc(100vw - 600px);min-width:48vw;overflow:auto;border-left:1px solid #263653;box-shadow:-12px 0 32px #0004}',
+      '.vbe-frame{width:100%!important;min-height:0!important;height:calc(100vh - 190px);overflow:auto}',
+      '.vbe-frame iframe{height:calc(100vh - 235px)!important}',
       '.vbe *{box-sizing:border-box}.vbe button,.vbe input,.vbe textarea,.vbe select{font:inherit}.vbe button{cursor:pointer}',
       '.vbe-side,.vbe-inspector{padding:16px;background:#101a2d;min-width:0}.vbe-side{border-right:1px solid #263653}.vbe-inspector{border-left:1px solid #263653}',
       '.vbe-label{font-size:10px;letter-spacing:1.4px;color:#8ea6c6;font-weight:800;text-transform:uppercase;margin:0 0 12px}',
@@ -155,8 +159,8 @@
       '.vbe-field{display:block;margin:0 0 12px}.vbe-field span{display:block;font-size:11px;color:#b8c8df;margin-bottom:5px}.vbe-field input,.vbe-field textarea,.vbe-field select{width:100%;padding:8px 9px;border:1px solid #354967;border-radius:7px;background:#0b1425;color:#f1f5f9;outline:none}.vbe-field textarea{min-height:76px;resize:vertical}.vbe-field input:focus,.vbe-field textarea:focus{border-color:#60a5fa}',
       '.vbe-inspector h3{font-size:14px;margin:0 0 14px}.vbe-muted{font-size:11px;color:#8ea3bf}.vbe-item-edit{border:1px solid #293b59;border-radius:8px;padding:10px;margin:10px 0}.vbe-danger{color:#fecaca!important;border-color:#7f1d1d!important}.vbe-empty{padding:28px;text-align:center;color:#94a3b8;border:1px dashed #3a4d6c;border-radius:9px}',
       '.vbe-check{display:flex;align-items:center;gap:8px;margin:10px 0;color:#cbd5e1}.vbe-check input{accent-color:#3b82f6}',
-      '@media(max-width:1050px){.vbe{grid-template-columns:190px minmax(260px,1fr)}.vbe-inspector{grid-column:1/-1;border-left:0;border-top:1px solid #263653}}',
-      '@media(max-width:650px){.vbe{display:block}.vbe-side,.vbe-inspector{border:0;border-bottom:1px solid #263653}.vbe-section-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.vbe-canvas-items{grid-template-columns:repeat(2,minmax(0,1fr))}.vbe-frame{min-height:450px}}'
+      '@media(max-width:1050px){.vbe{grid-template-columns:190px minmax(0,1fr)}.vbe-main{position:relative;top:auto;right:auto;bottom:auto;grid-column:1/-1;width:auto;min-width:0;max-height:none}.vbe-inspector{grid-column:1/-1;border-left:0;border-top:1px solid #263653;max-height:none}.vbe-frame{height:650px}.vbe-frame iframe{height:600px!important}}',
+      '@media(max-width:650px){.vbe{display:block}.vbe-side,.vbe-inspector{border:0;border-bottom:1px solid #263653}.vbe-section-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.vbe-canvas-items{grid-template-columns:repeat(2,minmax(0,1fr))}.vbe-frame{min-height:450px;height:450px}.vbe-frame iframe{height:400px!important}}'
     ].join('');
     var style = document.createElement('style'); style.id = 'visual-builder-styles'; style.textContent = css; document.head.appendChild(style);
   }
@@ -197,8 +201,7 @@
         out='<section class="section"><div class="container"><figure class="card" style="padding:0;overflow:hidden">'+(s.image?'<img src="'+e(s.image)+'" alt="'+e(s.alt)+'" style="display:block;width:100%;max-height:560px;object-fit:cover">':'')+'<figcaption style="padding:16px 20px">'+e(s.caption)+'</figcaption></figure></div></section>'; break;
       case 'stats':
         out='<section class="section section-tight"><div class="container"><h2>'+e(s.title)+'</h2>'+cards(items,function(it){return '<article class="card"><div class="card-kicker">'+e(it.label)+'</div><h3>'+e(it.value)+'</h3><p>'+e(it.description)+'</p></article>';})+'</div></section>'; break;
-      case 'timeline':
-        out='<section class="section"><div class="container"><div class="eyebrow">'+e(s.eyebrow)+'</div><h2>'+e(s.title)+'</h2><div class="timeline">'+items.map(function(it){return '<article class="timeline-item"><div class="card-kicker">'+e(it.period)+'</div><h3>'+e(it.title)+'</h3><p>'+e(it.description)+'</p></article>';}).join('')+'</div></div></section>'; break;
+      case 'timeline':        out='<section class="section"><div class="container"><div class="eyebrow">'+e(s.eyebrow)+'</div><h2>'+e(s.title)+'</h2><div class="timeline">'+items.map(function(it){return '<article class="timeline-item"><div class="card-kicker">'+e(it.period)+'</div><h3>'+e(it.title)+'</h3><p>'+e(it.description)+'</p></article>';}).join('')+'</div></div></section>'; break;
       case 'testimonials':
         out='<section class="section"><div class="container"><div class="eyebrow">'+e(s.eyebrow)+'</div><h2>'+e(s.title)+'</h2>'+cards(items,function(it){return '<article class="card"><p>“'+e(it.quote)+'”</p><h3>'+e(it.name)+'</h3><span class="card-kicker">'+e(it.role)+'</span></article>';})+'</div></section>'; break;
       case 'faq':
@@ -397,7 +400,6 @@
       var control=kind==='textarea'?h('textarea',inputProps):h('input',Object.assign({type:kind==='url'?'url':kind==='image'?'text':'text',placeholder:kind==='image'?'Image path, e.g. /assets/photo.jpg':''},inputProps));
       return h('label',{className:'vbe-field',key:key},h('span',null,label),control);
     }
-
     function renderItems(section,index) {
       var schema=itemFields[section.type];if(!schema)return null;
       var items=section.items||[];
