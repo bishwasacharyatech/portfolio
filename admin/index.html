@@ -1,5 +1,6 @@
 <!doctype html>
 <html lang="en">
+
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -14,21 +15,9 @@
   <link rel="preconnect" href="https://unpkg.com" crossorigin />
 
   <!-- Custom favicon -->
-  <link
-    rel="icon"
-    type="image/png"
-    sizes="32x32"
-    href="../assets/favicon_io/favicon-32x32.png"
-  />
-  <link
-    rel="icon"
-    type="image/x-icon"
-    href="../assets/favicon_io/favicon.ico"
-  />
-  <link
-    rel="apple-touch-icon"
-    href="../assets/favicon_io/apple-touch-icon.png"
-  />
+  <link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon_io/favicon-32x32.png" />
+  <link rel="icon" type="image/x-icon" href="../assets/favicon_io/favicon.ico" />
+  <link rel="apple-touch-icon" href="../assets/favicon_io/apple-touch-icon.png" />
 
   <style>
     * {
@@ -57,11 +46,9 @@
       place-items: center;
       padding: 20px;
       background:
-        radial-gradient(
-          circle at 50% 40%,
+        radial-gradient(circle at 50% 40%,
           rgba(30, 64, 175, 0.18),
-          transparent 45%
-        ),
+          transparent 45%),
         #0b1020;
       color: #e5e7eb;
       transition: opacity 0.4s ease, visibility 0.4s ease;
@@ -165,7 +152,9 @@
 
 <body>
 
-  <a href="./#/edit/page_builder/home" aria-label="Open the CMS homepage visual page builder" style="position:fixed;right:18px;bottom:18px;z-index:10001;padding:12px 16px;border:1px solid #60a5fa;border-radius:10px;background:#1d4ed8;color:#fff;font:600 13px system-ui,sans-serif;text-decoration:none;box-shadow:0 8px 24px #0006">Open Visual Page Builder ↗</a>
+  <a href="./#/edit/page_builder/home" aria-label="Open the CMS homepage visual page builder"
+    style="position:fixed;right:18px;bottom:18px;z-index:10001;padding:12px 16px;border:1px solid #60a5fa;border-radius:10px;background:#1d4ed8;color:#fff;font:600 13px system-ui,sans-serif;text-decoration:none;box-shadow:0 8px 24px #0006">Open
+    Visual Page Builder ↗</a>
 
   <!-- Admin Portal loading screen -->
   <div id="cms-loading" role="status" aria-live="polite">
@@ -201,7 +190,8 @@
   </div>
 
   <noscript>
-    <p style="position:fixed;inset:0;display:grid;place-items:center;margin:0;padding:20px;background:#0b1020;color:#e5e7eb;font-family:system-ui,sans-serif;text-align:center;z-index:10000">
+    <p
+      style="position:fixed;inset:0;display:grid;place-items:center;margin:0;padding:20px;background:#0b1020;color:#e5e7eb;font-family:system-ui,sans-serif;text-align:center;z-index:10000">
       The admin dashboard needs JavaScript. Please enable it and reload.
     </p>
   </noscript>
@@ -210,17 +200,25 @@
   <script src="https://unpkg.com/immutable@4.3.7/dist/immutable.min.js"></script>
 
   <!-- Decap CMS: exact version + integrity hash, so a changed file on the CDN will not run -->
-  <script
-    src="https://unpkg.com/decap-cms@3.18.0/dist/decap-cms.js"
-    integrity="sha384-Vu0vdYOBhK+2KywHCtNZ9sCqpzkwx358AT6pCSg8om/clLoDzpWYF41jrtEk/WMM"
-    crossorigin="anonymous"
+  <script src="https://unpkg.com/decap-cms@3.18.0/dist/decap-cms.js"
+    integrity="sha384-Vu0vdYOBhK+2KywHCtNZ9sCqpzkwx358AT6pCSg8om/clLoDzpWYF41jrtEk/WMM" crossorigin="anonymous"
     onload="document.getElementById('cms-loading')?.classList.add('hidden')"
-    onerror="document.querySelector('#cms-loading .connection-text').textContent='Unable to load the dashboard. Check your internet connection and refresh the page.'"
-  ></script>
+    onerror="document.querySelector('#cms-loading .connection-text').textContent='Unable to load the dashboard. Check your internet connection and refresh the page.'"></script>
 
-  <!-- Custom visual page-builder controls and live content previews -->
-  <script src="visual-builder.js"></script>
-  <script src="cms-custom.js"></script>
+  <!-- FIXED: Wrap custom scripts in load event to ensure window.CMS exists -->
+  <script>
+    window.addEventListener('load', function () {
+      if (window.CMS) {
+        var script1 = document.createElement('script');
+        script1.src = 'visual-builder.js';
+        document.body.appendChild(script1);
+
+        var script2 = document.createElement('script');
+        script2.src = 'cms-custom.js';
+        document.body.appendChild(script2);
+      }
+    });
+  </script>
 
   <script>
     // If the dashboard has not appeared after 15 seconds, say so instead of spinning forever.
@@ -234,4 +232,5 @@
   </script>
 
 </body>
+
 </html>

@@ -118,5 +118,6 @@
     return h('div', { className: 'pb-preview' }, nodes);
   }
 
-  window.CMS.registerPreviewTemplate('page_builder', PageBuilderPreview);
+  // FIXED: The registration ID must match the file name defined in config.yml (home), not the collection name
+  window.CMS.registerPreviewTemplate('home', PageBuilderPreview);
 })();

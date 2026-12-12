@@ -1,5 +1,5 @@
 ---
-icon: 🛡️
+icon: "🛡️"
 type: CERTIFICATE OF PARTICIPATION
 title: "Securing the AI Era: Agentic AI, Emerging Cyber Threats and Digital Trust"
 issuer: |-

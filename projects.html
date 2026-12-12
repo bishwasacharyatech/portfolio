@@ -84,7 +84,18 @@ description: "View the web development and cybersecurity projects built by Bishw
         <article class="card project-card reveal" data-category="{{ project.category | default: 'web' | escape }}">
           <div class="card-kicker">{{ project.kicker | escape }}</div><h3>{{ project.title | escape }}</h3><p>{{ project.description | escape }}</p>
           <div class="tag-row">{% for tag in project.tags %}<span class="tag">{{ tag | escape }}</span>{% endfor %}</div>
-          <div class="project-bottom"><span class="project-status">{{ project.status | escape }}</span>{% if project.link_url %}<a class="btn btn-secondary btn-small" href="{{ project.link_url | escape }}" {% if project.link_url contains '://' %}target="_blank" rel="noopener"{% endif %}>{{ project.link_label | default: 'View project ↗' | escape }}</a>{% endif %}</div>
+          
+          <div class="project-bottom">
+            <span class="project-status">{{ project.status | escape }}</span>
+            <div style="display: flex; gap: 6px;">
+              {% if project.link_url %}
+                <a class="btn btn-primary btn-small" href="{{ project.link_url | escape }}" {% if project.link_url contains '://' %}target="_blank" rel="noopener"{% endif %}>{{ project.link_label | default: 'View project ↗' | escape }}</a>
+              {% endif %}
+              {% if project.github %}
+                <a class="btn btn-secondary btn-small" href="{{ project.github | escape }}" target="_blank" rel="noopener">GitHub</a>
+              {% endif %}
+            </div>
+          </div>
         </article>
         {% endfor %}
       </div>

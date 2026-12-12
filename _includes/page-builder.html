@@ -1,306 +1,671 @@
 {% comment %}Section renderer for pages managed by the Decap CMS page builder.{% endcomment %}
-{% assign pb_accent = site.data.page_builder.home.design.accent | default: '#60a5fa' %}
-{% assign pb_surface = site.data.page_builder.home.design.surface | default: '#111a2d' %}
-{% assign pb_page_bg = site.data.page_builder.home.design.pageBackground | default: 'transparent' %}
-{% assign pb_text = site.data.page_builder.home.design.text | default: 'inherit' %}
-{% assign pb_muted = site.data.page_builder.home.design.muted | default: 'inherit' %}
-{% assign pb_radius = site.data.page_builder.home.design.radius | default: '16px' %}
-{% assign pb_spacing = site.data.page_builder.home.design.sectionSpacing | default: '72px' %}
 <style>
   .page-builder {
-    --pb-accent: {% include safe-css-value.html value=pb_accent %};
-    --pb-surface: {% include safe-css-value.html value=pb_surface %};
-    --pb-page-bg: {% include safe-css-value.html value=pb_page_bg %};
-    --pb-text: {% include safe-css-value.html value=pb_text %};
-    --pb-muted: {% include safe-css-value.html value=pb_muted %};
+    --pb-accent: {
+        {
+        site.data.page_builder.home.design.accent | default: '#60a5fa' | escape
+      }
+    }
+
+    ;
+
+    --pb-surface: {
+        {
+        site.data.page_builder.home.design.surface | default: '#111a2d' | escape
+      }
+    }
+
+    ;
+
+    --pb-page-bg: {
+        {
+        site.data.page_builder.home.design.pageBackground | default: 'transparent' | escape
+      }
+    }
+
+    ;
+
+    --pb-text: {
+        {
+        site.data.page_builder.home.design.text | default: 'inherit' | escape
+      }
+    }
+
+    ;
+
+    --pb-muted: {
+        {
+        site.data.page_builder.home.design.muted | default: 'inherit' | escape
+      }
+    }
+
+    ;
     --accent: var(--pb-accent);
     color: var(--pb-text);
     background: var(--pb-page-bg);
   }
-  .page-builder .card { background-color: var(--pb-surface); border-radius: {% include safe-css-value.html value=pb_radius %}; }
-  .page-builder .muted, .page-builder .lead { color: var(--pb-muted); }
-  .page-builder-section + .page-builder-section { margin-top: {% include safe-css-value.html value=pb_spacing %}; }
-  {% for section in site.data.page_builder.home.sections %}
-    {% assign section_index = forloop.index0 %}
-    {% if section.style.tabletWidth or section.style.tabletMaxWidth or section.style.tabletMinHeight or section.style.tabletPadding or section.style.tabletMargin or section.style.tabletFontSize or section.style.tabletLineHeight or section.style.tabletLetterSpacing %}
-      @media (max-width: 992px) {
-        .page-builder-section-{{ section_index }} {
-          {% if section.style.tabletWidth != blank %}width: {% include safe-css-value.html value=section.style.tabletWidth %} !important;{% endif %}
-          {% if section.style.tabletMaxWidth != blank %}max-width: {% include safe-css-value.html value=section.style.tabletMaxWidth %} !important;{% endif %}
-          {% if section.style.tabletMinHeight != blank %}min-height: {% include safe-css-value.html value=section.style.tabletMinHeight %} !important;{% endif %}
-          {% if section.style.tabletPadding != blank %}padding: {% include safe-css-value.html value=section.style.tabletPadding %} !important;{% endif %}
-          {% if section.style.tabletMargin != blank %}margin: {% include safe-css-value.html value=section.style.tabletMargin %} !important;{% endif %}
-          {% if section.style.tabletFontSize != blank %}font-size: {% include safe-css-value.html value=section.style.tabletFontSize %} !important;{% endif %}
-          {% if section.style.tabletLineHeight != blank %}line-height: {% include safe-css-value.html value=section.style.tabletLineHeight %} !important;{% endif %}
-          {% if section.style.tabletLetterSpacing != blank %}letter-spacing: {% include safe-css-value.html value=section.style.tabletLetterSpacing %} !important;{% endif %}
+
+  .page-builder .card {
+    background-color: var(--pb-surface);
+
+    border-radius: {
+        {
+        site.data.page_builder.home.design.radius | default: '16px' | escape
+      }
+    }
+
+    ;
+  }
+
+  .page-builder .muted,
+  .page-builder .lead {
+    color: var(--pb-muted);
+  }
+
+  .page-builder-section+.page-builder-section {
+    margin-top: {
+        {
+        site.data.page_builder.home.design.sectionSpacing | default: '72px' | escape
+      }
+    }
+
+    ;
+  }
+
+    {
+    % for section in site.data.page_builder.home.sections %
+  }
+
+    {
+    % assign section_index=forloop.index0 %
+  }
+
+    {
+    % if section.style.tabletWidth or section.style.tabletMaxWidth or section.style.tabletMinHeight or section.style.tabletPadding or section.style.tabletMargin or section.style.tabletFontSize or section.style.tabletLineHeight or section.style.tabletLetterSpacing %
+  }
+
+  @media (max-width: 992px) {
+    .page-builder-section- {
+        {
+        section_index
+      }
+    }
+
+      {
+        {
+        % if section.style.tabletWidth !=blank %
+      }
+
+      width: {
+          {
+          section.style.tabletWidth | escape
         }
       }
-    {% endif %}
-    {% if section.style.mobileWidth or section.style.mobileMaxWidth or section.style.mobileMinHeight or section.style.mobilePadding or section.style.mobileMargin or section.style.mobileFontSize or section.style.mobileLineHeight or section.style.mobileLetterSpacing %}
-      @media (max-width: 600px) {
-        .page-builder-section-{{ section_index }} {
-          {% if section.style.mobileWidth != blank %}width: {% include safe-css-value.html value=section.style.mobileWidth %} !important;{% endif %}
-          {% if section.style.mobileMaxWidth != blank %}max-width: {% include safe-css-value.html value=section.style.mobileMaxWidth %} !important;{% endif %}
-          {% if section.style.mobileMinHeight != blank %}min-height: {% include safe-css-value.html value=section.style.mobileMinHeight %} !important;{% endif %}
-          {% if section.style.mobilePadding != blank %}padding: {% include safe-css-value.html value=section.style.mobilePadding %} !important;{% endif %}
-          {% if section.style.mobileMargin != blank %}margin: {% include safe-css-value.html value=section.style.mobileMargin %} !important;{% endif %}
-          {% if section.style.mobileFontSize != blank %}font-size: {% include safe-css-value.html value=section.style.mobileFontSize %} !important;{% endif %}
-          {% if section.style.mobileLineHeight != blank %}line-height: {% include safe-css-value.html value=section.style.mobileLineHeight %} !important;{% endif %}
-          {% if section.style.mobileLetterSpacing != blank %}letter-spacing: {% include safe-css-value.html value=section.style.mobileLetterSpacing %} !important;{% endif %}
+
+      !important;
+
+        {
+        % endif %
+      }
+
+        {
+        % if section.style.tabletMaxWidth !=blank %
+      }
+
+      max-width: {
+          {
+          section.style.tabletMaxWidth | escape
         }
       }
-    {% endif %}
-  {% endfor %}
+
+      !important;
+
+        {
+        % endif %
+      }
+
+        {
+        % if section.style.tabletMinHeight !=blank %
+      }
+
+      min-height: {
+          {
+          section.style.tabletMinHeight | escape
+        }
+      }
+
+      !important;
+
+        {
+        % endif %
+      }
+
+        {
+        % if section.style.tabletPadding !=blank %
+      }
+
+      padding: {
+          {
+          section.style.tabletPadding | escape
+        }
+      }
+
+      !important;
+
+        {
+        % endif %
+      }
+
+        {
+        % if section.style.tabletMargin !=blank %
+      }
+
+      margin: {
+          {
+          section.style.tabletMargin | escape
+        }
+      }
+
+      !important;
+
+        {
+        % endif %
+      }
+
+        {
+        % if section.style.tabletFontSize !=blank %
+      }
+
+      font-size: {
+          {
+          section.style.tabletFontSize | escape
+        }
+      }
+
+      !important;
+
+        {
+        % endif %
+      }
+
+        {
+        % if section.style.tabletLineHeight !=blank %
+      }
+
+      line-height: {
+          {
+          section.style.tabletLineHeight | escape
+        }
+      }
+
+      !important;
+
+        {
+        % endif %
+      }
+
+        {
+        % if section.style.tabletLetterSpacing !=blank %
+      }
+
+      letter-spacing: {
+          {
+          section.style.tabletLetterSpacing | escape
+        }
+      }
+
+      !important;
+
+        {
+        % endif %
+      }
+    }
+  }
+
+    {
+    % endif %
+  }
+
+    {
+    % if section.style.mobileWidth or section.style.mobileMaxWidth or section.style.mobileMinHeight or section.style.mobilePadding or section.style.mobileMargin or section.style.mobileFontSize or section.style.mobileLineHeight or section.style.mobileLetterSpacing %
+  }
+
+  @media (max-width: 600px) {
+    .page-builder-section- {
+        {
+        section_index
+      }
+    }
+
+      {
+        {
+        % if section.style.mobileWidth !=blank %
+      }
+
+      width: {
+          {
+          section.style.mobileWidth | escape
+        }
+      }
+
+      !important;
+
+        {
+        % endif %
+      }
+
+        {
+        % if section.style.mobileMaxWidth !=blank %
+      }
+
+      max-width: {
+          {
+          section.style.mobileMaxWidth | escape
+        }
+      }
+
+      !important;
+
+        {
+        % endif %
+      }
+
+        {
+        % if section.style.mobileMinHeight !=blank %
+      }
+
+      min-height: {
+          {
+          section.style.mobileMinHeight | escape
+        }
+      }
+
+      !important;
+
+        {
+        % endif %
+      }
+
+        {
+        % if section.style.mobilePadding !=blank %
+      }
+
+      padding: {
+          {
+          section.style.mobilePadding | escape
+        }
+      }
+
+      !important;
+
+        {
+        % endif %
+      }
+
+        {
+        % if section.style.mobileMargin !=blank %
+      }
+
+      margin: {
+          {
+          section.style.mobileMargin | escape
+        }
+      }
+
+      !important;
+
+        {
+        % endif %
+      }
+
+        {
+        % if section.style.mobileFontSize !=blank %
+      }
+
+      font-size: {
+          {
+          section.style.mobileFontSize | escape
+        }
+      }
+
+      !important;
+
+        {
+        % endif %
+      }
+
+        {
+        % if section.style.mobileLineHeight !=blank %
+      }
+
+      line-height: {
+          {
+          section.style.mobileLineHeight | escape
+        }
+      }
+
+      !important;
+
+        {
+        % endif %
+      }
+
+        {
+        % if section.style.mobileLetterSpacing !=blank %
+      }
+
+      letter-spacing: {
+          {
+          section.style.mobileLetterSpacing | escape
+        }
+      }
+
+      !important;
+
+        {
+        % endif %
+      }
+    }
+  }
+
+    {
+    % endif %
+  }
+
+    {
+    % endfor %
+  }
 </style>
 <main id="main" class="page-builder">
   {% for section in site.data.page_builder.home.sections %}
-    {% if section.enabled != false %}
-      <div class="page-builder-section page-builder-section-{{ forloop.index0 }}" style="background: {% assign css_background = section.style.background | default: 'transparent' %}{% include safe-css-value.html value=css_background %}; color: {% assign css_color = section.style.color | default: 'inherit' %}{% include safe-css-value.html value=css_color %}; text-align: {% assign css_text_align = section.style.textAlign | default: 'left' %}{% include safe-css-value.html value=css_text_align %}; border-radius: {% assign css_border_radius = section.style.borderRadius | default: '0px' %}{% include safe-css-value.html value=css_border_radius %};{% if section.style.width != blank %} width: {% include safe-css-value.html value=section.style.width %};{% endif %}{% if section.style.maxWidth != blank %} max-width: {% include safe-css-value.html value=section.style.maxWidth %};{% endif %}{% if section.style.minHeight != blank %} min-height: {% include safe-css-value.html value=section.style.minHeight %};{% endif %}{% if section.style.padding != blank %} padding: {% include safe-css-value.html value=section.style.padding %};{% endif %}{% if section.style.margin != blank %} margin: {% include safe-css-value.html value=section.style.margin %};{% endif %}{% if section.style.position != blank %} position: {% include safe-css-value.html value=section.style.position %};{% endif %}{% if section.style.top != blank %} top: {% include safe-css-value.html value=section.style.top %};{% endif %}{% if section.style.zIndex != blank %} z-index: {% include safe-css-value.html value=section.style.zIndex %};{% endif %}{% if section.style.fontSize != blank %} font-size: {% include safe-css-value.html value=section.style.fontSize %};{% endif %}{% if section.style.fontWeight != blank %} font-weight: {% include safe-css-value.html value=section.style.fontWeight %};{% endif %}{% if section.style.lineHeight != blank %} line-height: {% include safe-css-value.html value=section.style.lineHeight %};{% endif %}{% if section.style.letterSpacing != blank %} letter-spacing: {% include safe-css-value.html value=section.style.letterSpacing %};{% endif %}{% if section.style.boxShadow != blank %} box-shadow: {% include safe-css-value.html value=section.style.boxShadow %};{% endif %}{% if section.style.opacity != blank %} opacity: {% include safe-css-value.html value=section.style.opacity %};{% endif %}">
-      {% case section.type %}
-        {% when "component" %}
-          {% assign component_key = section.component_id | slugify %}
-          {% assign shared_component = site.data.page_builder.components[component_key] %}
-          {% if shared_component %}
-            <section class="section">
-              <div class="container">
-                {% case shared_component.type %}
-                  {% when "text" %}
-                    <div class="prose">
-                      {% if shared_component.eyebrow != blank %}<div class="eyebrow">{{ shared_component.eyebrow | escape }}</div>{% endif %}
-                      <h2>{{ shared_component.title | escape }}</h2>
-                      {% if shared_component.description != blank %}<p>{{ shared_component.description | escape }}</p>{% endif %}
-                      {% if shared_component.body != blank %}<p>{{ shared_component.body | escape | newline_to_br }}</p>{% endif %}
-                    </div>
-                  {% when "cta" %}
-                    <div class="card reveal cta-row">
-                      <div>
-                        {% if shared_component.eyebrow != blank %}<div class="eyebrow">{{ shared_component.eyebrow | escape }}</div>{% endif %}
-                        <h2 class="cta-title">{{ shared_component.title | escape }}</h2>
-                        {% if shared_component.description != blank %}<p class="muted cta-text">{{ shared_component.description | escape }}</p>{% endif %}
-                      </div>
-                      {% if shared_component.button_url != blank and shared_component.button_label != blank %}<a class="btn btn-primary" href="{{ shared_component.button_url | escape }}">{{ shared_component.button_label | escape }}</a>{% endif %}
-                    </div>
-                  {% when "feature_card" %}
-                    <article class="card reveal">
-                      {% if shared_component.icon != blank %}<div class="card-icon" aria-hidden="true">{{ shared_component.icon | escape }}</div>{% endif %}
-                      {% if shared_component.eyebrow != blank %}<div class="card-kicker">{{ shared_component.eyebrow | escape }}</div>{% endif %}
-                      <h3>{{ shared_component.title | escape }}</h3>
-                      {% if shared_component.description != blank %}<p>{{ shared_component.description | escape }}</p>{% endif %}
-                    </article>
-                  {% else %}
-                    <p class="muted">This reusable component has an unsupported type.</p>
-                {% endcase %}
-              </div>
-            </section>
-          {% else %}
-            <section class="section"><div class="container"><p class="muted">Reusable component not found: {{ section.component_id | escape }}</p></div></section>
-          {% endif %}
-        {% when "hero" %}
-          <section class="container hero">
-            <div class="hero-copy">
-              <div class="eyebrow">{{ section.eyebrow | escape }}</div>
-              <h1>
-                {{ section.greeting | escape }}
-                <span class="gradient-text">{{ section.name | escape }}</span>
-                <span>{{ section.tagline | escape }}</span>
-              </h1>
-              <p class="lead">{{ section.description | escape }}</p>
-              <div class="hero-actions">
-                {% if section.primary_url != blank %}
-                  <a class="btn btn-primary" href="{{ section.primary_url | relative_url }}">{{ section.primary_label | default: "Learn more" | escape }}</a>
-                {% endif %}
-                {% if section.secondary_url != blank %}
-                  <a class="btn btn-secondary" href="{{ section.secondary_url | relative_url }}">{{ section.secondary_label | default: "Learn more" | escape }}</a>
-                {% endif %}
-              </div>
-              <div class="hero-meta">
-                {% if section.status != blank %}<span><i class="status-dot" aria-hidden="true"></i>{{ section.status | escape }}</span>{% endif %}
-                {% if section.location != blank %}<span>⌖ {{ section.location | escape }}</span>{% endif %}
-                {% if section.education != blank %}<span>⌘ {{ section.education | escape }}</span>{% endif %}
-              </div>
-            </div>
-            {% if section.photo != blank %}
-              <figure class="hero-photo">
-                <img src="{{ section.photo | relative_url }}" alt="{{ section.photo_alt | escape }}" width="900" height="1200" loading="eager" fetchpriority="high" decoding="async">
-                {% if section.photo_caption != blank %}
-                  <figcaption class="hero-photo-badge"><i class="status-dot" aria-hidden="true"></i>{{ section.photo_caption | escape }}</figcaption>
-                {% endif %}
-              </figure>
-            {% endif %}
-          </section>
+  {% if section.enabled != false %}
+  <div class="page-builder-section page-builder-section-{{ forloop.index0 }}"
+    style="background: {{ section.style.background | default: 'transparent' | escape }}; color: {{ section.style.color | default: 'inherit' | escape }}; text-align: {{ section.style.textAlign | default: 'left' | escape }}; border-radius: {{ section.style.borderRadius | default: '0px' | escape }};{% if section.style.width != blank %} width: {{ section.style.width | escape }};{% endif %}{% if section.style.maxWidth != blank %} max-width: {{ section.style.maxWidth | escape }};{% endif %}{% if section.style.minHeight != blank %} min-height: {{ section.style.minHeight | escape }};{% endif %}{% if section.style.padding != blank %} padding: {{ section.style.padding | escape }};{% endif %}{% if section.style.margin != blank %} margin: {{ section.style.margin | escape }};{% endif %}{% if section.style.position != blank %} position: {{ section.style.position | escape }};{% endif %}{% if section.style.top != blank %} top: {{ section.style.top | escape }};{% endif %}{% if section.style.zIndex != blank %} z-index: {{ section.style.zIndex | escape }};{% endif %}{% if section.style.fontSize != blank %} font-size: {{ section.style.fontSize | escape }};{% endif %}{% if section.style.fontWeight != blank %} font-weight: {{ section.style.fontWeight | escape }};{% endif %}{% if section.style.lineHeight != blank %} line-height: {{ section.style.lineHeight | escape }};{% endif %}{% if section.style.letterSpacing != blank %} letter-spacing: {{ section.style.letterSpacing | escape }};{% endif %}{% if section.style.boxShadow != blank %} box-shadow: {{ section.style.boxShadow | escape }};{% endif %}{% if section.style.opacity != blank %} opacity: {{ section.style.opacity | escape }};{% endif %}">
 
-        {% when "feature_cards" %}
-          <section class="section section-tight">
-            <div class="container">
-              <div class="section-head reveal">
-                <div>
-                  <div class="eyebrow">{{ section.eyebrow | escape }}</div>
-                  <h2>{{ section.title | escape }} <span class="accent">{{ section.highlight | escape }}</span></h2>
-                </div>
-                <p>{{ section.description | escape }}</p>
-              </div>
-              <div class="grid grid-3">
-                {% for item in section.items %}
-                  <article class="card reveal">
-                    <div class="card-icon" aria-hidden="true">{{ item.icon | escape }}</div>
-                    <div class="card-kicker">{{ item.kicker | escape }}</div>
-                    <h3>{{ item.title | escape }}</h3>
-                    <p>{{ item.description | escape }}</p>
-                  </article>
-                {% endfor %}
-              </div>
-            </div>
-          </section>
-
-        {% when "certificate_list" %}
-          <section class="section">
-            <div class="container">
-              <div class="section-head reveal">
-                <div>
-                  <div class="eyebrow">{{ section.eyebrow | escape }}</div>
-                  <h2>{{ section.title | escape }} <span class="accent">{{ section.highlight | escape }}</span></h2>
-                </div>
-                <a class="btn btn-secondary btn-small" href="{{ section.button_url | relative_url }}">{{ section.button_label | default: "View all" | escape }}</a>
-              </div>
-              {% assign home_certs = site.certificates | where: "featured", true | sort: "order" %}
-              {% for cert in home_certs %}
-                <article class="certificate-card card reveal" style="margin-bottom: 20px;">
-                  {% if cert.thumbnail %}
-                    <div class="cert-thumb"><img src="{{ cert.thumbnail | relative_url }}" alt="Certificate: {{ cert.title | escape }}" loading="lazy"></div>
-                  {% else %}
-                    <div class="certificate-icon" aria-hidden="true">{{ cert.icon | default: "🏅" }}</div>
-                  {% endif %}
-                  <div class="certificate-info">
-                    <span class="card-kicker">{{ cert.type | escape }}</span>
-                    <h3>{{ cert.title | escape }}</h3>
-                    <p>{{ cert.issuer | escape | newline_to_br }}</p>
-                    <div class="certificate-actions">
-                      {% if cert.file %}<a class="btn btn-primary btn-small" href="{{ cert.file | relative_url }}" target="_blank" rel="noopener noreferrer">View Certificate ↗</a>{% endif %}
-                      <a class="btn btn-secondary btn-small" href="{{ 'certifications.html' | relative_url }}">Details</a>
-                    </div>
-                  </div>
-                </article>
-              {% endfor %}
-            </div>
-          </section>
-
-        {% when "cta" %}
-          <section class="section section-tight">
-            <div class="container">
-              <div class="card reveal cta-row">
-                <div>
-                  <div class="eyebrow">{{ section.eyebrow | escape }}</div>
-                  <h2 class="cta-title">{{ section.title | escape }}</h2>
-                  <p class="muted cta-text">{{ section.description | escape }}</p>
-                </div>
-                <a class="btn btn-primary" href="{{ section.button_url | relative_url }}">{{ section.button_label | default: "Contact" | escape }}</a>
-              </div>
-            </div>
-          </section>
-
+    {% case section.type %}
+    {% when "component" %}
+    {% assign component_key = section.component_id | slugify %}
+    {% assign shared_component = site.data.page_builder.components[component_key] %}
+    {% if shared_component %}
+    <section class="section">
+      <div class="container">
+        {% case shared_component.type %}
         {% when "text" %}
-          <section class="section">
-            <div class="container prose">
-              {% if section.eyebrow != blank %}<div class="eyebrow">{{ section.eyebrow | escape }}</div>{% endif %}
-              {% if section.title != blank %}<h2>{{ section.title | escape }}</h2>{% endif %}
-              {{ section.body | escape | newline_to_br }}
-            </div>
-          </section>
-
-        {% when "image_banner" %}
-          <section class="section">
-            <div class="container">
-              <figure class="card" style="padding:0;overflow:hidden;">
-                {% if section.image != blank %}<img src="{{ section.image | relative_url }}" alt="{{ section.alt | escape }}" loading="lazy" style="display:block;width:100%;max-height:560px;object-fit:cover;">{% endif %}
-                {% if section.caption != blank %}<figcaption style="padding:16px 20px;color:var(--muted);">{{ section.caption | escape }}</figcaption>{% endif %}
-              </figure>
-            </div>
-          </section>
-
-        {% when "stats" %}
-          <section class="section section-tight">
-            <div class="container">
-              {% if section.title != blank %}<h2>{{ section.title | escape }}</h2>{% endif %}
-              <div class="grid grid-3">
-                {% for item in section.items %}
-                  <article class="card"><div class="card-kicker">{{ item.label | escape }}</div><h3>{{ item.value | escape }}</h3><p>{{ item.description | escape }}</p></article>
-                {% endfor %}
-              </div>
-            </div>
-          </section>
-
-        {% when "timeline" %}
-          <section class="section">
-            <div class="container">
-              {% if section.eyebrow != blank %}<div class="eyebrow">{{ section.eyebrow | escape }}</div>{% endif %}
-              {% if section.title != blank %}<h2>{{ section.title | escape }}</h2>{% endif %}
-              <div class="timeline">
-                {% for item in section.items %}
-                  <article class="timeline-item"><div class="card-kicker">{{ item.period | escape }}</div><h3>{{ item.title | escape }}</h3><p>{{ item.description | escape }}</p></article>
-                {% endfor %}
-              </div>
-            </div>
-          </section>
-
-        {% when "testimonials" %}
-          <section class="section">
-            <div class="container">
-              {% if section.eyebrow != blank %}<div class="eyebrow">{{ section.eyebrow | escape }}</div>{% endif %}
-              {% if section.title != blank %}<h2>{{ section.title | escape }}</h2>{% endif %}
-              <div class="grid grid-3">
-                {% for item in section.items %}
-                  <article class="card"><p>“{{ item.quote | escape }}”</p><h3>{{ item.name | escape }}</h3><span class="card-kicker">{{ item.role | escape }}</span></article>
-                {% endfor %}
-              </div>
-            </div>
-          </section>
-
-        {% when "faq" %}
-          <section class="section">
-            <div class="container">
-              {% if section.eyebrow != blank %}<div class="eyebrow">{{ section.eyebrow | escape }}</div>{% endif %}
-              {% if section.title != blank %}<h2>{{ section.title | escape }}</h2>{% endif %}
-              {% for item in section.items %}
-                <details class="card" style="margin:12px 0;padding:18px;">
-                  <summary><strong>{{ item.question | escape }}</strong></summary>
-                  <p>{{ item.answer | escape | newline_to_br }}</p>
-                </details>
-              {% endfor %}
-            </div>
-          </section>
-
-        {% when "logo_grid" %}
-          <section class="section section-tight">
-            <div class="container">
-              {% if section.eyebrow != blank %}<div class="eyebrow">{{ section.eyebrow | escape }}</div>{% endif %}
-              {% if section.title != blank %}<h2>{{ section.title | escape }}</h2>{% endif %}
-              {% if section.description != blank %}<p>{{ section.description | escape }}</p>{% endif %}
-              <div class="grid grid-3">
-                {% for item in section.items %}
-                  <article class="card"><div class="card-icon" aria-hidden="true">{{ item.icon | escape }}</div><h3>{{ item.name | escape }}</h3><p>{{ item.detail | escape }}</p></article>
-                {% endfor %}
-              </div>
-            </div>
-          </section>
-
-        {% when "gallery" %}
-          <section class="section">
-            <div class="container">
-              {% if section.eyebrow != blank %}<div class="eyebrow">{{ section.eyebrow | escape }}</div>{% endif %}
-              {% if section.title != blank %}<h2>{{ section.title | escape }}</h2>{% endif %}
-              {% if section.description != blank %}<p>{{ section.description | escape }}</p>{% endif %}
-              <div class="grid grid-3">
-                {% for item in section.items %}
-                  <figure class="card" style="padding:0;overflow:hidden;">
-                    {% if item.image != blank %}<img src="{{ item.image | relative_url }}" alt="{{ item.alt | escape }}" loading="lazy" style="display:block;width:100%;height:auto;">{% endif %}
-                    {% if item.caption != blank %}<figcaption style="padding:12px;">{{ item.caption | escape }}</figcaption>{% endif %}
-                  </figure>
-                {% endfor %}
-              </div>
-            </div>
-          </section>
-      {% endcase %}
+        <div class="prose">
+          {% if shared_component.eyebrow != blank %}<div class="eyebrow">{{ shared_component.eyebrow | escape }}</div>{%
+          endif %}
+          <h2>{{ shared_component.title | escape }}</h2>
+          {% if shared_component.description != blank %}<p>{{ shared_component.description | escape }}</p>{% endif %}
+          {% if shared_component.body != blank %}<p>{{ shared_component.body | escape | newline_to_br }}</p>{% endif %}
+        </div>
+        {% when "cta" %}
+        <div class="card reveal cta-row">
+          <div>
+            {% if shared_component.eyebrow != blank %}<div class="eyebrow">{{ shared_component.eyebrow | escape }}</div>
+            {% endif %}
+            <h2 class="cta-title">{{ shared_component.title | escape }}</h2>
+            {% if shared_component.description != blank %}<p class="muted cta-text">{{ shared_component.description |
+              escape }}</p>{% endif %}
+          </div>
+          {% if shared_component.button_url != blank and shared_component.button_label != blank %}<a
+            class="btn btn-primary" href="{{ shared_component.button_url | escape }}">{{ shared_component.button_label |
+            escape }}</a>{% endif %}
+        </div>
+        {% when "feature_card" %}
+        <article class="card reveal">
+          {% if shared_component.icon != blank %}<div class="card-icon" aria-hidden="true">{{ shared_component.icon |
+            escape }}</div>{% endif %}
+          {% if shared_component.eyebrow != blank %}<div class="card-kicker">{{ shared_component.eyebrow | escape }}
+          </div>{% endif %}
+          <h3>{{ shared_component.title | escape }}</h3>
+          {% if shared_component.description != blank %}<p>{{ shared_component.description | escape }}</p>{% endif %}
+        </article>
+        {% else %}
+        <p class="muted">This reusable component has an unsupported type.</p>
+        {% endcase %}
       </div>
+    </section>
+    {% else %}
+    <section class="section">
+      <div class="container">
+        <p class="muted">Reusable component not found: {{ section.component_id | escape }}</p>
+      </div>
+    </section>
     {% endif %}
+    {% when "hero" %}
+    <section class="container hero">
+      <div class="hero-copy">
+        <div class="eyebrow">{{ section.eyebrow | escape }}</div>
+        <h1>
+          {{ section.greeting | escape }}
+          <span class="gradient-text">{{ section.name | escape }}</span>
+          <span>{{ section.tagline | escape }}</span>
+        </h1>
+        <p class="lead">{{ section.description | escape }}</p>
+        <div class="hero-actions">
+          {% if section.primary_url != blank %}
+          <a class="btn btn-primary" href="{{ section.primary_url | relative_url }}">{{ section.primary_label | default:
+            "Learn more" | escape }}</a>
+          {% endif %}
+          {% if section.secondary_url != blank %}
+          <a class="btn btn-secondary" href="{{ section.secondary_url | relative_url }}">{{ section.secondary_label |
+            default: "Learn more" | escape }}</a>
+          {% endif %}
+        </div>
+        <div class="hero-meta">
+          {% if section.status != blank %}<span><i class="status-dot" aria-hidden="true"></i>{{ section.status | escape
+            }}</span>{% endif %}
+          {% if section.location != blank %}<span>⌖ {{ section.location | escape }}</span>{% endif %}
+          {% if section.education != blank %}<span>⌘ {{ section.education | escape }}</span>{% endif %}
+        </div>
+      </div>
+      {% if section.photo != blank %}
+      <figure class="hero-photo">
+        <img src="{{ section.photo | relative_url }}" alt="{{ section.photo_alt | escape }}" width="900" height="1200"
+          loading="eager" fetchpriority="high" decoding="async">
+        {% if section.photo_caption != blank %}
+        <figcaption class="hero-photo-badge"><i class="status-dot" aria-hidden="true"></i>{{ section.photo_caption |
+          escape }}</figcaption>
+        {% endif %}
+      </figure>
+      {% endif %}
+    </section>
+
+    {% when "feature_cards" %}
+    <section class="section section-tight">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <div class="eyebrow">{{ section.eyebrow | escape }}</div>
+            <h2>{{ section.title | escape }} <span class="accent">{{ section.highlight | escape }}</span></h2>
+          </div>
+          <p>{{ section.description | escape }}</p>
+        </div>
+        <div class="grid grid-3">
+          {% for item in section.items %}
+          <article class="card reveal">
+            <div class="card-icon" aria-hidden="true">{{ item.icon | escape }}</div>
+            <div class="card-kicker">{{ item.kicker | escape }}</div>
+            <h3>{{ item.title | escape }}</h3>
+            <p>{{ item.description | escape }}</p>
+          </article>
+          {% endfor %}
+        </div>
+      </div>
+    </section>
+
+    {% when "certificate_list" %}
+    <section class="section">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <div class="eyebrow">{{ section.eyebrow | escape }}</div>
+            <h2>{{ section.title | escape }} <span class="accent">{{ section.highlight | escape }}</span></h2>
+          </div>
+          <a class="btn btn-secondary btn-small" href="{{ section.button_url | relative_url }}">{{ section.button_label
+            | default: "View all" | escape }}</a>
+        </div>
+        {% assign home_certs = site.certificates | where: "featured", true | sort: "order" %}
+        {% for cert in home_certs %}
+        <article class="certificate-card card reveal" style="margin-bottom: 20px;">
+          {% if cert.thumbnail %}
+          <div class="cert-thumb"><img src="{{ cert.thumbnail | relative_url }}"
+              alt="Certificate: {{ cert.title | escape }}" loading="lazy"></div>
+          {% else %}
+          <div class="certificate-icon" aria-hidden="true">{{ cert.icon | default: "🏅" }}</div>
+          {% endif %}
+          <div class="certificate-info">
+            <span class="card-kicker">{{ cert.type | escape }}</span>
+            <h3>{{ cert.title | escape }}</h3>
+            <p>{{ cert.issuer | escape | newline_to_br }}</p>
+            <div class="certificate-actions">
+              {% if cert.file %}<a class="btn btn-primary btn-small" href="{{ cert.file | relative_url }}"
+                target="_blank" rel="noopener noreferrer">View Certificate ↗</a>{% endif %}
+              <a class="btn btn-secondary btn-small" href="{{ 'certifications.html' | relative_url }}">Details</a>
+            </div>
+          </div>
+        </article>
+        {% endfor %}
+      </div>
+    </section>
+
+    {% when "cta" %}
+    <section class="section section-tight">
+      <div class="container">
+        <div class="card reveal cta-row">
+          <div>
+            <div class="eyebrow">{{ section.eyebrow | escape }}</div>
+            <h2 class="cta-title">{{ section.title | escape }}</h2>
+            <p class="muted cta-text">{{ section.description | escape }}</p>
+          </div>
+          <a class="btn btn-primary" href="{{ section.button_url | relative_url }}">{{ section.button_label | default:
+            "Contact" | escape }}</a>
+        </div>
+      </div>
+    </section>
+
+    {% when "text" %}
+    <section class="section">
+      <div class="container prose">
+        {% if section.eyebrow != blank %}<div class="eyebrow">{{ section.eyebrow | escape }}</div>{% endif %}
+        {% if section.title != blank %}<h2>{{ section.title | escape }}</h2>{% endif %}
+        {{ section.body | markdownify }}
+      </div>
+    </section>
+
+    {% when "image_banner" %}
+    <section class="section">
+      <div class="container">
+        <figure class="card" style="padding:0;overflow:hidden;">
+          {% if section.image != blank %}<img src="{{ section.image | relative_url }}" alt="{{ section.alt | escape }}"
+            loading="lazy" style="display:block;width:100%;max-height:560px;object-fit:cover;">{% endif %}
+          {% if section.caption != blank %}<figcaption style="padding:16px 20px;color:var(--muted);">{{ section.caption
+            | escape }}</figcaption>{% endif %}
+        </figure>
+      </div>
+    </section>
+
+    {% when "stats" %}
+    <section class="section section-tight">
+      <div class="container">
+        {% if section.title != blank %}<h2>{{ section.title | escape }}</h2>{% endif %}
+        <div class="grid grid-3">
+          {% for item in section.items %}
+          <article class="card">
+            <div class="card-kicker">{{ item.label | escape }}</div>
+            <h3>{{ item.value | escape }}</h3>
+            <p>{{ item.description | escape }}</p>
+          </article>
+          {% endfor %}
+        </div>
+      </div>
+    </section>
+
+    {% when "timeline" %}
+    <section class="section">
+      <div class="container">
+        {% if section.eyebrow != blank %}<div class="eyebrow">{{ section.eyebrow | escape }}</div>{% endif %}
+        {% if section.title != blank %}<h2>{{ section.title | escape }}</h2>{% endif %}
+        <div class="timeline">
+          {% for item in section.items %}
+          <article class="timeline-item">
+            <div class="card-kicker">{{ item.period | escape }}</div>
+            <h3>{{ item.title | escape }}</h3>
+            <p>{{ item.description | escape }}</p>
+          </article>
+          {% endfor %}
+        </div>
+      </div>
+    </section>
+
+    {% when "testimonials" %}
+    <section class="section">
+      <div class="container">
+        {% if section.eyebrow != blank %}<div class="eyebrow">{{ section.eyebrow | escape }}</div>{% endif %}
+        {% if section.title != blank %}<h2>{{ section.title | escape }}</h2>{% endif %}
+        <div class="grid grid-3">
+          {% for item in section.items %}
+          <article class="card">
+            <p>“{{ item.quote | escape }}”</p>
+            <h3>{{ item.name | escape }}</h3><span class="card-kicker">{{ item.role | escape }}</span>
+          </article>
+          {% endfor %}
+        </div>
+      </div>
+    </section>
+
+    {% when "faq" %}
+    <section class="section">
+      <div class="container">
+        {% if section.eyebrow != blank %}<div class="eyebrow">{{ section.eyebrow | escape }}</div>{% endif %}
+        {% if section.title != blank %}<h2>{{ section.title | escape }}</h2>{% endif %}
+        {% for item in section.items %}
+        <details class="card" style="margin:12px 0;padding:18px;">
+          <summary><strong>{{ item.question | escape }}</strong></summary>
+          <p>{{ item.answer | escape | newline_to_br }}</p>
+        </details>
+        {% endfor %}
+      </div>
+    </section>
+
+    {% when "logo_grid" %}
+    <section class="section section-tight">
+      <div class="container">
+        {% if section.eyebrow != blank %}<div class="eyebrow">{{ section.eyebrow | escape }}</div>{% endif %}
+        {% if section.title != blank %}<h2>{{ section.title | escape }}</h2>{% endif %}
+        {% if section.description != blank %}<p>{{ section.description | escape }}</p>{% endif %}
+        <div class="grid grid-3">
+          {% for item in section.items %}
+          <article class="card">
+            <div class="card-icon" aria-hidden="true">{{ item.icon | escape }}</div>
+            <h3>{{ item.name | escape }}</h3>
+            <p>{{ item.detail | escape }}</p>
+          </article>
+          {% endfor %}
+        </div>
+      </div>
+    </section>
+
+    {% when "gallery" %}
+    <section class="section">
+      <div class="container">
+        {% if section.eyebrow != blank %}<div class="eyebrow">{{ section.eyebrow | escape }}</div>{% endif %}
+        {% if section.title != blank %}<h2>{{ section.title | escape }}</h2>{% endif %}
+        {% if section.description != blank %}<p>{{ section.description | escape }}</p>{% endif %}
+        <div class="grid grid-3">
+          {% for item in section.items %}
+          <figure class="card" style="padding:0;overflow:hidden;">
+            {% if item.image != blank %}<img src="{{ item.image | relative_url }}" alt="{{ item.alt | escape }}"
+              loading="lazy" style="display:block;width:100%;height:auto;">{% endif %}
+            {% if item.caption != blank %}<figcaption style="padding:12px;">{{ item.caption | escape }}</figcaption>{%
+            endif %}
+          </figure>
+          {% endfor %}
+        </div>
+      </div>
+    </section>
+    {% endcase %}
+  </div>
+  {% endif %}
   {% endfor %}
 </main>

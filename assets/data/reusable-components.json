@@ -5,15 +5,17 @@ permalink: /assets/data/reusable-components.json
 {
   "components": [
     {% assign shared_components = site.data.page_builder.components %}
-    {% for component_pair in shared_components %}
-      {% assign component_id = component_pair[0] %}
-      {% assign component = component_pair[1] %}
-      {
-        "id": {{ component_id | jsonify }},
-        "name": {{ component.name | default: component.title | jsonify }},
-        "title": {{ component.title | jsonify }},
-        "type": {{ component.type | jsonify }}
-      }{% unless forloop.last %},{% endunless %}
-    {% endfor %}
+    {% if shared_components %}
+      {% for component_pair in shared_components %}
+        {% assign component_id = component_pair[0] %}
+        {% assign component = component_pair[1] %}
+        {
+          "id": {{ component_id | jsonify }},
+          "name": {{ component.name | default: component.title | jsonify }},
+          "title": {{ component.title | jsonify }},
+          "type": {{ component.type | jsonify }}
+        }{% unless forloop.last %},{% endunless %}
+      {% endfor %}
+    {% endif %}
   ]
 }

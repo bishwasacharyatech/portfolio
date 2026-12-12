@@ -1,5 +1,5 @@
 ---
-icon: 🏅
+icon: "🏅"
 type: CERTIFICATE OF PARTICIPATION
 title: Cybersecurity Essentials for Everyone
 issuer: |-
@@ -7,7 +7,7 @@ issuer: |-
   Trainer: Er. Om Prakash Mahato
 details:
   - "Issued: October 27–28, 2026"
-  - "Duration: 3 hours"
+  - "Duration: 2 days (90 min/day)"
   - "ID: OPM-7140-6C3C-43BE"
 thumbnail: /assets/certificates/thumbs/cybersecurity-essentials.jpg
 file: /assets/certificates/cybersecurity-essentials.pdf
