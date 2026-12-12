@@ -18,28 +18,28 @@
     {% if section.style.tabletWidth or section.style.tabletMaxWidth or section.style.tabletMinHeight or section.style.tabletPadding or section.style.tabletMargin or section.style.tabletFontSize or section.style.tabletLineHeight or section.style.tabletLetterSpacing %}
       @media (max-width: 992px) {
         .page-builder-section-{{ section_index }} {
-          {% if section.style.tabletWidth != blank %}width: {{ section.style.tabletWidth | escape }};{% endif %}
-          {% if section.style.tabletMaxWidth != blank %}max-width: {{ section.style.tabletMaxWidth | escape }};{% endif %}
-          {% if section.style.tabletMinHeight != blank %}min-height: {{ section.style.tabletMinHeight | escape }};{% endif %}
-          {% if section.style.tabletPadding != blank %}padding: {{ section.style.tabletPadding | escape }};{% endif %}
-          {% if section.style.tabletMargin != blank %}margin: {{ section.style.tabletMargin | escape }};{% endif %}
-          {% if section.style.tabletFontSize != blank %}font-size: {{ section.style.tabletFontSize | escape }};{% endif %}
-          {% if section.style.tabletLineHeight != blank %}line-height: {{ section.style.tabletLineHeight | escape }};{% endif %}
-          {% if section.style.tabletLetterSpacing != blank %}letter-spacing: {{ section.style.tabletLetterSpacing | escape }};{% endif %}
+          {% if section.style.tabletWidth != blank %}width: {% include safe-css-value.html value=section.style.tabletWidth %} !important;{% endif %}
+          {% if section.style.tabletMaxWidth != blank %}max-width: {% include safe-css-value.html value=section.style.tabletMaxWidth %} !important;{% endif %}
+          {% if section.style.tabletMinHeight != blank %}min-height: {% include safe-css-value.html value=section.style.tabletMinHeight %} !important;{% endif %}
+          {% if section.style.tabletPadding != blank %}padding: {% include safe-css-value.html value=section.style.tabletPadding %} !important;{% endif %}
+          {% if section.style.tabletMargin != blank %}margin: {% include safe-css-value.html value=section.style.tabletMargin %} !important;{% endif %}
+          {% if section.style.tabletFontSize != blank %}font-size: {% include safe-css-value.html value=section.style.tabletFontSize %} !important;{% endif %}
+          {% if section.style.tabletLineHeight != blank %}line-height: {% include safe-css-value.html value=section.style.tabletLineHeight %} !important;{% endif %}
+          {% if section.style.tabletLetterSpacing != blank %}letter-spacing: {% include safe-css-value.html value=section.style.tabletLetterSpacing %} !important;{% endif %}
         }
       }
     {% endif %}
     {% if section.style.mobileWidth or section.style.mobileMaxWidth or section.style.mobileMinHeight or section.style.mobilePadding or section.style.mobileMargin or section.style.mobileFontSize or section.style.mobileLineHeight or section.style.mobileLetterSpacing %}
       @media (max-width: 600px) {
         .page-builder-section-{{ section_index }} {
-          {% if section.style.mobileWidth != blank %}width: {{ section.style.mobileWidth | escape }};{% endif %}
-          {% if section.style.mobileMaxWidth != blank %}max-width: {{ section.style.mobileMaxWidth | escape }};{% endif %}
-          {% if section.style.mobileMinHeight != blank %}min-height: {{ section.style.mobileMinHeight | escape }};{% endif %}
-          {% if section.style.mobilePadding != blank %}padding: {{ section.style.mobilePadding | escape }};{% endif %}
-          {% if section.style.mobileMargin != blank %}margin: {{ section.style.mobileMargin | escape }};{% endif %}
-          {% if section.style.mobileFontSize != blank %}font-size: {{ section.style.mobileFontSize | escape }};{% endif %}
-          {% if section.style.mobileLineHeight != blank %}line-height: {{ section.style.mobileLineHeight | escape }};{% endif %}
-          {% if section.style.mobileLetterSpacing != blank %}letter-spacing: {{ section.style.mobileLetterSpacing | escape }};{% endif %}
+          {% if section.style.mobileWidth != blank %}width: {% include safe-css-value.html value=section.style.mobileWidth %} !important;{% endif %}
+          {% if section.style.mobileMaxWidth != blank %}max-width: {% include safe-css-value.html value=section.style.mobileMaxWidth %} !important;{% endif %}
+          {% if section.style.mobileMinHeight != blank %}min-height: {% include safe-css-value.html value=section.style.mobileMinHeight %} !important;{% endif %}
+          {% if section.style.mobilePadding != blank %}padding: {% include safe-css-value.html value=section.style.mobilePadding %} !important;{% endif %}
+          {% if section.style.mobileMargin != blank %}margin: {% include safe-css-value.html value=section.style.mobileMargin %} !important;{% endif %}
+          {% if section.style.mobileFontSize != blank %}font-size: {% include safe-css-value.html value=section.style.mobileFontSize %} !important;{% endif %}
+          {% if section.style.mobileLineHeight != blank %}line-height: {% include safe-css-value.html value=section.style.mobileLineHeight %} !important;{% endif %}
+          {% if section.style.mobileLetterSpacing != blank %}letter-spacing: {% include safe-css-value.html value=section.style.mobileLetterSpacing %} !important;{% endif %}
         }
       }
     {% endif %}
@@ -48,7 +48,7 @@
 <main id="main" class="page-builder">
   {% for section in site.data.page_builder.home.sections %}
     {% if section.enabled != false %}
-      <div class="page-builder-section page-builder-section-{{ forloop.index0 }}" style="background: {{ section.style.background | default: 'transparent' | escape }}; color: {{ section.style.color | default: 'inherit' | escape }}; text-align: {{ section.style.textAlign | default: 'left' | escape }}; border-radius: {{ section.style.borderRadius | default: '0px' | escape }};{% if section.style.width != blank %} width: {{ section.style.width | escape }};{% endif %}{% if section.style.maxWidth != blank %} max-width: {{ section.style.maxWidth | escape }};{% endif %}{% if section.style.minHeight != blank %} min-height: {{ section.style.minHeight | escape }};{% endif %}{% if section.style.padding != blank %} padding: {{ section.style.padding | escape }};{% endif %}{% if section.style.margin != blank %} margin: {{ section.style.margin | escape }};{% endif %}{% if section.style.position != blank %} position: {{ section.style.position | escape }};{% endif %}{% if section.style.top != blank %} top: {{ section.style.top | escape }};{% endif %}{% if section.style.zIndex != blank %} z-index: {{ section.style.zIndex | escape }};{% endif %}{% if section.style.fontSize != blank %} font-size: {{ section.style.fontSize | escape }};{% endif %}{% if section.style.fontWeight != blank %} font-weight: {{ section.style.fontWeight | escape }};{% endif %}{% if section.style.lineHeight != blank %} line-height: {{ section.style.lineHeight | escape }};{% endif %}{% if section.style.letterSpacing != blank %} letter-spacing: {{ section.style.letterSpacing | escape }};{% endif %}{% if section.style.boxShadow != blank %} box-shadow: {{ section.style.boxShadow | escape }};{% endif %}{% if section.style.opacity != blank %} opacity: {{ section.style.opacity | escape }};{% endif %}">
+      <div class="page-builder-section page-builder-section-{{ forloop.index0 }}" style="background: {{ section.style.background | default: 'transparent' | escape }}; color: {{ section.style.color | default: 'inherit' | escape }}; text-align: {{ section.style.textAlign | default: 'left' | escape }}; border-radius: {{ section.style.borderRadius | default: '0px' | escape }};{% if section.style.width != blank %} width: {% include safe-css-value.html value=section.style.width %};{% endif %}{% if section.style.maxWidth != blank %} max-width: {% include safe-css-value.html value=section.style.maxWidth %};{% endif %}{% if section.style.minHeight != blank %} min-height: {% include safe-css-value.html value=section.style.minHeight %};{% endif %}{% if section.style.padding != blank %} padding: {% include safe-css-value.html value=section.style.padding %};{% endif %}{% if section.style.margin != blank %} margin: {% include safe-css-value.html value=section.style.margin %};{% endif %}{% if section.style.position != blank %} position: {% include safe-css-value.html value=section.style.position %};{% endif %}{% if section.style.top != blank %} top: {% include safe-css-value.html value=section.style.top %};{% endif %}{% if section.style.zIndex != blank %} z-index: {% include safe-css-value.html value=section.style.zIndex %};{% endif %}{% if section.style.fontSize != blank %} font-size: {% include safe-css-value.html value=section.style.fontSize %};{% endif %}{% if section.style.fontWeight != blank %} font-weight: {% include safe-css-value.html value=section.style.fontWeight %};{% endif %}{% if section.style.lineHeight != blank %} line-height: {% include safe-css-value.html value=section.style.lineHeight %};{% endif %}{% if section.style.letterSpacing != blank %} letter-spacing: {% include safe-css-value.html value=section.style.letterSpacing %};{% endif %}{% if section.style.boxShadow != blank %} box-shadow: {% include safe-css-value.html value=section.style.boxShadow %};{% endif %}{% if section.style.opacity != blank %} opacity: {% include safe-css-value.html value=section.style.opacity %};{% endif %}">
       {% case section.type %}
         {% when "component" %}
           {% assign component_key = section.component_id | slugify %}
