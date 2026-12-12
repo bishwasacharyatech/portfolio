@@ -1,15 +1,12 @@
 name: Visual editor browser smoke test
 
 on:
-  push:
-    branches: [feature/global-reusable-components]
   pull_request:
     branches: [main]
     paths:
       - "_config.yml"
       - "_data/page_builder/**"
       - "admin/**"
-      - "assets/data/reusable-components.json"
       - "_includes/**"
       - "scripts/test-visual-editor-browser.cjs"
       - ".github/workflows/visual-editor-browser-smoke.yml"
@@ -59,5 +56,5 @@ jobs:
           cat /tmp/visual-editor-site.log
           exit 1
 
-      - name: Test admin page and generated reusable-component index
+      - name: Test admin page and visual editor
         run: node scripts/test-visual-editor-browser.cjs
