@@ -1,6 +1,9 @@
 version: 1
 page: skills
 title: "Technical Skills | Bishwas Acharya - IT Support, Networking & Cybersecurity"
+canonical: "https://bishwasacharya.com.np/skills.html"
+image: "/assets/social-preview.jpg"
+robots: "index-follow"
 description: "Explore the technical skills of Bishwas Acharya, including Operating Systems (Windows, Linux), Networking (IP addressing), IT Support, Cybersecurity, and Programming (Python, Java, JavaScript)."
 design:
   color: "var(--text)"
