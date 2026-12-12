@@ -1,9 +1,8 @@
 {% comment %}Recursive renderer for validated canonical page documents. Only allow-listed node types and CSS properties are rendered.{% endcomment %}
-{% assign node = include.node %}
-{% assign node_type = node.type %}
-{% assign node_id = node.id | escape %}
+{% assign node_type = include.node.type %}
+{% assign node_id = include.node.id | escape %}
 {% assign node_style = "" %}
-{% for pair in node.style %}
+{% for pair in include.node.style %}
   {% assign css_key = "" %}
   {% case pair[0] %}
     {% when "display" %}{% assign css_key = "display" %}
@@ -46,9 +45,9 @@
   {% endcase %}
   {% if css_key != blank %}{% capture node_style %}{{ node_style }}{{ css_key }}:{{ pair[1] | escape }};{% endcapture %}{% endif %}
 {% endfor %}
-{% if node.responsive.tablet or node.responsive.mobile %}
+{% if include.node.responsive.tablet or include.node.responsive.mobile %}
 <style>
-{% for breakpoint in node.responsive %}
+{% for breakpoint in include.node.responsive %}
   {% if breakpoint[0] == "tablet" or breakpoint[0] == "mobile" %}
     {% if breakpoint[0] == "tablet" %}@media (max-width: 992px) {% else %}@media (max-width: 600px) {% endif %}{
       #{{ node_id }} {
@@ -101,42 +100,42 @@
 {% endfor %}
 </style>
 {% endif %}
-{% assign variant = node.props.variant | escape %}
+{% assign variant = include.node.props.variant | escape %}
 {% case node_type %}
   {% when "section" %}
-    <section id="{{ node_id }}" class="pd-node pd-section {{ variant }}" style="{{ node_style }}">{% for child in node.children %}{% include page-document-node.html node=child %}{% endfor %}</section>
+    <section id="{{ node_id }}" class="pd-node pd-section {{ variant }}" style="{{ node_style }}">{% for child in include.node.children %}{% include page-document-include.node.html node=child %}{% endfor %}</section>
   {% when "container" %}
-    <div id="{{ node_id }}" class="pd-node pd-container {{ variant }}" style="{{ node_style }}">{% for child in node.children %}{% include page-document-node.html node=child %}{% endfor %}</div>
+    <div id="{{ node_id }}" class="pd-node pd-container {{ variant }}" style="{{ node_style }}">{% for child in include.node.children %}{% include page-document-include.node.html node=child %}{% endfor %}</div>
   {% when "grid" %}
-    <div id="{{ node_id }}" class="pd-node pd-grid {{ variant }}" style="display:grid;{{ node_style }}">{% for child in node.children %}{% include page-document-node.html node=child %}{% endfor %}</div>
+    <div id="{{ node_id }}" class="pd-node pd-grid {{ variant }}" style="display:grid;{{ node_style }}">{% for child in include.node.children %}{% include page-document-include.node.html node=child %}{% endfor %}</div>
   {% when "columns" %}
-    <div id="{{ node_id }}" class="pd-node pd-columns {{ variant }}" style="display:grid;grid-template-columns:repeat({{ node.props.columns | default: 2 | at_least: 1 }},minmax(0,1fr));{{ node_style }}">{% for child in node.children %}{% include page-document-node.html node=child %}{% endfor %}</div>
+    <div id="{{ node_id }}" class="pd-node pd-columns {{ variant }}" style="display:grid;grid-template-columns:repeat({{ include.node.props.columns | default: 2 | at_least: 1 }},minmax(0,1fr));{{ node_style }}">{% for child in include.node.children %}{% include page-document-include.node.html node=child %}{% endfor %}</div>
   {% when "column" %}
-    <div id="{{ node_id }}" class="pd-node pd-column {{ variant }}" style="{{ node_style }}">{% for child in node.children %}{% include page-document-node.html node=child %}{% endfor %}</div>
+    <div id="{{ node_id }}" class="pd-node pd-column {{ variant }}" style="{{ node_style }}">{% for child in include.node.children %}{% include page-document-include.node.html node=child %}{% endfor %}</div>
   {% when "heading" %}
-    {% assign heading_level = node.props.level | default: 2 %}
-    {% if heading_level == 1 %}<h1 id="{{ node_id }}" class="pd-node {{ variant }}" style="{{ node_style }}">{{ node.props.text | escape }}</h1>
-    {% elsif heading_level == 3 %}<h3 id="{{ node_id }}" class="pd-node {{ variant }}" style="{{ node_style }}">{{ node.props.text | escape }}</h3>
-    {% elsif heading_level == 4 %}<h4 id="{{ node_id }}" class="pd-node {{ variant }}" style="{{ node_style }}">{{ node.props.text | escape }}</h4>
-    {% elsif heading_level == 5 %}<h5 id="{{ node_id }}" class="pd-node {{ variant }}" style="{{ node_style }}">{{ node.props.text | escape }}</h5>
-    {% elsif heading_level == 6 %}<h6 id="{{ node_id }}" class="pd-node {{ variant }}" style="{{ node_style }}">{{ node.props.text | escape }}</h6>
-    {% else %}<h2 id="{{ node_id }}" class="pd-node {{ variant }}" style="{{ node_style }}">{{ node.props.text | escape }}</h2>{% endif %}
+    {% assign heading_level = include.node.props.level | default: 2 %}
+    {% if heading_level == 1 %}<h1 id="{{ node_id }}" class="pd-node {{ variant }}" style="{{ node_style }}">{{ include.node.props.text | escape }}</h1>
+    {% elsif heading_level == 3 %}<h3 id="{{ node_id }}" class="pd-node {{ variant }}" style="{{ node_style }}">{{ include.node.props.text | escape }}</h3>
+    {% elsif heading_level == 4 %}<h4 id="{{ node_id }}" class="pd-node {{ variant }}" style="{{ node_style }}">{{ include.node.props.text | escape }}</h4>
+    {% elsif heading_level == 5 %}<h5 id="{{ node_id }}" class="pd-node {{ variant }}" style="{{ node_style }}">{{ include.node.props.text | escape }}</h5>
+    {% elsif heading_level == 6 %}<h6 id="{{ node_id }}" class="pd-node {{ variant }}" style="{{ node_style }}">{{ include.node.props.text | escape }}</h6>
+    {% else %}<h2 id="{{ node_id }}" class="pd-node {{ variant }}" style="{{ node_style }}">{{ include.node.props.text | escape }}</h2>{% endif %}
   {% when "text" %}
-    <p id="{{ node_id }}" class="pd-node {{ variant }}" style="{{ node_style }}">{{ node.props.text | escape | newline_to_br }}</p>
+    <p id="{{ node_id }}" class="pd-node {{ variant }}" style="{{ node_style }}">{{ include.node.props.text | escape | newline_to_br }}</p>
   {% when "image" %}
-    {% if node.props.src != blank %}<figure id="{{ node_id }}" class="pd-node pd-image {{ variant }}" style="{{ node_style }}"><img src="{{ node.props.src | relative_url }}" alt="{{ node.props.alt | escape }}" loading="lazy" style="max-width:100%;height:auto;"><figcaption>{{ node.props.caption | escape }}</figcaption></figure>{% endif %}
+    {% if include.node.props.src != blank %}<figure id="{{ node_id }}" class="pd-node pd-image {{ variant }}" style="{{ node_style }}"><img src="{{ include.node.props.src | relative_url }}" alt="{{ include.node.props.alt | escape }}" loading="lazy" style="max-width:100%;height:auto;"><figcaption>{{ include.node.props.caption | escape }}</figcaption></figure>{% endif %}
   {% when "button" %}
-    <a id="{{ node_id }}" class="pd-node btn btn-{{ node.props.variant | default: 'primary' | escape }}" href="{{ node.props.href | relative_url }}" {% if node.props.target == "_blank" %}target="_blank" rel="noopener noreferrer"{% endif %} style="{{ node_style }}">{{ node.props.label | escape }}</a>
+    <a id="{{ node_id }}" class="pd-node btn btn-{{ include.node.props.variant | default: 'primary' | escape }}" href="{{ include.node.props.href | relative_url }}" {% if include.node.props.target == "_blank" %}target="_blank" rel="noopener noreferrer"{% endif %} style="{{ node_style }}">{{ include.node.props.label | escape }}</a>
   {% when "spacer" %}
-    <div id="{{ node_id }}" class="pd-node {{ variant }}" aria-hidden="true" style="height:{{ node.props.height | default: '24px' | escape }};{{ node_style }}"></div>
+    <div id="{{ node_id }}" class="pd-node {{ variant }}" aria-hidden="true" style="height:{{ include.node.props.height | default: '24px' | escape }};{{ node_style }}"></div>
   {% when "divider" %}
     <hr id="{{ node_id }}" class="pd-node {{ variant }}" style="{{ node_style }}">
   {% when "list" %}
-    <ul id="{{ node_id }}" class="pd-node {{ variant }}" style="{{ node_style }}">{% for item in node.props.items %}<li>{{ item | escape }}</li>{% endfor %}</ul>
+    <ul id="{{ node_id }}" class="pd-node {{ variant }}" style="{{ node_style }}">{% for item in include.node.props.items %}<li>{{ item | escape }}</li>{% endfor %}</ul>
   {% when "card" %}
-    <article id="{{ node_id }}" class="pd-node pd-card card {{ variant }}" style="{{ node_style }}">{% for child in node.children %}{% include page-document-node.html node=child %}{% endfor %}</article>
+    <article id="{{ node_id }}" class="pd-node pd-card card {{ variant }}" style="{{ node_style }}">{% for child in include.node.children %}{% include page-document-include.node.html node=child %}{% endfor %}</article>
   {% when "component" %}
-    {% assign component_key = node.props.component_id | slugify %}
+    {% assign component_key = include.node.props.component_id | slugify %}
     {% assign shared_component = site.data.page_builder.components[component_key] %}
     {% if shared_component %}<section id="{{ node_id }}" class="pd-node pd-component {{ variant }}" style="{{ node_style }}">{% if shared_component.eyebrow %}<p class="eyebrow">{{ shared_component.eyebrow | escape }}</p>{% endif %}{% if shared_component.title %}<h2>{{ shared_component.title | escape }}</h2>{% endif %}{% if shared_component.description %}<p>{{ shared_component.description | escape }}</p>{% endif %}{% if shared_component.body %}<p>{{ shared_component.body | escape | newline_to_br }}</p>{% endif %}{% if shared_component.button_label and shared_component.button_url %}<a class="btn btn-primary" href="{{ shared_component.button_url | relative_url }}">{{ shared_component.button_label | escape }}</a>{% endif %}</section>{% endif %}
 {% endcase %}
