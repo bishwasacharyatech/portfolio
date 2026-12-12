@@ -10,9 +10,10 @@ on:
       - "admin/visual-builder.js"
       - "SECURITY-VISUAL-EDITOR.md"
       - "scripts/**"
+      - "VISUAL-EDITOR-ROADMAP.md"
       - ".github/workflows/validate-page-builder.yml"
   push:
-    branches: [main, feature/visual-editor-phase-2, feature/global-reusable-components]
+    branches: [main, feature/visual-editor-phase-2, feature/global-reusable-components, feature/visual-editor-full-build-roadmap]
     paths:
       - "_data/page_builder/**"
       - "_includes/page-builder.html"
@@ -49,6 +50,13 @@ jobs:
         run: ruby scripts/validate-reusable-components.rb
       - name: Test global reusable component validation
         run: ruby scripts/test-reusable-components-validator.rb
+      - name: Validate canonical page documents when present
+        run: |
+          if compgen -G "_data/page_builder/pages/*.yml" > /dev/null; then
+            for file in _data/page_builder/pages/*.yml; do ruby scripts/validate-page-document.rb "$file"; done
+          fi
+      - name: Test canonical page document validator
+        run: ruby scripts/test-page-document-validator.rb
       - name: Validate Decap CMS configuration YAML
         run: |
           ruby -e 'require "yaml"; YAML.safe_load_file("admin/config.yml", aliases: true)'
