@@ -139,7 +139,54 @@ const { chromium } = require("playwright");
     }
 
     assert.deepEqual(pageErrors, [], "The admin page must not throw browser JavaScript errors");
-    console.log("PASS: admin page, CMS collection contract, actual custom-widget registration and render using Decap APIs, component index, and responsive entry link.");
+
+    // Second pass: load the pinned, real Decap CMS bundle from the same CDN
+    // used by admin/index.html. This catches mismatches hidden by the mock API.
+    const realPage = await browser.newPage({ viewport: { width: 1365, height: 900 } });
+    const realPageErrors = [];
+    realPage.on("pageerror", (error) => realPageErrors.push(error.message));
+    await realPage.route("**/*", (route) => {
+      const url = new URL(route.request().url());
+      if (url.hostname === "127.0.0.1" || url.hostname === "unpkg.com") {
+        return route.continue();
+      }
+      return route.abort();
+    });
+    const realAdminResponse = await realPage.goto("http://127.0.0.1:4173/admin/", {
+      waitUntil: "domcontentloaded",
+    });
+    assert.equal(realAdminResponse.status(), 200);
+    await realPage.waitForFunction(() =>
+      window.CMS && typeof window.h === "function" &&
+      typeof window.createClass === "function" &&
+      window.CMS.getWidget && window.CMS.getWidget("visual_page_builder"),
+      { timeout: 30000 }
+    );
+    const realRuntime = await realPage.evaluate(() => {
+      const control = window.CMS.getWidget("visual_page_builder").control;
+      const design = window.CMS.getWidget("visual_design_tokens").control;
+      const instance = new control({ value: [], onChange() {} });
+      const tree = instance.render();
+      const designInstance = new design({ value: {}, onChange() {} });
+      const designTree = designInstance.render();
+      if (instance.componentDidMount) instance.componentDidMount();
+      if (instance.componentWillUnmount) instance.componentWillUnmount();
+      return {
+        cms: typeof window.CMS,
+        reactGlobal: typeof window.React,
+        createClass: typeof window.createClass,
+        builderRoot: tree && tree.props && tree.props.className,
+        designRoot: designTree && designTree.props && designTree.props.className,
+      };
+    });
+    assert.equal(realRuntime.cms, "object");
+    assert.equal(realRuntime.createClass, "function");
+    assert.equal(realRuntime.builderRoot, "vbe");
+    assert.equal(realRuntime.designRoot, "vbe");
+    assert.deepEqual(realPageErrors, [], "The real Decap bundle must not throw browser errors");
+    await realPage.close();
+
+    console.log("PASS: admin page, CMS collection contract, mocked widget lifecycle, real Decap 3.18.0 widget registration/render, component index, and responsive entry link.");
     console.log("LIMIT: authenticated DecapBridge editing, saving, and publishing are not tested.");
   } finally {
     await browser.close();
