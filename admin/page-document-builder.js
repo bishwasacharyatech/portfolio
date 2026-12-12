@@ -10,6 +10,7 @@
     ['spacer','Spacer'],['divider','Divider'],['list','List'],['component','Shared component']
   ];
   var CONTAINERS = ['section','container','grid','columns','column','card'];
+  var VARIANTS = ['page-hero','section','section-tight','container','split','section-head','grid-2','grid-3','card','prose','lead','eyebrow','accent','gradient-text','muted','hero-actions','info-list','info-row','primary','secondary'];
   function plain(v) { return v && typeof v.toJS === 'function' ? v.toJS() : (v || []); }
   function id() { return 'node-' + Math.random().toString(36).slice(2,10); }
   function defaults(type) {
