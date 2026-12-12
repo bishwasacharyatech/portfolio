@@ -1,18 +1,25 @@
 {% comment %}Section renderer for pages managed by the Decap CMS page builder.{% endcomment %}
+{% assign pb_accent = site.data.page_builder.home.design.accent | default: '#60a5fa' %}
+{% assign pb_surface = site.data.page_builder.home.design.surface | default: '#111a2d' %}
+{% assign pb_page_bg = site.data.page_builder.home.design.pageBackground | default: 'transparent' %}
+{% assign pb_text = site.data.page_builder.home.design.text | default: 'inherit' %}
+{% assign pb_muted = site.data.page_builder.home.design.muted | default: 'inherit' %}
+{% assign pb_radius = site.data.page_builder.home.design.radius | default: '16px' %}
+{% assign pb_spacing = site.data.page_builder.home.design.sectionSpacing | default: '72px' %}
 <style>
   .page-builder {
-    --pb-accent: {{ site.data.page_builder.home.design.accent | default: '#60a5fa' | escape }};
-    --pb-surface: {{ site.data.page_builder.home.design.surface | default: '#111a2d' | escape }};
-    --pb-page-bg: {{ site.data.page_builder.home.design.pageBackground | default: 'transparent' | escape }};
-    --pb-text: {{ site.data.page_builder.home.design.text | default: 'inherit' | escape }};
-    --pb-muted: {{ site.data.page_builder.home.design.muted | default: 'inherit' | escape }};
+    --pb-accent: {% include safe-css-value.html value=pb_accent %};
+    --pb-surface: {% include safe-css-value.html value=pb_surface %};
+    --pb-page-bg: {% include safe-css-value.html value=pb_page_bg %};
+    --pb-text: {% include safe-css-value.html value=pb_text %};
+    --pb-muted: {% include safe-css-value.html value=pb_muted %};
     --accent: var(--pb-accent);
     color: var(--pb-text);
     background: var(--pb-page-bg);
   }
-  .page-builder .card { background-color: var(--pb-surface); border-radius: {{ site.data.page_builder.home.design.radius | default: '16px' | escape }}; }
+  .page-builder .card { background-color: var(--pb-surface); border-radius: {% include safe-css-value.html value=pb_radius %}; }
   .page-builder .muted, .page-builder .lead { color: var(--pb-muted); }
-  .page-builder-section + .page-builder-section { margin-top: {{ site.data.page_builder.home.design.sectionSpacing | default: '72px' | escape }}; }
+  .page-builder-section + .page-builder-section { margin-top: {% include safe-css-value.html value=pb_spacing %}; }
   {% for section in site.data.page_builder.home.sections %}
     {% assign section_index = forloop.index0 %}
     {% if section.style.tabletWidth or section.style.tabletMaxWidth or section.style.tabletMinHeight or section.style.tabletPadding or section.style.tabletMargin or section.style.tabletFontSize or section.style.tabletLineHeight or section.style.tabletLetterSpacing %}
