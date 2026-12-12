@@ -61,6 +61,7 @@
     var n=props.node, selected=props.selected, select=props.select, drop=props.drop, drag=props.drag;
     var previewStyle=Object.assign({},n.style||{},(n.responsive&&n.responsive[props.view])||{});
     if(n.type==='grid'||n.type==='columns'){previewStyle.display='grid';if(n.type==='columns')previewStyle.gridTemplateColumns='repeat('+(n.props.columns||2)+',minmax(0,1fr))';}
+    if(n.hidden)previewStyle.opacity='.3';
     return h('div',{className:'pde-node-wrap'},
       h('div',{className:'pde-canvas-node'+(selected?' is-selected':'')+' '+((n.props&&n.props.variant)||''),draggable:true,
         onClick:function(e){e.stopPropagation();select(n.id);},
@@ -69,7 +70,7 @@
         onDragOver:function(e){e.preventDefault();},
         onDrop:function(e){e.preventDefault();e.stopPropagation();drop(e.dataTransfer.getData('text/plain'),n.id);},
         title:'Select '+n.type},
-        h('div',{className:'pde-node-label'},(n.name||n.type)+' · '+n.type),
+        h('div',{className:'pde-node-label'},(n.name||n.type)+' · '+n.type+(n.hidden?' · hidden':'')+(n.locked?' · locked':'')),
         n.type==='heading'?h('div',{className:'pde-preview-heading'},n.props.text||'Heading'):
         n.type==='text'?h('p',null,n.props.text||'Text block'):
         n.type==='image'?h('div',{className:'pde-placeholder'},n.props.src?'Image: '+n.props.src:'Image placeholder'):
@@ -95,7 +96,7 @@
     function undo() { if(!history.length)return; var prev=history[history.length-1]; setHistory(history.slice(0,-1)); setRedoStack(redoStack.concat([nodes]).slice(-50)); setNodes(prev); props.onChange(Immutable&&Immutable.fromJS?Immutable.fromJS(prev):prev); }
     function redo() { if(!redoStack.length)return; var next=redoStack[redoStack.length-1]; setRedoStack(redoStack.slice(0,-1)); setHistory(history.concat([nodes]).slice(-50)); setNodes(next); props.onChange(Immutable&&Immutable.fromJS?Immutable.fromJS(next):next); }
     function patch(idValue,part,key,value) {
-      var n=findNode(nodes,idValue); if(!n)return;
+      var n=findNode(nodes,idValue); if(!n || (n.locked && !(part==='node' && key==='locked')))return;
       var changed=Object.assign({},n); changed[part]=Object.assign({},n[part]||{}); changed[part][key]=value;
       commit(patchTree(nodes,idValue,changed));
     }
@@ -117,10 +118,10 @@
       var next=parentId?patchTree(nodes,parentId,(function(){var p=findNode(nodes,parentId);return Object.assign({},p,{children:p.children.concat([copy])});})()):nodes.concat([copy]);
       commit(next);setSelected(copy.id);
     }
-    function remove() {if(!selected)return;commit(removeNode(nodes,selected));setSelected(null);}
+    function remove() {if(!selected || (active&&active.locked))return;commit(removeNode(nodes,selected));setSelected(null);}
     function reorder(dragId,targetId) {
       if(!dragId||!targetId||dragId===targetId)return;
-      var dragged=findNode(nodes,dragId); if(!dragged)return;
+      var dragged=findNode(nodes,dragId); if(!dragged || dragged.locked)return;
       var next=removeNode(nodes,dragId);
       var target=findNode(next,targetId);
       if(!target)return;
@@ -139,8 +140,10 @@
     function field(label,key,part,kind) {
       var value=(active&&active[part]&&active[part][key])||'';
       return h('label',{className:'pde-field',key:part+'-'+key},h('span',null,label),
-        kind==='textarea'?h('textarea',{value:Array.isArray(value)?value.join('\n'):value,onChange:function(e){patch(selected,part,key,key==='items'?e.target.value.split('\n').map(function(x){return x.trim();}).filter(Boolean):e.target.value);}}):
-        h('input',{type:kind==='number'?'number':'text',value:value,onChange:function(e){patch(selected,part,key,kind==='number'?Number(e.target.value):e.target.value);}}));
+        kind==='textarea'?h('textarea',{value:Array.isArray(value)?value.join('
+'):value,onChange:function(e){patch(selected,part,key,key==='items'?e.target.value.split('
+').map(function(x){return x.trim();}).filter(Boolean):e.target.value);}}):
+        h('input',{disabled:!!active.locked,type:kind==='number'?'number':'text',value:value,onChange:function(e){patch(selected,part,key,kind==='number'?Number(e.target.value):e.target.value);}}));
     }
     var propertyFields=[];
     if(active){
@@ -174,9 +177,13 @@
         )),
         h('aside',{className:'pde-panel pde-inspector'},h('h3',null,'Inspector'),
           active?h(React.Fragment,null,h('p',{className:'pde-selected'},active.type+' · '+active.id),
-            h('label',{className:'pde-field'},h('span',null,'Element name'),h('input',{value:active.name||'',onChange:function(e){commit(patchTree(nodes,selected,Object.assign({},active,{name:e.target.value})));}})),
+            h('label',{className:'pde-field'},h('span',null,'Element name'),h('input',{disabled:!!active.locked,value:active.name||'',onChange:function(e){commit(patchTree(nodes,selected,Object.assign({},active,{name:e.target.value})));}})),
             propertyFields,
-            h('div',{className:'pde-actions'},h('button',{type:'button',onClick:duplicate},'Duplicate'),h('button',{type:'button',className:'danger',onClick:remove},'Delete'))
+            h('div',{className:'pde-flags'},
+              h('label',null,h('input',{type:'checkbox',checked:!!active.hidden,disabled:!!active.locked,onChange:function(e){commit(patchTree(nodes,selected,Object.assign({},active,{hidden:e.target.checked})));}}),' Hidden on site'),
+              h('label',null,h('input',{type:'checkbox',checked:!!active.locked,onChange:function(e){var changed=Object.assign({},active,{locked:e.target.checked});commit(patchTree(nodes,selected,changed));}}),' Lock element')
+            ),
+            h('div',{className:'pde-actions'},h('button',{type:'button',disabled:!!active.locked,onClick:duplicate},'Duplicate'),h('button',{type:'button',disabled:!!active.locked,className:'danger',onClick:remove},'Delete'))
           ):h('p',{className:'pde-note'},'Select an element on the canvas or in the navigator.'))
       )
     );
