@@ -120,9 +120,33 @@
       var next = sections.map(function (s,i) { return i === index ? Object.assign({},s,(function(){var o={};o[key]=value;return o;})()) : s; });
       commit(next);
     }
+    function responsiveStyleKey(key) {
+      return view === 'desktop' ? key : view + key.charAt(0).toUpperCase() + key.slice(1);
+    }
+    function styleValue(key) {
+      var style = active && active.style || {};
+      var responsiveKey = responsiveStyleKey(key);
+      return style[responsiveKey] !== undefined && style[responsiveKey] !== '' ? style[responsiveKey] : (style[key] || '');
+    }
     function patchStyle(key,value) {
       if (!active) return;
-      patch(selected,'style',Object.assign({},active.style || {},(function(){var o={};o[key]=value;return o;})()));
+      var targetKey = responsiveStyleKey(key);
+      patch(selected,'style',Object.assign({},active.style || {},(function(){var o={};o[targetKey]=value;return o;})()));
+    }
+    function previewStyle(section) {
+      var result = Object.assign({}, section.style || {});
+      var keys = ['width','maxWidth','minHeight','padding','margin','fontSize','lineHeight','letterSpacing'];
+      if (view !== 'desktop') {
+        keys.forEach(function(key) {
+          var responsiveKey = view + key.charAt(0).toUpperCase() + key.slice(1);
+          if (result[responsiveKey] !== undefined && result[responsiveKey] !== '') result[key] = result[responsiveKey];
+        });
+      }
+      keys.forEach(function(key) {
+        delete result['tablet' + key.charAt(0).toUpperCase() + key.slice(1)];
+        delete result['mobile' + key.charAt(0).toUpperCase() + key.slice(1)];
+      });
+      return result;
     }
     function add(type) { var next=sections.concat([defaults(type)]); commit(next); setSelected(next.length-1); }
     function remove(index) { var next=sections.filter(function(_,i){return i!==index;});commit(next);setSelected(Math.max(0,Math.min(index,next.length-1))); }
@@ -165,7 +189,7 @@
         h('b',null,item.title||item.value||item.label||item.name||item.question||item.period||item.icon||'Item'),
         h('span',null,item.description||item.detail||item.answer||item.role||item.caption||item.quote||'')
       );});
-      return h('section',{key:index,className:'vbe-canvas-section'+(selected===index?' selected':'')+(section.enabled===false?' disabled':''),onClick:function(){setSelected(index);},style:section.style||{}},
+      return h('section',{key:index,className:'vbe-canvas-section'+(selected===index?' selected':'')+(section.enabled===false?' disabled':''),onClick:function(){setSelected(index);},style:previewStyle(section)},
         h('div',{className:'vbe-canvas-tag'},(index+1)+' · '+section.type.replace(/_/g,' ')+(section.enabled===false?' · hidden':'')),
         h('h3',null,title),
         description?h('p',null,String(description).slice(0,220)):null,
@@ -225,20 +249,20 @@
           fieldControl(['color','Text color','text'],(active.style||{}).color,function(v){patchStyle('color',v);}),
           h('label',{className:'vbe-field'},h('span',null,'Text alignment'),h('select',{value:(active.style||{}).textAlign||'left',onChange:function(e){patchStyle('textAlign',e.target.value);}},['left','center','right'].map(function(v){return h('option',{key:v,value:v},v);}))),
           h('label',{className:'vbe-field'},h('span',null,'Corner radius'),h('select',{value:(active.style||{}).borderRadius||'12px',onChange:function(e){patchStyle('borderRadius',e.target.value);}},['0px','8px','12px','20px','28px'].map(function(v){return h('option',{key:v,value:v},v);}))),
-          h('div',{className:'vbe-label',style:{marginTop:18}},'ADVANCED LAYOUT'),
-          fieldControl(['width','Width (e.g. 100%)','text'],(active.style||{}).width,function(v){patchStyle('width',v);}),
-          fieldControl(['maxWidth','Maximum width (e.g. 1200px)','text'],(active.style||{}).maxWidth,function(v){patchStyle('maxWidth',v);}),
-          fieldControl(['minHeight','Minimum height (e.g. 320px)','text'],(active.style||{}).minHeight,function(v){patchStyle('minHeight',v);}),
-          fieldControl(['padding','Padding (e.g. 24px 5%)','text'],(active.style||{}).padding,function(v){patchStyle('padding',v);}),
-          fieldControl(['margin','Margin (e.g. 0 auto 32px)','text'],(active.style||{}).margin,function(v){patchStyle('margin',v);}),
+          h('div',{className:'vbe-label',style:{marginTop:18}},'ADVANCED LAYOUT · '+view.toUpperCase()),
+          fieldControl(['width','Width (e.g. 100%)','text'],styleValue('width'),function(v){patchStyle('width',v);}),
+          fieldControl(['maxWidth','Maximum width (e.g. 1200px)','text'],styleValue('maxWidth'),function(v){patchStyle('maxWidth',v);}),
+          fieldControl(['minHeight','Minimum height (e.g. 320px)','text'],styleValue('minHeight'),function(v){patchStyle('minHeight',v);}),
+          fieldControl(['padding','Padding (e.g. 24px 5%)','text'],styleValue('padding'),function(v){patchStyle('padding',v);}),
+          fieldControl(['margin','Margin (e.g. 0 auto 32px)','text'],styleValue('margin'),function(v){patchStyle('margin',v);}),
           h('label',{className:'vbe-field'},h('span',null,'Position'),h('select',{value:(active.style||{}).position||'static',onChange:function(e){patchStyle('position',e.target.value);}},['static','relative','absolute','sticky'].map(function(v){return h('option',{key:v,value:v},v);}))),
           fieldControl(['top','Top offset','text'],(active.style||{}).top,function(v){patchStyle('top',v);}),
           fieldControl(['zIndex','Stack order (-1 to 10)','text'],(active.style||{}).zIndex,function(v){patchStyle('zIndex',v);}),
           h('div',{className:'vbe-label',style:{marginTop:18}},'TYPOGRAPHY & EFFECTS'),
-          fieldControl(['fontSize','Font size (e.g. 18px)','text'],(active.style||{}).fontSize,function(v){patchStyle('fontSize',v);}),
+          fieldControl(['fontSize','Font size (e.g. 18px)','text'],styleValue('fontSize'),function(v){patchStyle('fontSize',v);}),
           fieldControl(['fontWeight','Font weight (400–900)','text'],(active.style||{}).fontWeight,function(v){patchStyle('fontWeight',v);}),
-          fieldControl(['lineHeight','Line height (e.g. 1.6)','text'],(active.style||{}).lineHeight,function(v){patchStyle('lineHeight',v);}),
-          fieldControl(['letterSpacing','Letter spacing (e.g. 0.02em)','text'],(active.style||{}).letterSpacing,function(v){patchStyle('letterSpacing',v);}),
+          fieldControl(['lineHeight','Line height (e.g. 1.6)','text'],styleValue('lineHeight'),function(v){patchStyle('lineHeight',v);}),
+          fieldControl(['letterSpacing','Letter spacing (e.g. 0.02em)','text'],styleValue('letterSpacing'),function(v){patchStyle('letterSpacing',v);}),
           fieldControl(['boxShadow','Box shadow (e.g. 0 8px 24px #0002)','text'],(active.style||{}).boxShadow,function(v){patchStyle('boxShadow',v);}),
           fieldControl(['opacity','Opacity (0–1)','text'],(active.style||{}).opacity,function(v){patchStyle('opacity',v);}),
           h('div',{style:{display:'flex',gap:6,flexWrap:'wrap',marginTop:14}},
