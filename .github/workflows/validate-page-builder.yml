@@ -5,7 +5,7 @@ on:
     paths:
       - "_data/page_builder/**"
       - "_includes/page-builder.html"
-      - "_includes/page-document*.html"
+      - "_includes/*.html"
       - "_includes/*-page-content.html"
       - "admin/config.yml"
       - "admin/index.html"
