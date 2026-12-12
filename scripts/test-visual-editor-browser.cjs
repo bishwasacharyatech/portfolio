@@ -167,8 +167,7 @@ const { chromium } = require("playwright");
       const design = window.CMS.getWidget("visual_design_tokens").control;
       const instance = new control({ value: [], onChange() {} });
       const tree = instance.render();
-      const designInstance = new design({ value: {}, onChange() {} });
-      const designTree = designInstance.render();
+      const designTree = design({ value: {}, onChange() {} });
       if (instance.componentDidMount) instance.componentDidMount();
       if (instance.componentWillUnmount) instance.componentWillUnmount();
       return {
