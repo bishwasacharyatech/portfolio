@@ -6,8 +6,21 @@ on:
     paths:
       - "_config.yml"
       - "_data/page_builder/**"
+      - "_builder_pages/**"
       - "admin/**"
       - "_includes/**"
+      - "_layouts/builder-page.html"
+      - "scripts/test-visual-editor-browser.cjs"
+      - ".github/workflows/visual-editor-browser-smoke.yml"
+  push:
+    branches: [main]
+    paths:
+      - "_config.yml"
+      - "_data/page_builder/**"
+      - "_builder_pages/**"
+      - "admin/**"
+      - "_includes/**"
+      - "_layouts/builder-page.html"
       - "scripts/test-visual-editor-browser.cjs"
       - ".github/workflows/visual-editor-browser-smoke.yml"
   workflow_dispatch:
