@@ -1,5 +1,24 @@
 # Visual Website Editor — Completion Plan
 
+## Implementation status — current branch
+
+### Implemented on the feature branch
+- Canonical version-1 nested page document schema and a strict build-time validator.
+- Recursive Jekyll node renderer for sections, containers, grids, columns, cards, headings, text, images, buttons, spacers, dividers, lists, and shared components.
+- Per-node tablet/mobile style overrides and global design-token fields.
+- A Decap CMS collection for multiple page-document YAML files.
+- A custom nested editor widget with navigator, selectable canvas, content/style inspector, block insertion, drag/drop, duplicate/delete, undo/redo, and viewport-width switching.
+- CI syntax checks for the new editor script and schema tests for global tokens, headings, columns, and spacer dimensions.
+
+### Not yet complete or verified
+- The new page-document collection is not yet wired into the existing public routes. Existing static pages still use their current HTML/Liquid output.
+- The editor canvas is a structural editing preview, not yet a pixel-identical render of the Jekyll page.
+- Responsive preview uses viewport widths and per-node overrides, but still needs full cross-device parity testing.
+- Advanced controls still missing: complete flex/grid inspector, per-side spacing controls, transforms/effects presets, hide/lock, global reusable style presets, and full component-reference impact warnings.
+- No existing page has been migrated yet; homepage parity must be proven before replacing its current renderer.
+- DecapBridge authentication, actual save/branch/PR creation, publish approval, deployment status, and rollback have not been browser-verified.
+- No production deployment or main-branch change has been made.
+
 ## Product target
 
 Replace the browser-only GrapesJS prototype and the homepage-only schema widget with one maintainable, Git-backed visual editing system for the existing Jekyll website.
