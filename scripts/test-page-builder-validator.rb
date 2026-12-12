@@ -26,6 +26,21 @@ class PageBuilderValidatorTest < Minitest::Test
     assert status.success?
   end
 
+  def test_accepts_global_component_reference
+    data = Marshal.load(Marshal.dump(VALID_BASE))
+    data["sections"][0] = { "type" => "component", "component_id" => "shared-contact-panel" }
+    _out, _err, status = validate(data)
+    assert status.success?
+  end
+
+  def test_rejects_invalid_global_component_reference
+    data = Marshal.load(Marshal.dump(VALID_BASE))
+    data["sections"][0] = { "type" => "component", "component_id" => "../private" }
+    _out, err, status = validate(data)
+    refute status.success?
+    assert_match(/component_id must be a lowercase slug/, err)
+  end
+
   def test_rejects_protocol_relative_url
     data = Marshal.load(Marshal.dump(VALID_BASE))
     data["sections"][0]["image"] = "//attacker.example/image.svg"
