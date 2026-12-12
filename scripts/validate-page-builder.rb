@@ -3,7 +3,7 @@ require "yaml"
 require "uri"
 
 PATH_TO_DATA = ARGV[0] || "_data/page_builder/home.yml"
-ALLOWED_TYPES = %w[hero feature_cards certificate_list cta text image_banner stats timeline testimonials faq logo_grid gallery].freeze
+ALLOWED_TYPES = %w[hero feature_cards certificate_list cta text image_banner stats timeline testimonials faq logo_grid gallery component].freeze
 URL_KEYS = %w[url photo image].freeze
 
 def fail_with(message)
@@ -57,7 +57,7 @@ def walk(value, path = "$", key = nil)
     value.each_with_index { |child, index| walk(child, "#{path}[#{index}]") }
   when String
     fail_with("#{path} contains control characters") if value.match?(/[\x00-\x08\x0B\x0C\x0E-\x1F]/)
-    fail_with("#{path} contains unsafe active content") if value.match?(/<\s*script\b|javascript\s*:|vbscript\s*:|data\s*:\s*text\/html|<\s*iframe\b|<\s*object\b|<\s*embed\b/i)
+    fail_with("#{path} contains unsafe active content") if value.match?(/<\s*(?:script|iframe|object|embed|svg|math|style|form|input|button|video|audio|source|link|meta|base)\b|\bon[a-z][a-z0-9_-]*\s*=|\bstyle\s*=|\b(?:href|src|xlink:href|formaction|srcdoc)\s*=\s*["\x27]?\s*(?:javascript|vbscript|data):|javascript\s*:|vbscript\s*:|data\s*:\s*text\/html/i)
   end
 end
 
@@ -82,6 +82,10 @@ data.fetch("sections").each_with_index do |section, index|
   path = "sections[#{index}]"
   fail_with("#{path} must be a mapping") unless section.is_a?(Hash)
   fail_with("#{path}.type is unsupported") unless ALLOWED_TYPES.include?(section["type"])
+  if section["type"] == "component"
+    component_id = section["component_id"]
+    fail_with("#{path}.component_id must be a lowercase slug") unless component_id.is_a?(String) && component_id.match?(/\A[a-z0-9]+(?:-[a-z0-9]+)*\z/)
+  end
 
   if section["style"]
     fail_with("#{path}.style must be a mapping") unless section["style"].is_a?(Hash)

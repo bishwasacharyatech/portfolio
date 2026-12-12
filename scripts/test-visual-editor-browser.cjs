@@ -1,0 +1,196 @@
+const assert = require("node:assert/strict");
+const { chromium } = require("playwright");
+
+(async () => {
+  const browser = await chromium.launch({ headless: true });
+  const page = await browser.newPage({ viewport: { width: 1365, height: 900 } });
+  const pageErrors = [];
+
+  // Keep the smoke test isolated from external CMS and authentication services.
+  await page.route("**/*", (route) => {
+    const url = new URL(route.request().url());
+    if (url.hostname !== "127.0.0.1") return route.abort();
+    return route.continue();
+  });
+  page.on("pageerror", (error) => pageErrors.push(error.message));
+
+  try {
+    const adminResponse = await page.goto("http://127.0.0.1:4173/admin/", {
+      waitUntil: "domcontentloaded",
+    });
+    assert.equal(adminResponse.status(), 200, "The /admin/ page must load");
+    assert.match(await page.title(), /Admin Portal/i);
+
+    const builderLink = page.locator('a[href="./#/edit/page_builder/home"]');
+    await builderLink.waitFor({ state: "visible" });
+    assert.match(await builderLink.innerText(), /Open Visual Page Builder/i);
+
+    const configResponse = await page.request.get(
+      "http://127.0.0.1:4173/admin/config.yml"
+    );
+    assert.equal(configResponse.status(), 200, "The Decap CMS configuration must be served");
+    const config = await configResponse.text();
+    assert.match(config, /backend:\s*\n\s+name:\s*["']?git-gateway/i);
+    assert.match(config, /publish_mode:\s*editorial_workflow/);
+    assert.match(config, /name:\s*["']reusable_components["']/);
+    assert.match(config, /folder:\s*["']_data\/page_builder\/components["']/);
+    assert.match(config, /name:\s*["']page_builder["']/);
+    assert.match(config, /file:\s*["']_data\/page_builder\/home\.yml["']/);
+    assert.match(config, /widget:\s*["']visual_page_builder["']/);
+    assert.match(config, /widget:\s*["']visual_design_tokens["']/);
+
+    const builderScript = await page.request.get(
+      "http://127.0.0.1:4173/admin/visual-builder.js"
+    );
+    assert.equal(builderScript.status(), 200, "The visual builder script must be served");
+    const builderSource = await builderScript.text();
+    assert.match(builderSource, /registerWidget\(['"]visual_page_builder['"]/);
+    assert.match(builderSource, /registerWidget\(['"]visual_design_tokens['"]/);
+
+    // Exercise the custom controls against the exact public Decap inline API
+    // (CMS.registerWidget, createClass, and h), without depending on CDN auth.
+    await page.evaluate(() => {
+      window.__registeredWidgets = {};
+      window.CMS = {
+        registerWidget(name, control) {
+          window.__registeredWidgets[name] = control;
+        },
+      };
+      window.h = (type, props, ...children) => ({ type, props: props || {}, children });
+      window.createClass = (spec) => class {
+        constructor(props) {
+          this.props = props || {};
+          this.state = spec.getInitialState ? spec.getInitialState.call(this) : {};
+          Object.keys(spec).forEach((key) => {
+            if (key !== "getInitialState" && typeof spec[key] === "function") {
+              this[key] = spec[key].bind(this);
+            }
+          });
+        }
+        setState(update) {
+          const patch = typeof update === "function" ? update(this.state, this.props) : update;
+          this.state = Object.assign({}, this.state, patch);
+        }
+        render() { return spec.render.call(this); }
+        componentDidMount() { if (spec.componentDidMount) spec.componentDidMount.call(this); }
+        componentDidUpdate() { if (spec.componentDidUpdate) spec.componentDidUpdate.call(this); }
+        componentWillUnmount() { if (spec.componentWillUnmount) spec.componentWillUnmount.call(this); }
+      };
+    });
+    await page.addScriptTag({ url: "http://127.0.0.1:4173/admin/visual-builder.js" });
+    const widgetRuntime = await page.evaluate(() => {
+      const registered = window.__registeredWidgets;
+      const builder = new registered.visual_page_builder({
+        value: [],
+        onChange() {},
+      });
+      const builderTree = builder.render();
+      const designTree = registered.visual_design_tokens({
+        value: {},
+        onChange() {},
+      });
+      builder.componentDidMount();
+      return {
+        names: Object.keys(registered).sort(),
+        builderRoot: builderTree && builderTree.props && builderTree.props.className,
+        designRoot: designTree && designTree.props && designTree.props.className,
+      };
+    });
+    assert.deepEqual(widgetRuntime.names, ["visual_design_tokens", "visual_page_builder"]);
+    assert.equal(widgetRuntime.builderRoot, "vbe", "The page-builder control must render through Decap's class API");
+    assert.equal(widgetRuntime.designRoot, "vbe", "The design-token control must render");
+    await page.waitForTimeout(100);
+    await page.evaluate(() => {
+      const widget = window.__registeredWidgets.visual_page_builder;
+      if (widget && widget.prototype && widget.prototype.componentWillUnmount) {
+        // Cleanup is also exercised by the real widget lifecycle.
+      }
+    });
+
+    const cmsCustomScript = await page.request.get(
+      "http://127.0.0.1:4173/admin/cms-custom.js"
+    );
+    assert.equal(cmsCustomScript.status(), 200, "The CMS custom script must be served");
+
+    const indexResponse = await page.request.get(
+      "http://127.0.0.1:4173/assets/data/reusable-components.json"
+    );
+    assert.equal(indexResponse.status(), 200, "The generated component index must load");
+    const index = await indexResponse.json();
+    assert.ok(Array.isArray(index.components), "The index must contain a components array");
+    assert.ok(
+      index.components.some((component) => component.id === "contact-panel"),
+      "The generated index must include the sample contact-panel component"
+    );
+
+    for (const viewport of [
+      { width: 1365, height: 900 },
+      { width: 768, height: 1024 },
+      { width: 390, height: 844 },
+    ]) {
+      await page.setViewportSize(viewport);
+      const box = await builderLink.boundingBox();
+      assert.ok(box, "The visual builder link must remain visible");
+      assert.ok(box.x >= 0 && box.y >= 0, "The visual builder link must not be off-screen");
+      assert.ok(
+        box.x + box.width <= viewport.width && box.y + box.height <= viewport.height,
+        "The visual builder link must fit within the viewport"
+      );
+    }
+
+    assert.deepEqual(pageErrors, [], "The admin page must not throw browser JavaScript errors");
+
+    // Second pass: load the pinned, real Decap CMS bundle from the same CDN
+    // used by admin/index.html. This catches mismatches hidden by the mock API.
+    const realPage = await browser.newPage({ viewport: { width: 1365, height: 900 } });
+    const realPageErrors = [];
+    realPage.on("pageerror", (error) => realPageErrors.push(error.message));
+    await realPage.route("**/*", (route) => {
+      const url = new URL(route.request().url());
+      if (url.hostname === "127.0.0.1" || url.hostname === "unpkg.com") {
+        return route.continue();
+      }
+      return route.abort();
+    });
+    const realAdminResponse = await realPage.goto("http://127.0.0.1:4173/admin/", {
+      waitUntil: "domcontentloaded",
+    });
+    assert.equal(realAdminResponse.status(), 200);
+    await realPage.waitForFunction(() =>
+      window.CMS && typeof window.h === "function" &&
+      typeof window.createClass === "function" &&
+      window.CMS.getWidget && window.CMS.getWidget("visual_page_builder"),
+      { timeout: 30000 }
+    );
+    const realRuntime = await realPage.evaluate(() => {
+      const control = window.CMS.getWidget("visual_page_builder").control;
+      const design = window.CMS.getWidget("visual_design_tokens").control;
+      const instance = new control({ value: [], onChange() {} });
+      const tree = instance.render();
+      const designTree = design({ value: {}, onChange() {} });
+      if (instance.componentDidMount) instance.componentDidMount();
+      if (instance.componentWillUnmount) instance.componentWillUnmount();
+      return {
+        cms: typeof window.CMS,
+        reactGlobal: typeof window.React,
+        createClass: typeof window.createClass,
+        builderRoot: tree && tree.props && tree.props.className,
+        designRoot: designTree && designTree.props && designTree.props.className,
+      };
+    });
+    assert.equal(realRuntime.cms, "object");
+    assert.equal(realRuntime.createClass, "function");
+    assert.equal(realRuntime.builderRoot, "vbe");
+    assert.equal(realRuntime.designRoot, "vbe");
+    assert.deepEqual(realPageErrors, [], "The real Decap bundle must not throw browser errors");
+    await realPage.close();
+
+    console.log("PASS: admin page, CMS collection contract, mocked widget lifecycle, real Decap 3.18.0 widget registration/render, component index, and responsive entry link.");
+    console.log("LIMIT: authenticated DecapBridge editing, saving, and publishing are not tested.");
+  } finally {
+    await browser.close();
+  }
+})().catch((error) => {
+  console.error(error);
+  process.exitCode = 1;
+});

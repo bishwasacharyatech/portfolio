@@ -3,11 +3,62 @@
  */
 (function () {
   'use strict';
-  if (!window.CMS || !window.React) return;
+  if (!window.CMS || !window.h || !window.createClass) {
+    console.error('Visual Website Editor: Decap CMS widget APIs are unavailable.');
+    return;
+  }
 
-  var React = window.React;
-  var h = React.createElement;
+  // Decap CMS exposes h/createClass, but does not expose its React runtime.
+  // Run the existing hook-style renderer inside a Decap-compatible class
+  // component so state/effects use the CMS's own React renderer.
+  var h = window.h;
+  var createClass = window.createClass;
   var Immutable = window.Immutable;
+  var currentInstance = null;
+  var hookCursor = 0;
+  var React = {
+    createElement: h,
+    Fragment: 'div',
+    useState: function(initialValue) {
+      var instance = currentInstance;
+      var index = hookCursor++;
+      var hooks = instance.__hookState || (instance.__hookState = []);
+      if (!(index in hooks)) hooks[index] = typeof initialValue === 'function' ? initialValue() : initialValue;
+      var setValue = function(nextValue) {
+        instance.setState(function() {
+          var nextHooks = (instance.__hookState || []).slice();
+          nextHooks[index] = typeof nextValue === 'function' ? nextValue(nextHooks[index]) : nextValue;
+          instance.__hookState = nextHooks;
+          return { __hookRevision: (instance.state.__hookRevision || 0) + 1 };
+        });
+      };
+      return [hooks[index], setValue];
+    },
+    useRef: function(initialValue) {
+      var instance = currentInstance;
+      var index = hookCursor++;
+      var hooks = instance.__hookState || (instance.__hookState = []);
+      if (!(index in hooks)) hooks[index] = { current: initialValue };
+      return hooks[index];
+    },
+    useEffect: function(effect, dependencies) {
+      var instance = currentInstance;
+      var index = hookCursor++;
+      var hooks = instance.__hookState || (instance.__hookState = []);
+      var previous = hooks[index];
+      var changed = !previous || !dependencies || dependencies.some(function(value, i) {
+        return !previous.dependencies || previous.dependencies[i] !== value;
+      }) || (previous && previous.dependencies && previous.dependencies.length !== dependencies.length);
+      if (changed) {
+        var record = { dependencies: dependencies ? dependencies.slice() : null, cleanup: previous && previous.cleanup };
+        hooks[index] = record;
+        instance.__pendingEffects.push(function() {
+          if (typeof record.cleanup === 'function') record.cleanup();
+          record.cleanup = effect();
+        });
+      }
+    }
+  };
   var useState = React.useState;
 
   function plain(value) {
@@ -30,7 +81,8 @@
     ['testimonials', 'Testimonials', 'Quotes and attribution'],
     ['faq', 'FAQ', 'Questions and answers'],
     ['logo_grid', 'Logo / tool grid', 'A grid of tools, platforms or technologies'],
-    ['gallery', 'Image gallery', 'A responsive image collection']
+    ['gallery', 'Image gallery', 'A responsive image collection'],
+    ['component', 'Reusable component', 'Place a shared component from the global library']
   ];
 
   var fields = {
@@ -51,7 +103,8 @@
     testimonials: [['eyebrow','Small heading'],['title','Heading'],['description','Description','textarea']],
     faq: [['eyebrow','Small heading'],['title','Heading'],['description','Description','textarea']],
     logo_grid: [['eyebrow','Small heading'],['title','Heading'],['description','Description','textarea']],
-    gallery: [['eyebrow','Small heading'],['title','Heading'],['description','Description','textarea']]
+    gallery: [['eyebrow','Small heading'],['title','Heading'],['description','Description','textarea']],
+    component: [['component_id','Choose a reusable component','component']]
   };
 
   var itemFields = {
@@ -72,6 +125,7 @@
     if (type === 'cta') return Object.assign(base,{title:'Let’s work together',description:'Add a short message.',button_label:'Contact me',button_url:'contact.html'});
     if (type === 'text') return Object.assign(base,{title:'Section heading',body:'Write your content here.'});
     if (type === 'image_banner') return Object.assign(base,{image:'',alt:'',caption:''});
+    if (type === 'component') return Object.assign(base,{component_id:''});
     if (type === 'stats') return Object.assign(base,{title:'By the numbers',items:[{label:'Projects',value:'0',description:'Add a description'}]});
     if (type === 'timeline') return Object.assign(base,{title:'My journey',items:[{period:'2026',title:'Milestone',description:'Describe this milestone.'}]});
     if (type === 'testimonials') return Object.assign(base,{title:'What people say',items:[{quote:'Add a testimonial.',name:'Name',role:'Role'}]});
@@ -83,6 +137,7 @@
   function injectStyles() {
     if (document.getElementById('visual-builder-styles')) return;
     var css = [
+      '.vbe-fragment{display:contents}',
       '.vbe{display:grid;grid-template-columns:220px minmax(320px,1fr) 290px;min-height:760px;background:#0b1020;color:#e5e7eb;border:1px solid #263653;border-radius:14px;overflow:hidden;font:13px/1.5 Inter,system-ui,sans-serif}',
       '.vbe *{box-sizing:border-box}.vbe button,.vbe input,.vbe textarea,.vbe select{font:inherit}.vbe button{cursor:pointer}',
       '.vbe-side,.vbe-inspector{padding:16px;background:#101a2d;min-width:0}.vbe-side{border-right:1px solid #263653}.vbe-inspector{border-left:1px solid #263653}',
@@ -115,6 +170,31 @@
     var dragState = useState(null), dragIndex = dragState[0], setDragIndex = dragState[1];
     var itemState = useState(null), selectedItem = itemState[0], setSelectedItem = itemState[1];
     var itemDragState = useState(null), itemDragIndex = itemDragState[0], setItemDragIndex = itemDragState[1];
+    var componentOptionsState = useState([]), componentOptions = componentOptionsState[0], setComponentOptions = componentOptionsState[1];
+    var componentStatusState = useState('loading'), componentStatus = componentStatusState[0], setComponentStatus = componentStatusState[1];
+    var componentSearchState = useState(''), componentSearch = componentSearchState[0], setComponentSearch = componentSearchState[1];
+    React.useEffect(function() {
+      var cancelled = false;
+      var manifestUrl = new URL('../assets/data/reusable-components.json', window.location.href).toString();
+      fetch(manifestUrl, { credentials: 'same-origin', cache: 'no-store' })
+        .then(function(response) {
+          if (!response.ok) throw new Error('Could not load the component library.');
+          return response.json();
+        })
+        .then(function(payload) {
+          if (cancelled) return;
+          var list = payload && Array.isArray(payload.components) ? payload.components : [];
+          list = list.filter(function(item) {
+            return item && typeof item.id === 'string' && /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(item.id);
+          }).sort(function(a,b) { return String(a.name || a.title || a.id).localeCompare(String(b.name || b.title || b.id)); });
+          setComponentOptions(list);
+          setComponentStatus('ready');
+        })
+        .catch(function() {
+          if (!cancelled) setComponentStatus('error');
+        });
+      return function() { cancelled = true; };
+    }, []);
     var historyTimer = React.useRef(null);
     var undoState = useState([]), undoStack = undoState[0], setUndoStack = undoState[1];
     var redoState = useState([]), redoStack = redoState[0], setRedoStack = redoState[1];
@@ -193,6 +273,27 @@
     function fieldControl(field, value, onValue) {
       var key=field[0], label=field[1], kind=field[2]||'text';
       var inputProps={value:value==null?'':value,onChange:function(e){onValue(e.target.value);}};
+      if (kind === 'component') {
+        var query = componentSearch.trim().toLowerCase();
+        var filtered = componentOptions.filter(function(item) {
+          return [item.id,item.name,item.title,item.type].join(' ').toLowerCase().indexOf(query) !== -1;
+        });
+        var currentComponent = componentOptions.filter(function(item) { return item.id === value; })[0];
+        var visibleOptions = filtered.slice();
+        if (currentComponent && !filtered.some(function(item) { return item.id === value; })) {
+          visibleOptions.unshift(currentComponent);
+        }
+        return h('div',{className:'vbe-field',key:key},
+          h('span',null,label),
+          h('input',{type:'search',value:componentSearch,placeholder:'Search published components…',onChange:function(e){setComponentSearch(e.target.value);}}),
+          h('select',{value:currentComponent ? value : '',disabled:componentStatus!=='ready'||!componentOptions.length,onChange:function(e){onValue(e.target.value);},style:{marginTop:7}},
+            h('option',{value:''},componentStatus==='loading'?'Loading library…':componentStatus==='error'?'Library could not be loaded':'Choose a published component…'),
+            visibleOptions.map(function(item){return h('option',{key:item.id,value:item.id},(item.name||item.title||item.id)+' · '+item.type+' · '+item.id);})
+          ),
+          h('input',{type:'text',value:value||'',placeholder:'Or enter component ID (e.g. contact-panel)',pattern:'[a-z0-9]+(?:-[a-z0-9]+)*',onChange:function(e){onValue(e.target.value.trim().toLowerCase());},style:{marginTop:7}}),
+          h('small',{className:'vbe-muted'},componentStatus==='error'?'The published library index could not be loaded. You can still enter a component ID manually.':componentStatus==='loading'?'Loading published components; you can also enter an ID manually.':'Choose a published component or enter its file slug. A component must exist in the published library before the live page can render it.')
+        );
+      }
       var control=kind==='textarea'?h('textarea',inputProps):h('input',Object.assign({type:kind==='url'?'url':kind==='image'?'text':'text',placeholder:kind==='image'?'Image path, e.g. /assets/photo.jpg':''},inputProps));
       return h('label',{className:'vbe-field',key:key},h('span',null,label),control);
     }
@@ -216,8 +317,9 @@
     }
 
     function renderPreview(section,index) {
-      var title=section.title||section.name||section.greeting||section.tagline||section.eyebrow||section.type.replace(/_/g,' ');
-      var description=section.description||section.tagline||section.caption||section.body||'';
+      var sharedComponent = section.type === 'component' ? componentOptions.filter(function(item){return item.id === section.component_id;})[0] : null;
+      var title=section.type === 'component' ? (sharedComponent && (sharedComponent.name||sharedComponent.title) || section.component_id || 'Choose a reusable component') : section.title||section.name||section.greeting||section.tagline||section.eyebrow||section.type.replace(/_/g,' ');
+      var description=section.type==='component' ? (sharedComponent ? (sharedComponent.title||sharedComponent.type+' · '+sharedComponent.id) : 'Shared component reference: '+(section.component_id||'Choose a component in the inspector.')) : section.description||section.tagline||section.caption||section.body||'';
       var items=section.items||[];
       var itemNodes=items.slice(0,6).map(function(item,i){return h('div',{className:'vbe-canvas-item'+(selected===index && selectedItem===i?' selected':''),key:i,draggable:true,
         onDragStart:function(e){e.stopPropagation();setItemDragIndex(i);},
@@ -280,7 +382,7 @@
       ),
       h('aside',{className:'vbe-inspector'},
         h('div',{className:'vbe-label'},'PROPERTIES'),
-        active?h(React.Fragment,null,
+        active?h(React.Fragment,{className:'vbe-fragment'},
           selectedItem!==null && itemFields[active.type] && active.items && active.items[selectedItem]
             ? h(React.Fragment,null,
                 h('h3',null,'Edit '+(active.type||'section').replace(/_/g,' ')+' item '+(selectedItem+1)),
@@ -351,6 +453,35 @@
     );
   }
 
-  window.CMS.registerWidget('visual_page_builder', VisualBuilderControl);
+  var VisualBuilderWidget = createClass({
+    getInitialState: function() {
+      this.__hookState = [];
+      this.__pendingEffects = [];
+      return { __hookRevision: 0 };
+    },
+    render: function() {
+      this.__pendingEffects = [];
+      currentInstance = this;
+      hookCursor = 0;
+      try {
+        return VisualBuilderControl(this.props);
+      } finally {
+        currentInstance = null;
+      }
+    },
+    componentDidMount: function() { this.runPendingEffects(); },
+    componentDidUpdate: function() { this.runPendingEffects(); },
+    runPendingEffects: function() {
+      var effects = this.__pendingEffects.splice(0);
+      effects.forEach(function(run) { run(); });
+    },
+    componentWillUnmount: function() {
+      (this.__hookState || []).forEach(function(hook) {
+        if (hook && typeof hook.cleanup === 'function') hook.cleanup();
+      });
+    }
+  });
+
+  window.CMS.registerWidget('visual_page_builder', VisualBuilderWidget);
   window.CMS.registerWidget('visual_design_tokens', VisualDesignControl);
 })();

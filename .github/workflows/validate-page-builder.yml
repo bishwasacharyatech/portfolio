@@ -5,6 +5,8 @@ on:
     paths:
       - "_data/page_builder/**"
       - "_includes/page-builder.html"
+      - "assets/data/reusable-components.json"
+      - "admin/cms-custom.js"
       - "admin/config.yml"
       - "admin/index.html"
       - "admin/visual-builder.js"
@@ -12,10 +14,12 @@ on:
       - "scripts/**"
       - ".github/workflows/validate-page-builder.yml"
   push:
-    branches: [main, feature/visual-editor-phase-2]
+    branches: [main, feature/visual-editor-phase-2, feature/global-reusable-components]
     paths:
       - "_data/page_builder/**"
       - "_includes/page-builder.html"
+      - "assets/data/reusable-components.json"
+      - "admin/cms-custom.js"
       - "admin/config.yml"
       - "admin/index.html"
       - "admin/visual-builder.js"
@@ -32,26 +36,34 @@ concurrency:
 
 jobs:
   validate:
-    runs-on: ubuntu-latest
-    timeout-minutes: 5
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
     steps:
       - name: Check out repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
       - name: Set up Ruby
-        uses: ruby/setup-ruby@v1
+        uses: ruby/setup-ruby@d04e0ade5751d863a3a446549819cebffb0a6973 # v1.349.0
         with:
           ruby-version: "3.3"
       - name: Validate structured page data
         run: ruby scripts/validate-page-builder.rb
       - name: Run page-builder security tests
         run: ruby scripts/test-page-builder-validator.rb
+      - name: Validate global reusable components
+        run: ruby scripts/validate-reusable-components.rb
+      - name: Test global reusable component validation
+        run: ruby scripts/test-reusable-components-validator.rb
       - name: Validate Decap CMS configuration YAML
         run: |
           ruby -e 'require "yaml"; YAML.safe_load_file("admin/config.yml", aliases: true)'
       - name: Check visual editor JavaScript syntax
         run: node --check admin/visual-builder.js
+      - name: Check CMS custom JavaScript syntax
+        run: node --check admin/cms-custom.js
       - name: Build Jekyll site without deploying
-        uses: actions/jekyll-build-pages@v1
+        uses: actions/jekyll-build-pages@44a6e6beabd48582f863aeeb6cb2151cc1716697 # v1.0.13
         with:
           source: ./
           destination: ./_site
