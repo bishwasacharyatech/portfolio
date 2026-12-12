@@ -1,4 +1,7 @@
-{% if site.data.page_builder.home.sections %}
+{% assign home_document = site.data.page_builder.pages.index %}
+{% if home_document.nodes %}
+  {% include page-document.html document=home_document %}
+{% elsif site.data.page_builder.home.sections %}
   {% include page-builder.html %}
 {% else %}
 ﻿<main id="main">
