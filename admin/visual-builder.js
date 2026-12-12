@@ -270,6 +270,9 @@
       window.addEventListener('vbe-draft-select-section', selectDraftSection);
       return function(){ window.removeEventListener('vbe-draft-select-section', selectDraftSection); };
     }, []);
+    React.useEffect(function(){
+      window.dispatchEvent(new CustomEvent('vbe-selected-section', { detail: { index: selected } }));
+    }, [selected]);
 
 
     var historySections = React.useRef(sections), historyUndo = React.useRef(undoStack), historyRedo = React.useRef(redoStack);
