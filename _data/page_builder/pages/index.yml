@@ -1,0 +1,329 @@
+version: 1
+page: index
+title: "Bishwas Acharya | IT Support & Cybersecurity Student in Nepal"
+description: "Bishwas Acharya is a BCA student from Kavrepalanchok, Nepal, seeking an entry-level IT Support / Help Desk or Cybersecurity Internship. Focused on networking, Linux, Windows, and cybersecurity fundamentals."
+canonical: "https://bishwasacharya.com.np/"
+image: "/assets/profile.jpg"
+robots: "index-follow"
+design:
+  color: "var(--text)"
+  background: "var(--bg)"
+  accent: "var(--blue)"
+  surface: "var(--panel)"
+  fontFamily: "Manrope, system-ui, sans-serif"
+  maxWidth: "1160px"
+  borderRadius: "18px"
+nodes:
+  - id: home-hero
+    type: section
+    props:
+      variant: hero
+    style:
+      padding: "72px 0"
+    children:
+      - id: home-hero-container
+        type: container
+        props:
+          variant: container
+        children:
+          - id: home-hero-columns
+            type: columns
+            props:
+              columns: 2
+              variant: split
+            style:
+              display: "grid"
+              gridTemplateColumns: "1.1fr .9fr"
+              alignItems: "center"
+              gap: "56px"
+            responsive:
+              mobile:
+                gridTemplateColumns: "1fr"
+            children:
+              - id: home-hero-copy
+                type: column
+                children:
+                  - id: home-hero-eyebrow
+                    type: text
+                    props:
+                      text: "IT Support · Cybersecurity · Computer Applications"
+                      variant: eyebrow
+                  - id: home-hero-title
+                    type: heading
+                    props:
+                      text: "Hi, I'm Bishwas Acharya."
+                      level: 1
+                      variant: gradient-text
+                  - id: home-hero-tagline
+                    type: heading
+                    props:
+                      text: "Ready to learn, support, and secure."
+                      level: 2
+                  - id: home-hero-description
+                    type: text
+                    props:
+                      text: "BCA student from Nepal seeking an entry-level IT Support / Help Desk or Cybersecurity Internship to develop practical experience in troubleshooting, computer maintenance, operating systems, networking, and security."
+                      variant: lead
+                  - id: home-hero-actions
+                    type: columns
+                    props:
+                      columns: 2
+                      variant: hero-actions
+                    style:
+                      display: "flex"
+                      gap: "12px"
+                    children:
+                      - id: home-hero-project-column
+                        type: column
+                        children:
+                          - id: home-hero-project-button
+                            type: button
+                            props:
+                              label: "Explore my work ↗"
+                              href: "projects.html"
+                              variant: primary
+                      - id: home-hero-resume-column
+                        type: column
+                        children:
+                          - id: home-hero-resume-button
+                            type: button
+                            props:
+                              label: "View my Resume"
+                              href: "resume.html"
+                              variant: secondary
+                  - id: home-hero-meta
+                    type: text
+                    props:
+                      text: "● Open to Internships  ·  Nepal  ·  BCA Student"
+                      variant: muted
+              - id: home-hero-photo-column
+                type: column
+                children:
+                  - id: home-hero-photo
+                    type: image
+                    props:
+                      src: "assets/profile.jpg"
+                      alt: "Portrait of Bishwas Acharya"
+                      caption: "Aspiring IT & Cybersecurity Professional"
+                      variant: hero-photo
+  - id: home-focus-section
+    type: section
+    props:
+      variant: section-tight
+    children:
+      - id: home-focus-container
+        type: container
+        props:
+          variant: container
+        children:
+          - id: home-focus-heading-row
+            type: columns
+            props:
+              columns: 2
+              variant: section-head
+            style:
+              display: "grid"
+              gridTemplateColumns: "1fr 1fr"
+              alignItems: "end"
+              gap: "28px"
+            children:
+              - id: home-focus-heading-column
+                type: column
+                children:
+                  - id: home-focus-eyebrow
+                    type: text
+                    props:
+                      text: "What I focus on"
+                      variant: eyebrow
+                  - id: home-focus-title
+                    type: heading
+                    props:
+                      text: "Technology with a security mindset."
+                      level: 2
+              - id: home-focus-description-column
+                type: column
+                children:
+                  - id: home-focus-description
+                    type: text
+                    props:
+                      text: "I am building knowledge step by step, connecting core computer science concepts with practical IT and security work."
+          - id: home-focus-grid
+            type: grid
+            props:
+              variant: grid-3
+            style:
+              gridTemplateColumns: "repeat(3, minmax(0, 1fr))"
+              gap: "20px"
+            responsive:
+              mobile:
+                gridTemplateColumns: "1fr"
+            children:
+              - id: home-focus-systems
+                type: card
+                props:
+                  variant: card
+                children:
+                  - id: home-focus-systems-icon
+                    type: text
+                    props:
+                      text: "⌁"
+                      variant: card-icon
+                  - id: home-focus-systems-kicker
+                    type: text
+                    props:
+                      text: "01 / Systems"
+                      variant: eyebrow
+                  - id: home-focus-systems-title
+                    type: heading
+                    props:
+                      text: "Operating Systems"
+                      level: 3
+                  - id: home-focus-systems-description
+                    type: text
+                    props:
+                      text: "Learning basic computer and operating-system concepts, currently focusing on Windows and Linux."
+              - id: home-focus-networks
+                type: card
+                props:
+                  variant: card
+                children:
+                  - id: home-focus-networks-icon
+                    type: text
+                    props:
+                      text: "◎"
+                      variant: card-icon
+                  - id: home-focus-networks-kicker
+                    type: text
+                    props:
+                      text: "02 / Networks"
+                      variant: eyebrow
+                  - id: home-focus-networks-title
+                    type: heading
+                    props:
+                      text: "Networking Fundamentals"
+                      level: 3
+                  - id: home-focus-networks-description
+                    type: text
+                    props:
+                      text: "Building an understanding of IP addressing, network communication, and infrastructure."
+              - id: home-focus-support
+                type: card
+                props:
+                  variant: card
+                children:
+                  - id: home-focus-support-icon
+                    type: text
+                    props:
+                      text: "⛨"
+                      variant: card-icon
+                  - id: home-focus-support-kicker
+                    type: text
+                    props:
+                      text: "03 / Support & Security"
+                      variant: eyebrow
+                  - id: home-focus-support-title
+                    type: heading
+                    props:
+                      text: "IT Support & Cybersecurity"
+                      level: 3
+                  - id: home-focus-support-description
+                    type: text
+                    props:
+                      text: "Studying troubleshooting, computer maintenance, safe-computing practices, and cybersecurity fundamentals."
+  - id: home-certificates-section
+    type: section
+    props:
+      variant: section
+    children:
+      - id: home-certificates-container
+        type: container
+        props:
+          variant: container
+        children:
+          - id: home-certificates-heading-row
+            type: columns
+            props:
+              columns: 2
+              variant: section-head
+            children:
+              - id: home-certificates-title-column
+                type: column
+                children:
+                  - id: home-certificates-eyebrow
+                    type: text
+                    props:
+                      text: "Proof of work"
+                      variant: eyebrow
+                  - id: home-certificates-title
+                    type: heading
+                    props:
+                      text: "Training & Credentials."
+                      level: 2
+              - id: home-certificates-button-column
+                type: column
+                children:
+                  - id: home-certificates-button
+                    type: button
+                    props:
+                      label: "All Certificates ↗"
+                      href: "certifications.html"
+                      variant: secondary
+          - id: home-featured-certificates
+            type: collection
+            props:
+              collection: certificates
+              limit: 6
+              featuredOnly: true
+              showDescription: false
+              showTags: false
+              showDate: false
+              showStatus: false
+            style:
+              gap: "20px"
+  - id: home-contact-section
+    type: section
+    props:
+      variant: section-tight
+    children:
+      - id: home-contact-container
+        type: container
+        props:
+          variant: container
+        children:
+          - id: home-contact-card
+            type: card
+            props:
+              variant: cta-row
+            style:
+              display: "flex"
+              alignItems: "center"
+              justifyContent: "space-between"
+              gap: "28px"
+            children:
+              - id: home-contact-copy
+                type: column
+                children:
+                  - id: home-contact-eyebrow
+                    type: text
+                    props:
+                      text: "Let's connect"
+                      variant: eyebrow
+                  - id: home-contact-title
+                    type: heading
+                    props:
+                      text: "Looking for an IT Support or Cybersecurity Intern in Nepal?"
+                      level: 2
+                  - id: home-contact-description
+                    type: text
+                    props:
+                      text: "I am ready to learn, follow instructions, and contribute to a technical team."
+                      variant: muted
+              - id: home-contact-button-column
+                type: column
+                children:
+                  - id: home-contact-button
+                    type: button
+                    props:
+                      label: "Contact me ↗"
+                      href: "contact.html"
+                      variant: primary
