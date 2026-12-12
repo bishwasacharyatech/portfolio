@@ -1,0 +1,155 @@
+{% comment %}Section renderer for pages managed by the Decap CMS page builder.{% endcomment %}
+<main id="main" class="page-builder">
+  {% for section in site.data.page_builder.home.sections %}
+    {% if section.enabled != false %}
+      {% case section.type %}
+        {% when "hero" %}
+          <section class="container hero">
+            <div class="hero-copy">
+              <div class="eyebrow">{{ section.eyebrow | escape }}</div>
+              <h1>
+                {{ section.greeting | escape }}
+                <span class="gradient-text">{{ section.name | escape }}</span>
+                <span>{{ section.tagline | escape }}</span>
+              </h1>
+              <p class="lead">{{ section.description | escape }}</p>
+              <div class="hero-actions">
+                {% if section.primary_url != blank %}
+                  <a class="btn btn-primary" href="{{ section.primary_url | relative_url }}">{{ section.primary_label | default: "Learn more" | escape }}</a>
+                {% endif %}
+                {% if section.secondary_url != blank %}
+                  <a class="btn btn-secondary" href="{{ section.secondary_url | relative_url }}">{{ section.secondary_label | default: "Learn more" | escape }}</a>
+                {% endif %}
+              </div>
+              <div class="hero-meta">
+                {% if section.status != blank %}<span><i class="status-dot" aria-hidden="true"></i>{{ section.status | escape }}</span>{% endif %}
+                {% if section.location != blank %}<span>⌖ {{ section.location | escape }}</span>{% endif %}
+                {% if section.education != blank %}<span>⌘ {{ section.education | escape }}</span>{% endif %}
+              </div>
+            </div>
+            {% if section.photo != blank %}
+              <figure class="hero-photo">
+                <img src="{{ section.photo | relative_url }}" alt="{{ section.photo_alt | escape }}" width="900" height="1200" loading="eager" fetchpriority="high" decoding="async">
+                {% if section.photo_caption != blank %}
+                  <figcaption class="hero-photo-badge"><i class="status-dot" aria-hidden="true"></i>{{ section.photo_caption | escape }}</figcaption>
+                {% endif %}
+              </figure>
+            {% endif %}
+          </section>
+
+        {% when "feature_cards" %}
+          <section class="section section-tight">
+            <div class="container">
+              <div class="section-head reveal">
+                <div>
+                  <div class="eyebrow">{{ section.eyebrow | escape }}</div>
+                  <h2>{{ section.title | escape }} <span class="accent">{{ section.highlight | escape }}</span></h2>
+                </div>
+                <p>{{ section.description | escape }}</p>
+              </div>
+              <div class="grid grid-3">
+                {% for item in section.items %}
+                  <article class="card reveal">
+                    <div class="card-icon" aria-hidden="true">{{ item.icon | escape }}</div>
+                    <div class="card-kicker">{{ item.kicker | escape }}</div>
+                    <h3>{{ item.title | escape }}</h3>
+                    <p>{{ item.description | escape }}</p>
+                  </article>
+                {% endfor %}
+              </div>
+            </div>
+          </section>
+
+        {% when "certificate_list" %}
+          <section class="section">
+            <div class="container">
+              <div class="section-head reveal">
+                <div>
+                  <div class="eyebrow">{{ section.eyebrow | escape }}</div>
+                  <h2>{{ section.title | escape }} <span class="accent">{{ section.highlight | escape }}</span></h2>
+                </div>
+                <a class="btn btn-secondary btn-small" href="{{ section.button_url | relative_url }}">{{ section.button_label | default: "View all" | escape }}</a>
+              </div>
+              {% assign home_certs = site.certificates | where: "featured", true | sort: "order" %}
+              {% for cert in home_certs %}
+                <article class="certificate-card card reveal" style="margin-bottom: 20px;">
+                  {% if cert.thumbnail %}
+                    <div class="cert-thumb"><img src="{{ cert.thumbnail | relative_url }}" alt="Certificate: {{ cert.title | escape }}" loading="lazy"></div>
+                  {% else %}
+                    <div class="certificate-icon" aria-hidden="true">{{ cert.icon | default: "🏅" }}</div>
+                  {% endif %}
+                  <div class="certificate-info">
+                    <span class="card-kicker">{{ cert.type | escape }}</span>
+                    <h3>{{ cert.title | escape }}</h3>
+                    <p>{{ cert.issuer | escape | newline_to_br }}</p>
+                    <div class="certificate-actions">
+                      {% if cert.file %}<a class="btn btn-primary btn-small" href="{{ cert.file | relative_url }}" target="_blank" rel="noopener noreferrer">View Certificate ↗</a>{% endif %}
+                      <a class="btn btn-secondary btn-small" href="{{ 'certifications.html' | relative_url }}">Details</a>
+                    </div>
+                  </div>
+                </article>
+              {% endfor %}
+            </div>
+          </section>
+
+        {% when "cta" %}
+          <section class="section section-tight">
+            <div class="container">
+              <div class="card reveal cta-row">
+                <div>
+                  <div class="eyebrow">{{ section.eyebrow | escape }}</div>
+                  <h2 class="cta-title">{{ section.title | escape }}</h2>
+                  <p class="muted cta-text">{{ section.description | escape }}</p>
+                </div>
+                <a class="btn btn-primary" href="{{ section.button_url | relative_url }}">{{ section.button_label | default: "Contact" | escape }}</a>
+              </div>
+            </div>
+          </section>
+
+        {% when "text" %}
+          <section class="section">
+            <div class="container prose">
+              {% if section.eyebrow != blank %}<div class="eyebrow">{{ section.eyebrow | escape }}</div>{% endif %}
+              {% if section.title != blank %}<h2>{{ section.title | escape }}</h2>{% endif %}
+              {{ section.body | markdownify }}
+            </div>
+          </section>
+
+        {% when "image_banner" %}
+          <section class="section">
+            <div class="container">
+              <figure class="card" style="padding:0;overflow:hidden;">
+                {% if section.image != blank %}<img src="{{ section.image | relative_url }}" alt="{{ section.alt | escape }}" loading="lazy" style="display:block;width:100%;max-height:560px;object-fit:cover;">{% endif %}
+                {% if section.caption != blank %}<figcaption style="padding:16px 20px;color:var(--muted);">{{ section.caption | escape }}</figcaption>{% endif %}
+              </figure>
+            </div>
+          </section>
+
+        {% when "stats" %}
+          <section class="section section-tight">
+            <div class="container">
+              {% if section.title != blank %}<h2>{{ section.title | escape }}</h2>{% endif %}
+              <div class="grid grid-3">
+                {% for item in section.items %}
+                  <article class="card"><div class="card-kicker">{{ item.label | escape }}</div><h3>{{ item.value | escape }}</h3><p>{{ item.description | escape }}</p></article>
+                {% endfor %}
+              </div>
+            </div>
+          </section>
+
+        {% when "timeline" %}
+          <section class="section">
+            <div class="container">
+              {% if section.eyebrow != blank %}<div class="eyebrow">{{ section.eyebrow | escape }}</div>{% endif %}
+              {% if section.title != blank %}<h2>{{ section.title | escape }}</h2>{% endif %}
+              <div class="timeline">
+                {% for item in section.items %}
+                  <article class="timeline-item"><div class="card-kicker">{{ item.period | escape }}</div><h3>{{ item.title | escape }}</h3><p>{{ item.description | escape }}</p></article>
+                {% endfor %}
+              </div>
+            </div>
+          </section>
+      {% endcase %}
+    {% endif %}
+  {% endfor %}
+</main>
