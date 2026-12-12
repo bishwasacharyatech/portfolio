@@ -201,6 +201,10 @@
     addBlock('pb-section', 'Section', 'Layout', { tagName: 'section', style: { padding: '48px 6%', 'max-width': '1200px', margin: '0 auto' }, components: [{ tagName: 'h2', components: [{ type: 'text', content: 'Section heading' }] }, { tagName: 'p', components: [{ type: 'text', content: 'Section content' }] }] });
     addBlock('pb-container', 'Container', 'Layout', { tagName: 'div', style: { width: '100%', 'max-width': '1100px', padding: '24px', margin: '0 auto' }, components: [{ type: 'text', content: 'Container content' }] });
 
+    editor.on('component:add', function (component) {
+      if (component && component.get && component.get('tagName')) component.set('resizable', true);
+    });
+
     var initialNodes = data.nodes.map(componentFromNode);
     editor.setComponents(initialNodes);
     editor.refresh();
@@ -242,6 +246,7 @@
     }
 
     editor.on('update', queueCommit);
+    updateStatus('Canvas ready. Drag elements from the left; select an element to edit it. Save the CMS entry to create a draft.', false);
     editor.on('component:selected', function (component) {
       if (component && component.get && component.get('tagName') === 'img') {
         updateStatus('Image selected. Edit its source and alt text in Traits.', false);
