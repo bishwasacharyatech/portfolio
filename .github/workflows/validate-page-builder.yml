@@ -7,7 +7,7 @@ on:
       - "scripts/validate-page-builder.rb"
       - ".github/workflows/validate-page-builder.yml"
   push:
-    branches: [main]
+    branches: [main, feature/advanced-visual-editor-security]
     paths:
       - "_data/page_builder/**"
       - "scripts/validate-page-builder.rb"
