@@ -99,7 +99,7 @@ def validate_node!(node, path, depth)
     elsif key.to_s == "target"
       fail_with("#{path}.props.target must be _self or _blank") unless %w[_self _blank].include?(value)
     elsif key.to_s == "collection"
-      fail_with("#{path}.props.collection must be posts, projects, or labs") unless %w[posts projects labs].include?(value)
+      fail_with("#{path}.props.collection must be posts, projects, or labs") unless %w[posts projects labs certificates].include?(value)
     elsif key.to_s == "limit"
       fail_with("#{path}.props.limit must be an integer from 1 to 50") unless value.is_a?(Integer) && value.between?(1, 50)
     elsif %w[showDescription showTags showStatus showDate].include?(key.to_s)
