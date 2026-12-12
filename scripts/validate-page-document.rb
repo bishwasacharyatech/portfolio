@@ -7,7 +7,7 @@ NODE_TYPES = %w[section container grid columns column heading text image button 
 NODE_KEYS = %w[id type name props style responsive children].freeze
 ROOT_KEYS = %w[version page title description design nodes].freeze
 PROP_KEYS = %w[text markdown src alt href target label items level columns gap component_id caption height].freeze
-STYLE_KEYS = %w[display position width height minWidth maxWidth minHeight maxHeight margin padding gap rowGap columnGap gridTemplateColumns flexDirection justifyContent alignItems alignSelf color background backgroundColor fontFamily fontSize fontWeight lineHeight letterSpacing textAlign textTransform border borderWidth borderStyle borderColor borderRadius boxShadow opacity overflow objectFit].freeze
+STYLE_KEYS = %w[display position width height minWidth maxWidth minHeight maxHeight margin padding gap rowGap columnGap gridTemplateColumns flexDirection justifyContent alignItems alignSelf color background backgroundColor fontFamily fontSize fontWeight lineHeight letterSpacing textAlign textTransform border borderWidth borderStyle borderColor borderRadius boxShadow opacity overflow objectFit].freeze\nDESIGN_KEYS = (STYLE_KEYS + %w[accent surface]).freeze
 MAX_NODES = 300
 MAX_DEPTH = 12
 
@@ -48,9 +48,9 @@ def safe_text!(value, path, limit = 5000)
   fail_with("#{path} contains unsafe active content") if value.match?(/<\s*script\b|javascript\s*:|vbscript\s*:|data\s*:\s*text\/html|<\s*iframe\b|<\s*object\b|<\s*embed\b|\bon[a-z]+\s*=/i)
 end
 
-def validate_style!(style, path)
+def validate_style!(style, path, allowed_keys = STYLE_KEYS)
   fail_with("#{path} must be a mapping") unless style.is_a?(Hash)
-  unknown = style.keys.map(&:to_s) - STYLE_KEYS
+  unknown = style.keys.map(&:to_s) - allowed_keys
   fail_with("#{path} contains unsupported properties: #{unknown.join(', ')}") unless unknown.empty?
   style.each do |key, value|
     fail_with("#{path}.#{key} must be a short string") unless value.is_a?(String) && value.length <= 160
@@ -129,7 +129,7 @@ fail_with("page must be a lowercase slug") unless document["page"].is_a?(String)
 safe_text!(document["title"], "title", 120) if document.key?("title")
 safe_text!(document["description"], "description", 300) if document.key?("description")
 fail_with("nodes must be a non-empty array") unless document["nodes"].is_a?(Array) && !document["nodes"].empty?
-validate_style!(document["design"], "design") if document.key?("design")
+validate_style!(document["design"], "design", DESIGN_KEYS) if document.key?("design")
 document["nodes"].each_with_index { |node, index| validate_node!(node, "nodes[#{index}]", 1) }
 
 puts "Page document is valid (#{$count} nodes)."
