@@ -13,11 +13,10 @@ on:
       - "scripts/**"
       - ".github/workflows/validate-page-builder.yml"
   push:
-    branches: [main, feature/visual-editor-phase-2, feature/global-reusable-components]
+    branches: [main]
     paths:
       - "_data/page_builder/**"
       - "_includes/page-builder.html"
-      - "assets/data/reusable-components.json"
       - "admin/cms-custom.js"
       - "admin/config.yml"
       - "admin/index.html"
