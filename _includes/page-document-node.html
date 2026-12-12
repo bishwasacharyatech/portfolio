@@ -166,47 +166,87 @@
       {% when "posts" %}{% assign collection_items = site.posts %}
       {% when "projects" %}{% assign collection_items = site.projects | sort: "order" %}
       {% when "labs" %}{% assign collection_items = site.labs | sort: "order" %}
-      {% when "certificates" %}{% if include.node.props.featuredOnly %}{% assign collection_items = site.certificates | where: "featured", true | sort: "order" %}{% else %}{% assign collection_items = site.certificates | sort: "order" %}{% endif %}
+      {% when "certificates" %}
+        {% if include.node.props.featuredOnly %}{% assign collection_items = site.certificates | where: "featured", true | sort: "order" %}
+        {% else %}{% assign collection_items = site.certificates | sort: "order" %}{% endif %}
     {% endcase %}
-    <div id="{{ node_id }}" class="pd-node pd-collection-grid {{ variant }}" style="display:grid;{{ node_style }}">
-      {% assign collection_count = 0 %}
-      {% for item in collection_items limit: collection_limit %}
-        {% assign collection_count = collection_count | plus: 1 %}
-        {% if include.node.props.collection == "certificates" %}
-          <article class="certificate-card card reveal">
-            {% if item.thumbnail %}<div class="cert-thumb"><img src="{{ item.thumbnail | relative_url }}" alt="Certificate: {{ item.title | escape }}" loading="lazy"></div>{% else %}<div class="certificate-icon" aria-hidden="true">{{ item.icon | default: "🏅" | escape }}</div>{% endif %}
-            <div class="certificate-info">
-              <span class="card-kicker">{{ item.type | default: "CERTIFICATE" | escape }}</span>
+    <div class="pd-collection-wrap">
+      {% if include.node.props.collection == "projects" and include.node.props.showFilters %}
+        {% assign project_categories = site.projects | map: "category" | uniq | compact %}
+        <div class="filters" role="group" aria-label="Filter projects">
+          <button class="filter-btn active" type="button" data-filter="all" aria-pressed="true">All</button>
+          {% for category in project_categories %}
+            <button class="filter-btn" type="button" data-filter="{{ category | escape }}" aria-pressed="false">{{ category | capitalize | escape }}</button>
+          {% endfor %}
+        </div>
+      {% endif %}
+      {% assign collection_class = "pd-collection-grid" %}
+      {% if include.node.props.collection == "labs" %}{% assign collection_class = "labs-list" %}{% endif %}
+      <div id="{{ node_id }}" class="pd-node {{ collection_class }} {{ variant }}" style="display:grid;{{ node_style }}">
+        {% assign collection_count = 0 %}
+        {% for item in collection_items limit: collection_limit %}
+          {% assign collection_count = collection_count | plus: 1 %}
+          {% if include.node.props.collection == "certificates" %}
+            <article class="certificate-card card reveal">
+              {% if item.thumbnail %}<div class="cert-thumb"><img src="{{ item.thumbnail | relative_url }}" alt="Certificate: {{ item.title | escape }}" loading="lazy"></div>{% else %}<div class="certificate-icon" aria-hidden="true">{{ item.icon | default: "🏅" | escape }}</div>{% endif %}
+              <div class="certificate-info">
+                <span class="card-kicker">{{ item.type | default: "CERTIFICATE" | escape }}</span>
+                <h3>{{ item.title | escape }}</h3>
+                <p>{{ item.issuer | escape | newline_to_br }}</p>
+                {% if item.details %}<div class="certificate-details">{% for detail in item.details %}<span>{{ detail | escape }}</span>{% endfor %}</div>{% endif %}
+                <div class="certificate-actions">
+                  {% if item.file %}<a class="btn btn-primary" href="{{ item.file | relative_url }}" target="_blank" rel="noopener noreferrer">View Certificate ↗</a>{% endif %}
+                  {% if item.verify_url %}
+                    {% assign verify_scheme = item.verify_url | slice: 0, 8 %}
+                    {% if verify_scheme == "https://" %}<a class="btn btn-secondary" href="{{ item.verify_url | escape }}" target="_blank" rel="noopener noreferrer">{{ item.verify_label | default: "Verify Online ↗" | escape }}</a>{% endif %}
+                  {% endif %}
+                </div>
+              </div>
+            </article>
+          {% elsif include.node.props.collection == "projects" %}
+            <article class="card project-card reveal" data-category="{{ item.category | default: 'web' | escape }}">
+              <div class="card-kicker">{{ item.kicker | escape }}</div>
               <h3>{{ item.title | escape }}</h3>
-              <p>{{ item.issuer | escape | newline_to_br }}</p>
-              {% if item.details %}<div class="certificate-details">{% for detail in item.details %}<span>{{ detail | escape }}</span>{% endfor %}</div>{% endif %}
-              <div class="certificate-actions">
-                {% if item.file %}<a class="btn btn-primary" href="{{ item.file | relative_url }}" target="_blank" rel="noopener noreferrer">View Certificate ↗</a>{% endif %}
-                {% if item.verify_url %}
-                  {% assign verify_scheme = item.verify_url | slice: 0, 8 %}
-                  {% if verify_scheme == "https://" %}<a class="btn btn-secondary" href="{{ item.verify_url | escape }}" target="_blank" rel="noopener noreferrer">{{ item.verify_label | default: "Verify Online ↗" | escape }}</a>{% endif %}
+              <p>{{ item.description | escape }}</p>
+              <div class="tag-row">{% for tag in item.tags %}<span class="tag">{{ tag | escape }}</span>{% endfor %}</div>
+              <div class="project-bottom">
+                <span class="project-status">{{ item.status | escape }}</span>
+                {% if item.link_url %}
+                  {% assign project_link_prefix = item.link_url | slice: 0, 8 %}
+                  {% assign project_link_first = item.link_url | slice: 0, 1 %}
+                  {% if project_link_prefix == "https://" or project_link_first == "/" %}
+                    <a class="btn btn-secondary btn-small" href="{{ item.link_url | escape }}" {% if project_link_prefix == "https://" %}target="_blank" rel="noopener noreferrer"{% endif %}>{{ item.link_label | default: "View project ↗" | escape }}</a>
+                  {% endif %}
                 {% endif %}
               </div>
-            </div>
-          </article>
-        {% else %}
-          <article class="pd-card card">
-            {% if item.category %}<div class="card-kicker">{{ item.category | escape }}</div>{% endif %}
-            <h3><a href="{{ item.url | relative_url }}">{{ item.title | escape }}</a></h3>
-            {% if include.node.props.showDescription != false %}
-              <p>{{ item.description | default: item.excerpt | strip_html | truncate: 180 | escape }}</p>
-            {% endif %}
-            {% if include.node.props.showDate and item.date %}<span class="project-status">{{ item.date | date: "%b %d, %Y" }}{% if item.read_time %} · {{ item.read_time | escape }}{% endif %}</span>{% endif %}
-            {% if include.node.props.showTags and item.tags %}
-              <div class="tag-row">{% for tag in item.tags limit: 5 %}<span class="tag">{{ tag | escape }}</span>{% endfor %}</div>
-            {% elsif include.node.props.showTags and item.tools %}
-              <div class="tag-row">{% for tag in item.tools limit: 5 %}<span class="tag">{{ tag | escape }}</span>{% endfor %}</div>
-            {% endif %}
-            {% if include.node.props.showStatus and item.status %}<span class="project-status">{{ item.status | escape }}</span>{% endif %}
-          </article>
-        {% endif %}
-      {% endfor %}
-      {% if collection_count == 0 %}<p class="note">{{ include.node.props.emptyMessage | default: "No items have been published yet." | escape }}</p>{% endif %}
+            </article>
+          {% elsif include.node.props.collection == "labs" %}
+            <article class="lab-item">
+              <div class="lab-number">{{ forloop.index | prepend: "0" }}</div>
+              <div class="lab-content">
+                <h3>{{ item.title | escape }}</h3>
+                <p>{{ item.description | escape }}</p>
+                <div class="tag-row">{% for tool in item.tools %}<span class="tag">{{ tool | escape }}</span>{% endfor %}</div>
+              </div>
+              <span class="lab-status">{{ item.status | escape }}</span>
+            </article>
+          {% else %}
+            <article class="pd-card card">
+              {% if item.category %}<div class="card-kicker">{{ item.category | escape }}</div>{% endif %}
+              <h3><a href="{{ item.url | relative_url }}">{{ item.title | escape }}</a></h3>
+              {% if include.node.props.showDescription != false %}<p>{{ item.description | default: item.excerpt | strip_html | truncate: 180 | escape }}</p>{% endif %}
+              {% if include.node.props.showDate and item.date %}<span class="project-status">{{ item.date | date: "%b %d, %Y" }}{% if item.read_time %} · {{ item.read_time | escape }}{% endif %}</span>{% endif %}
+              {% if include.node.props.showTags and item.tags %}
+                <div class="tag-row">{% for tag in item.tags limit: 5 %}<span class="tag">{{ tag | escape }}</span>{% endfor %}</div>
+              {% elsif include.node.props.showTags and item.tools %}
+                <div class="tag-row">{% for tag in item.tools limit: 5 %}<span class="tag">{{ tag | escape }}</span>{% endfor %}</div>
+              {% endif %}
+              {% if include.node.props.showStatus and item.status %}<span class="project-status">{{ item.status | escape }}</span>{% endif %}
+            </article>
+          {% endif %}
+        {% endfor %}
+        {% if collection_count == 0 %}<p class="note">{{ include.node.props.emptyMessage | default: "No items have been published yet." | escape }}</p>{% endif %}
+      </div>
     </div>
   {% when "card" %}
     <article id="{{ node_id }}" class="pd-node pd-card card {{ variant }}" style="{{ node_style }}">{% for child in include.node.children %}{% include page-document-node.html node=child %}{% endfor %}</article>
