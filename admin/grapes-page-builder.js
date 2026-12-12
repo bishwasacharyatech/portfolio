@@ -162,7 +162,8 @@
   function GrapesPageBuilder(props) {
     var root = props.root;
     var data = toPlain(props.value);
-    if (!data || data.version !== 1 || !Array.isArray(data.nodes)) data = defaultContent();
+    var needsInitialContent = !data || data.version !== 1 || !Array.isArray(data.nodes);
+    if (needsInitialContent) data = defaultContent();
 
     var editor = window.grapesjs.init({
       container: root.querySelector('.gpb-canvas'),
@@ -309,6 +310,10 @@
     }
 
     editor.on('update', queueCommit);
+    if (needsInitialContent) {
+      lastValue = '';
+      commit();
+    }
     updateStatus('Canvas ready. Drag elements from the left; select an element to edit it. Save the CMS entry to create a draft.', false);
     editor.on('component:selected', function (component) {
       if (component && component.get && component.get('tagName') === 'img') {
