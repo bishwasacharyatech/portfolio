@@ -139,7 +139,7 @@
         },
         {
           tag: 'main',
-          attributes: { id: 'main', class: 'builder-main' },
+          attributes: { id: 'page-content', class: 'builder-main' },
           style: { 'max-width': '1200px', margin: '0 auto', padding: '48px 6%' },
           children: [
             { tag: 'section', attributes: { class: 'builder-intro' }, style: { padding: '48px 0' }, children: [
