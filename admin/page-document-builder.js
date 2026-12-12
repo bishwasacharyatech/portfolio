@@ -177,6 +177,5 @@
     var style=document.createElement('style');style.id='pde-styles';style.textContent=css;document.head.appendChild(style);
   }
   CMS.registerWidget('page_document_builder','Page document builder',Builder);
-  CMS.registerPreviewTemplate('page_documents',CMS.getPreviewTemplate('page_builder'));
   inject();
 })();
