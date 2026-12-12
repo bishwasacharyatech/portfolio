@@ -8,10 +8,10 @@ description: "View the web development and cybersecurity projects built by Bishw
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#0d1117" id="theme-color-meta">
-<title>{{ site.data.cms_pages.projects.title | escape }}</title>
-<meta name="description" content="{{ site.data.cms_pages.projects.description | escape }}">
-<meta name="robots" content="index, follow">
-<link rel="canonical" href="https://bishwasacharya.com.np/projects.html">
+<title>{{ site.data.page_builder.pages.projects.title | default: site.data.cms_pages.projects.title | escape }}</title>
+<meta name="description" content="{{ site.data.page_builder.pages.projects.description | default: site.data.cms_pages.projects.description | escape }}">
+<meta name="robots" content="{{ site.data.page_builder.pages.projects.robots | default: 'index-follow' | replace: '-', ', ' | escape }}">
+<link rel="canonical" href="{{ site.data.page_builder.pages.projects.canonical | default: 'https://bishwasacharya.com.np/projects.html' | escape }}">
 
 {% include social-meta.html %}
 
@@ -67,30 +67,7 @@ description: "View the web development and cybersecurity projects built by Bishw
   </div>
 </header>
 
-<main id="main">
-{% include collection-page-hero.html key="projects" label="Projects" %}
-
-  <section class="section">
-    <div class="container">
-      <div class="filters" role="group" aria-label="Filter projects">
-        {% for filter in site.data.cms_pages.projects.filters %}
-        <button class="filter-btn{% if forloop.first %} active{% endif %}" type="button" data-filter="{{ filter.value | escape }}" aria-pressed="{% if forloop.first %}true{% else %}false{% endif %}">{{ filter.label | escape }}</button>
-        {% endfor %}
-      </div>
-
-      <div class="grid grid-2">
-        {% assign project_items = site.projects | sort: "order" %}
-        {% for project in project_items %}
-        <article class="card project-card reveal" data-category="{{ project.category | default: 'web' | escape }}">
-          <div class="card-kicker">{{ project.kicker | escape }}</div><h3>{{ project.title | escape }}</h3><p>{{ project.description | escape }}</p>
-          <div class="tag-row">{% for tag in project.tags %}<span class="tag">{{ tag | escape }}</span>{% endfor %}</div>
-          <div class="project-bottom"><span class="project-status">{{ project.status | escape }}</span>{% if project.link_url %}<a class="btn btn-secondary btn-small" href="{{ project.link_url | escape }}" {% if project.link_url contains '://' %}target="_blank" rel="noopener"{% endif %}>{{ project.link_label | default: 'View project ↗' | escape }}</a>{% endif %}</div>
-        </article>
-        {% endfor %}
-      </div>
-    </div>
-  </section>
-</main>
+{% include page-document.html document=site.data.page_builder.pages.projects %}
 
 <footer class="site-footer">
   <div class="container footer-inner">
