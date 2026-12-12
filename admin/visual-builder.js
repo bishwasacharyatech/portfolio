@@ -129,6 +129,7 @@
     }
     function undo() {
       if (!undoStack.length) return;
+      if (historyTimer.current) { clearTimeout(historyTimer.current); historyTimer.current = null; }
       var previous = undoStack[undoStack.length - 1];
       setUndoStack(undoStack.slice(0, -1));
       setRedoStack(redoStack.concat([sections]).slice(-50));
@@ -137,6 +138,7 @@
     }
     function redo() {
       if (!redoStack.length) return;
+      if (historyTimer.current) { clearTimeout(historyTimer.current); historyTimer.current = null; }
       var next = redoStack[redoStack.length - 1];
       setRedoStack(redoStack.slice(0, -1));
       setUndoStack(undoStack.concat([sections]).slice(-50));
@@ -269,9 +271,9 @@
         ),
         h('div',{className:'vbe-frame',style:{width:width}},
           h('header',{className:'vbe-canvas-head'},
-            h('small',null,'Website preview'),
+            h('small',null,'Simplified editor preview'),
             h('h2',null,'Bishwas Acharya'),
-            h('p',null,'Select a section to edit its content and layout.')
+            h('p',null,'Select a section or card to edit it. This is a structural preview, not an exact live-site render.')
           ),
           sections.length?sections.map(renderPreview):h('div',{className:'vbe-empty',style:{margin:16},},'Your page is empty. Add a section from the left panel.')
         )
