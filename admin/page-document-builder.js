@@ -217,7 +217,9 @@
     }
     function duplicate() {
       if(!active || active.locked)return;
-      var copy=JSON.parse(JSON.stringify(active));copy.id=id();
+      var copy=JSON.parse(JSON.stringify(active));
+      // Every node ID must remain globally unique after duplicating a nested subtree.
+      (function regenerateIds(node){node.id=id();(node.children||[]).forEach(regenerateIds);})(copy);
       var parentId=null;
       function locate(list,parent){(list||[]).some(function(item){if(item.id===selected){parentId=parent;return true;}return locate(item.children,item.id);});}
       locate(nodes,null);
