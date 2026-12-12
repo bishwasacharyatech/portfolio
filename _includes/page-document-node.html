@@ -172,10 +172,12 @@
       {% for item in collection_items limit: collection_limit %}
         {% assign collection_count = collection_count | plus: 1 %}
         <article class="pd-card card">
+          {% if item.category %}<div class="card-kicker">{{ item.category | escape }}</div>{% endif %}
           <h3><a href="{{ item.url | relative_url }}">{{ item.title | escape }}</a></h3>
           {% if include.node.props.showDescription != false %}
             <p>{{ item.description | default: item.excerpt | strip_html | truncate: 180 | escape }}</p>
           {% endif %}
+          {% if include.node.props.showDate and item.date %}<span class="project-status">{{ item.date | date: "%b %d, %Y" }}{% if item.read_time %} · {{ item.read_time | escape }}{% endif %}</span>{% endif %}
           {% if include.node.props.showTags and item.tags %}
             <div class="tag-row">{% for tag in item.tags limit: 5 %}<span class="tag">{{ tag | escape }}</span>{% endfor %}</div>
           {% elsif include.node.props.showTags and item.tools %}
