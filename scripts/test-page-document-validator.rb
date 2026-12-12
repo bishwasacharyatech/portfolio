@@ -200,7 +200,7 @@ class PageDocumentValidatorTest < Minitest::Test
     }]
     _out, err, status = validate(document)
     refute status.success?
-    assert_match(/collection cannot contain child nodes/, err)
+    assert_match(/\(collection\) cannot contain child nodes/, err)
   end
 
 end
