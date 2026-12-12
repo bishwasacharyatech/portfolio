@@ -106,4 +106,20 @@ class PageDocumentValidatorTest < Minitest::Test
     assert_match(/safe CSS length/, err)
   end
 
+  def test_accepts_hidden_and_locked_boolean_flags
+    document = valid_document
+    document["nodes"][0]["hidden"] = true
+    document["nodes"][0]["locked"] = false
+    _out, _err, status = validate(document)
+    assert status.success?
+  end
+
+  def test_rejects_non_boolean_hidden_flag
+    document = valid_document
+    document["nodes"][0]["hidden"] = "yes"
+    _out, err, status = validate(document)
+    refute status.success?
+    assert_match(/hidden must be true or false/, err)
+  end
+
 end
