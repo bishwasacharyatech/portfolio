@@ -153,7 +153,18 @@
       if(active.type==='button'){propertyFields.push(field('Button label','label','props'));propertyFields.push(field('Destination URL','href','props'));}
       if(active.type==='spacer')propertyFields.push(field('Height','height','props'));
       if(active.type==='columns')propertyFields.push(field('Columns','columns','props','number'));
+      if(active.type==='list') propertyFields.push(field('List items (one per line)','items','props','textarea'));
+      if(active.type==='collection'){
+        propertyFields.push(h('label',{className:'pde-field',key:'collection-source'},h('span',null,'Collection source'),h('select',{disabled:!!active.locked,value:active.props.collection||'posts',onChange:function(e){patch(selected,'props','collection',e.target.value);}},['posts','projects','labs'].map(function(v){return h('option',{key:v,value:v},v);}))));
+        propertyFields.push(field('Maximum items','limit','props','number'));
+        ['showDescription','showTags','showStatus','showDate'].forEach(function(k){propertyFields.push(h('label',{className:'pde-field',key:k},h('input',{type:'checkbox',disabled:!!active.locked,checked:!!active.props[k],onChange:function(e){patch(selected,'props',k,e.target.checked);}}),' '+k));});
+      }
       if(active.type==='component')propertyFields.push(field('Shared component ID','component_id','props'));
+      propertyFields.push(h('label',{className:'pde-field',key:'variant-field'},h('span',null,'Approved style variant'),
+        h('select',{disabled:!!active.locked,value:active.props.variant||'',onChange:function(e){patch(selected,'props','variant',e.target.value);}},
+          h('option',{value:''},'Default'),
+          VARIANTS.map(function(v){return h('option',{key:v,value:v},v);})
+        )));
       propertyFields.push(h('h4',{key:'layout-title'},'Layout & appearance'));
       ['display','position','width','height','minWidth','maxWidth','minHeight','maxHeight','margin','marginTop','marginRight','marginBottom','marginLeft','padding','paddingTop','paddingRight','paddingBottom','paddingLeft','gap','rowGap','columnGap','gridTemplateColumns','flexDirection','justifyContent','alignItems','alignSelf','fontFamily','fontSize','fontWeight','lineHeight','letterSpacing','textAlign','color','background','border','borderWidth','borderStyle','borderColor','borderRadius','boxShadow','opacity','overflow','objectFit','transform','transition','filter','textDecoration','cursor'].forEach(function(k){propertyFields.push(field(k,k,'style'));});
       propertyFields.push(h('h4',{key:'responsive-title'},'Responsive override · '+view));
