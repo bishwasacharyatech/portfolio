@@ -167,9 +167,15 @@
       return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch];
     });
   }
-  function renderDraftSection(section, index) {
+  function renderDraftSection(section, index, view) {
     var s = section || {}, items = Array.isArray(s.items) ? s.items : [];
-    var e = escapePreview, style = s.style || {};
+    var e = escapePreview, style = Object.assign({}, s.style || {});
+    if (view && view !== 'desktop') {
+      ['width','maxWidth','minHeight','padding','margin','fontSize','lineHeight','letterSpacing'].forEach(function(key) {
+        var responsiveKey = view + key.charAt(0).toUpperCase() + key.slice(1);
+        if (style[responsiveKey] !== undefined && style[responsiveKey] !== '') style[key] = style[responsiveKey];
+      });
+    }
     var inline = ['background','color','textAlign','borderRadius','width','maxWidth','minHeight','padding','margin','position','top','zIndex','fontSize','fontWeight','lineHeight','letterSpacing','boxShadow','opacity']
       .filter(function(k){return style[k] !== undefined && style[k] !== '';})
       .map(function(k){return (k === 'textAlign' ? 'text-align' : k === 'borderRadius' ? 'border-radius' : k === 'maxWidth' ? 'max-width' : k === 'minHeight' ? 'min-height' : k === 'zIndex' ? 'z-index' : k.replace(/[A-Z]/g,function(c){return '-'+c.toLowerCase();}))+':'+e(style[k]);}).join(';');
@@ -256,7 +262,7 @@
         var main = doc && doc.querySelector('#main');
         if (!main) return;
         main.className = 'page-builder';
-        main.innerHTML = sections.map(renderDraftSection).join('') || '<div class="container section"><p>Your page is empty. Add a section from the left panel.</p></div>';
+        main.innerHTML = sections.map(function(section,index){return renderDraftSection(section,index,view);}).join('') || '<div class="container section"><p>Your page is empty. Add a section from the left panel.</p></div>';
         var oldStyle = doc.getElementById('vbe-draft-preview-style');
         if (oldStyle) oldStyle.remove();
         var style = doc.createElement('style');
