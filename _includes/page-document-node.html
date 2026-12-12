@@ -1,4 +1,5 @@
 {% comment %}Recursive renderer for validated canonical page documents. Only allow-listed node types and CSS properties are rendered.{% endcomment %}
+{% unless include.node.hidden %}
 {% assign node_type = include.node.type %}
 {% assign node_id = include.node.id | escape %}
 {% assign node_style = "" %}
@@ -43,6 +44,7 @@
     {% when "overflow" %}{% assign css_key = "overflow" %}
     {% when "objectFit" %}{% assign css_key = "object-fit" %}
   {% endcase %}
+{% endunless %}
   {% if css_key != blank %}{% capture node_style %}{{ node_style }}{{ css_key }}:{{ pair[1] | escape }};{% endcapture %}{% endif %}
 {% endfor %}
 {% if include.node.responsive.tablet or include.node.responsive.mobile %}
