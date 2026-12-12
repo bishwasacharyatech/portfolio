@@ -61,10 +61,3 @@ sections:
       technical team.
     button_label: Contact me ↗
     button_url: contact.html
-  - type: faq
-    enabled: true
-    style: {}
-    title: Frequently asked questions
-    items:
-      - question: Your question?
-        answer: Your answer.

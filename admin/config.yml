@@ -217,7 +217,7 @@ collections:
     label_singular: "Certificate"
     description: "Upload and manage your certificates."
     folder: "_certificates"
-    media_folder: "/assets/certificates"
+    media_folder: "assets/certificates"
     public_folder: "/assets/certificates"
     create: true
     delete: false
@@ -265,7 +265,7 @@ collections:
         name: "thumbnail"
         widget: "image"
         required: false
-        media_folder: "/assets/certificates/thumbs"
+        media_folder: "assets/certificates/thumbs"
         public_folder: "/assets/certificates/thumbs"
         hint: "A picture of the certificate for the card on the website. Click, then upload from your computer."
 
@@ -306,101 +306,7 @@ collections:
 
     files:
 
-      # HOME PAGE
-      - label: "Home"
-        name: "index"
-        file: "_data/cms_pages/index.yml"
-        fields:
-
-          - label: "SEO Title"
-            name: "title"
-            widget: "string"
-
-          - label: "SEO Description"
-            name: "description"
-            widget: "text"
-
-          - label: "Hero Section"
-            name: "hero"
-            widget: "object"
-            collapsed: true
-            fields:
-              - { label: "Small Heading", name: "eyebrow", widget: "string", hint: "Tiny label shown above the main heading." }
-              - { label: "Greeting", name: "greeting", widget: "string" }
-              - { label: "Name", name: "name", widget: "string" }
-              - { label: "Tagline", name: "tagline", widget: "string" }
-              - { label: "Introduction", name: "description", widget: "text" }
-              - label: "Primary Button"
-                name: "primary_button"
-                widget: "object"
-                collapsed: true
-                fields:
-                  - { label: "Button Text", name: "label", widget: "string" }
-                  - { label: "Destination URL", name: "url", widget: "string" }
-              - label: "Secondary Button"
-                name: "secondary_button"
-                widget: "object"
-                collapsed: true
-                fields:
-                  - { label: "Button Text", name: "label", widget: "string" }
-                  - { label: "Destination URL", name: "url", widget: "string" }
-              - { label: "Availability Status", name: "status", widget: "string" }
-              - { label: "Location", name: "location", widget: "string" }
-              - { label: "Education Label", name: "education", widget: "string" }
-              - { label: "Profile Photo", name: "photo", widget: "image" }
-              - { label: "Photo Alt Text", name: "photo_alt", widget: "string" }
-              - { label: "Photo Caption", name: "photo_caption", widget: "string" }
-
-          - label: "Focus Section"
-            name: "focus"
-            widget: "object"
-            collapsed: true
-            fields:
-              - { label: "Small Heading", name: "eyebrow", widget: "string", hint: "Tiny label shown above the main heading." }
-              - { label: "Heading", name: "title", widget: "string" }
-              - { label: "Highlighted Heading", name: "highlight", widget: "string", hint: "The highlighted part of the heading." }
-              - { label: "Description", name: "description", widget: "text" }
-              - label: "Focus Cards"
-                name: "items"
-                widget: "list"
-                fields:
-                  - { label: "Icon", name: "icon", widget: "string" }
-                  - { label: "Small Heading", name: "kicker", widget: "string" }
-                  - { label: "Card Title", name: "title", widget: "string" }
-                  - { label: "Description", name: "description", widget: "text" }
-
-          - label: "Certificates Section"
-            name: "certificates"
-            widget: "object"
-            collapsed: true
-            fields:
-              - { label: "Small Heading", name: "eyebrow", widget: "string", hint: "Tiny label shown above the main heading." }
-              - { label: "Heading", name: "title", widget: "string" }
-              - { label: "Highlighted Heading", name: "highlight", widget: "string", hint: "The highlighted part of the heading." }
-              - label: "All Certificates Button"
-                name: "button"
-                widget: "object"
-                collapsed: true
-                fields:
-                  - { label: "Button Text", name: "label", widget: "string" }
-                  - { label: "Destination URL", name: "url", widget: "string" }
-
-          - label: "Contact Section"
-            name: "contact"
-            widget: "object"
-            collapsed: true
-            fields:
-              - { label: "Small Heading", name: "eyebrow", widget: "string", hint: "Tiny label shown above the main heading." }
-              - { label: "Heading", name: "title", widget: "string" }
-              - { label: "Description", name: "description", widget: "text" }
-              - label: "Contact Button"
-                name: "button"
-                widget: "object"
-                collapsed: true
-                fields:
-                  - { label: "Button Text", name: "label", widget: "string" }
-                  - { label: "Destination URL", name: "url", widget: "string" }
-
+      # The homepage is managed exclusively by the Visual Website Editor collection below.
       # ABOUT PAGE
       - label: "About"
         name: "about"

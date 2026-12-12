@@ -49,6 +49,11 @@ const { chromium } = require("playwright");
     assert.match(builderSource, /function renderDraftSection/);
     assert.match(builderSource, /data-vbe-section/);
     assert.match(builderSource, /Live site preview/);
+    assert.match(builderSource, /function safeCssValue/);
+    assert.match(builderSource, /position:relative;grid-column:1/);
+    assert.match(builderSource, /VisualDesignWidget = createClass/);
+    const rendererResponse = await page.request.get("http://127.0.0.1:4173/_includes/page-builder.html");
+    assert.equal(rendererResponse.status(), 404, "Liquid includes are source files, not public routes");
 
     // Exercise the custom controls against the exact public Decap inline API
     // (CMS.registerWidget, createClass, and h), without depending on CDN auth.
@@ -88,10 +93,11 @@ const { chromium } = require("playwright");
         onChange() {},
       });
       const builderTree = builder.render();
-      const designTree = registered.visual_design_tokens({
+      const designInstance = new registered.visual_design_tokens({
         value: {},
         onChange() {},
       });
+      const designTree = designInstance.render();
       function findIframe(node) {
         if (!node || typeof node !== "object") return null;
         if (node.type === "iframe") return node;
@@ -117,7 +123,7 @@ const { chromium } = require("playwright");
     });
     assert.deepEqual(widgetRuntime.names, ["visual_design_tokens", "visual_page_builder"]);
     assert.equal(widgetRuntime.builderRoot, "vbe", "The page-builder control must render through Decap's class API");
-    assert.equal(widgetRuntime.designRoot, "vbe", "The design-token control must render");
+    assert.equal(widgetRuntime.designRoot, "vbe", "The design-token control must render through Decap's class API");
     assert.equal(widgetRuntime.previewTitle, "Live website draft preview");
     assert.equal(widgetRuntime.previewSource, "/");
     assert.equal(widgetRuntime.previewSandbox, "allow-same-origin");
@@ -144,6 +150,10 @@ const { chromium } = require("playwright");
       index.components.some((component) => component.id === "contact-panel"),
       "The generated index must include the sample contact-panel component"
     );
+    const componentTemplate = await page.request.get("http://127.0.0.1:4173/assets/data/reusable-components.json");
+    assert.equal(componentTemplate.status(), 200);
+    const homeYaml = await page.request.get("http://127.0.0.1:4173/_data/page_builder/home.yml");
+    assert.equal(homeYaml.status(), 404, "Source YAML must not be publicly served");
 
     for (const viewport of [
       { width: 1365, height: 900 },
@@ -189,7 +199,8 @@ const { chromium } = require("playwright");
       const design = window.CMS.getWidget("visual_design_tokens").control;
       const instance = new control({ value: [], onChange() {} });
       const tree = instance.render();
-      const designTree = design({ value: {}, onChange() {} });
+      const designInstance = new design({ value: {}, onChange() {} });
+      const designTree = designInstance.render();
       if (instance.componentDidMount) instance.componentDidMount();
       if (instance.componentWillUnmount) instance.componentWillUnmount();
       return {
