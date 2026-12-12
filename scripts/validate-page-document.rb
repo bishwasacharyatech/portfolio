@@ -56,7 +56,11 @@ def validate_style!(style, path, allowed_keys = STYLE_KEYS)
   fail_with("#{path} contains unsupported properties: #{unknown.join(', ')}") unless unknown.empty?
   style.each do |key, value|
     fail_with("#{path}.#{key} must be a short string") unless value.is_a?(String) && value.length <= 160
-    fail_with("#{path}.#{key} contains unsafe CSS") if value.match?(/url\s*\(|expression\s*\(|javascript:|@import|[{};<>]|-moz-binding|behavior\s*:/i)
+    # Values are data, not CSS source. Reject declaration-breaking tokens,
+    # escapes, comments, executable functions, and browser-specific bindings.
+    fail_with("#{path}.#{key} contains unsafe CSS") if value.match?(/url\s*\(|expression\s*\(|javascript:|@import|[{};<>\\]|-moz-binding|behavior\s*:|!important|\/\*|\*\//i)
+    fail_with("#{path}.#{key} contains unsupported CSS characters") if value.match?(/[\x00-\x1F"']/)
+    fail_with("#{path}.#{key} is too complex") if value.length > 120
   end
 end
 
