@@ -8,7 +8,7 @@
   var h = window.h;
   var createClass = window.createClass;
   var Immutable = window.Immutable;
-  var ALLOWED_TAGS = 'div section nav header footer h1 h2 h3 h4 h5 h6 p span strong em a img ul ol li figure figcaption details summary textarea label select option hr br'.split(' ');
+  var ALLOWED_TAGS = 'main div section nav header footer h1 h2 h3 h4 h5 h6 p span strong em a img ul ol li figure figcaption details summary textarea label select option hr br'.split(' ');
   var ALLOWED_ATTRS = ['class', 'href', 'src', 'alt', 'title', 'target', 'rel', 'placeholder', 'value'];
   var ALLOWED_STYLES = 'display width height min-width max-width min-height max-height padding margin color background background-color border border-width border-style border-color border-radius box-shadow font-family font-size font-weight line-height letter-spacing text-align text-decoration text-transform position top right bottom left z-index object-fit object-position gap flex flex-direction flex-wrap justify-content align-items grid-template-columns overflow opacity'.split(' ');
   var VOID_TAGS = ['img', 'hr', 'br'];
