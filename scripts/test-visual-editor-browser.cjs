@@ -33,9 +33,9 @@ const { chromium } = require("playwright");
     assert.match(config, /backend:\s*\n\s+name:\s*["']?git-gateway/i);
     assert.match(config, /publish_mode:\s*editorial_workflow/);
     assert.match(config, /name:\s*["']reusable_components["']/);
-    assert.match(config, /folder:\s*["_data\/page_builder\/components["']/);
+    assert.match(config, /folder:\s*["']_data\/page_builder\/components["']/);
     assert.match(config, /name:\s*["']page_builder["']/);
-    assert.match(config, /file:\s*["_data\/page_builder\/home\.yml["']/);
+    assert.match(config, /file:\s*["']_data\/page_builder\/home\.yml["']/);
     assert.match(config, /widget:\s*["']visual_page_builder["']/);
     assert.match(config, /widget:\s*["']visual_design_tokens["']/);
 
