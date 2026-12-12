@@ -166,6 +166,7 @@
       {% when "posts" %}{% assign collection_items = site.posts %}
       {% when "projects" %}{% assign collection_items = site.projects | sort: "order" %}
       {% when "labs" %}{% assign collection_items = site.labs | sort: "order" %}
+      {% when "certificates" %}{% assign collection_items = site.certificates | sort: "order" %}
     {% endcase %}
     <div id="{{ node_id }}" class="pd-node pd-collection-grid {{ variant }}" style="display:grid;{{ node_style }}">
       {% assign collection_count = 0 %}
@@ -183,7 +184,20 @@
           {% elsif include.node.props.showTags and item.tools %}
             <div class="tag-row">{% for tag in item.tools limit: 5 %}<span class="tag">{{ tag | escape }}</span>{% endfor %}</div>
           {% endif %}
-          {% if include.node.props.showStatus and item.status %}<span class="project-status">{{ item.status | escape }}</span>{% endif %}
+          {% if include.node.props.collection == "certificates" %}
+            <div class="certificate-info">
+              {% if item.thumbnail %}<div class="cert-thumb"><img src="{{ item.thumbnail | relative_url }}" alt="Certificate: {{ item.title | escape }}" loading="lazy"></div>{% else %}<div class="certificate-icon" aria-hidden="true">{{ item.icon | default: "🏅" }}</div>{% endif %}
+              {% if item.type %}<span class="card-kicker">{{ item.type | escape }}</span>{% endif %}
+              {% if item.issuer %}<p>{{ item.issuer | newline_to_br }}</p>{% endif %}
+              {% if item.details %}<div class="certificate-details">{% for detail in item.details %}<span>{{ detail | escape }}</span>{% endfor %}</div>{% endif %}
+              <div class="certificate-actions">
+                {% if item.file %}<a class="btn btn-primary" href="{{ item.file | relative_url }}" target="_blank" rel="noopener noreferrer">View Certificate ↗</a>{% endif %}
+                {% if item.verify_url %}<a class="btn btn-secondary" href="{{ item.verify_url | escape }}" target="_blank" rel="noopener noreferrer">{{ item.verify_label | default: "Verify Online ↗" | escape }}</a>{% endif %}
+              </div>
+            </div>
+          {% else %}
+            {% if include.node.props.showStatus and item.status %}<span class="project-status">{{ item.status | escape }}</span>{% endif %}
+          {% endif %}
         </article>
       {% endfor %}
       {% if collection_count == 0 %}<p class="note">{{ include.node.props.emptyMessage | default: "No items have been published yet." | escape }}</p>{% endif %}
