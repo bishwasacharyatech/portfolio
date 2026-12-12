@@ -226,13 +226,17 @@
         var filtered = componentOptions.filter(function(item) {
           return [item.id,item.name,item.title,item.type].join(' ').toLowerCase().indexOf(query) !== -1;
         });
-        var currentExists = componentOptions.some(function(item) { return item.id === value; });
+        var currentComponent = componentOptions.filter(function(item) { return item.id === value; })[0];
+        var visibleOptions = filtered.slice();
+        if (currentComponent && !filtered.some(function(item) { return item.id === value; })) {
+          visibleOptions.unshift(currentComponent);
+        }
         return h('div',{className:'vbe-field',key:key},
           h('span',null,label),
           h('input',{type:'search',value:componentSearch,placeholder:'Search published components…',onChange:function(e){setComponentSearch(e.target.value);}}),
           h('select',{value:currentExists ? value : '',disabled:componentStatus!=='ready'||!componentOptions.length,onChange:function(e){onValue(e.target.value);},style:{marginTop:7}},
             h('option',{value:''},componentStatus==='loading'?'Loading library…':componentStatus==='error'?'Library could not be loaded':'Choose a published component…'),
-            filtered.map(function(item){return h('option',{key:item.id,value:item.id},(item.name||item.title||item.id)+' · '+item.type+' · '+item.id);})
+            visibleOptions.map(function(item){return h('option',{key:item.id,value:item.id},(item.name||item.title||item.id)+' · '+item.type+' · '+item.id);})
           ),
           h('input',{type:'text',value:value||'',placeholder:'Or enter component ID (e.g. contact-panel)',pattern:'[a-z0-9]+(?:-[a-z0-9]+)*',onChange:function(e){onValue(e.target.value.trim().toLowerCase());},style:{marginTop:7}}),
           h('small',{className:'vbe-muted'},componentStatus==='error'?'The published library index could not be loaded. You can still enter a component ID manually.':componentStatus==='loading'?'Loading published components; you can also enter an ID manually.':'Choose a published component or enter its file slug. A component must exist in the published library before the live page can render it.')
