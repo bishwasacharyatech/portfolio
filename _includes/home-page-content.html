@@ -79,20 +79,23 @@
         </a>
       </div>
 
-      {% for item in site.data.cms_pages.index.certificates.items %}
+      {% assign home_certs = site.certificates | where: "featured", true | sort: "order" %}
+      {% for cert in home_certs %}
         <article class="certificate-card card reveal" style="margin-bottom: 20px;">
-          <div class="certificate-icon" aria-hidden="true">{{ item.icon | escape }}</div>
+          {% if cert.thumbnail %}
+          <div class="cert-thumb"><img src="{{ cert.thumbnail | relative_url }}" alt="Certificate: {{ cert.title | escape }}" loading="lazy"></div>
+          {% else %}
+          <div class="certificate-icon" aria-hidden="true">{{ cert.icon | default: "🏅" }}</div>
+          {% endif %}
           <div class="certificate-info">
-            <span class="card-kicker">{{ item.type | escape }}</span>
-            <h3>{{ item.title | escape }}</h3>
-            <p>{{ item.issuer | escape }}</p>
+            <span class="card-kicker">{{ cert.type | escape }}</span>
+            <h3>{{ cert.title | escape }}</h3>
+            <p>{{ cert.issuer | escape | newline_to_br }}</p>
             <div class="certificate-actions">
-              <a class="btn btn-primary btn-small" href="{{ item.file | relative_url }}" target="_blank" rel="noopener noreferrer">
-                {{ item.view_label | escape }}
-              </a>
-              <a class="btn btn-secondary btn-small" href="{{ item.details_url | relative_url }}">
-                {{ item.details_label | escape }}
-              </a>
+              {% if cert.file %}
+              <a class="btn btn-primary btn-small" href="{{ cert.file | relative_url }}" target="_blank" rel="noopener noreferrer">View Certificate ↗</a>
+              {% endif %}
+              <a class="btn btn-secondary btn-small" href="{{ 'certifications.html' | relative_url }}">Details</a>
             </div>
           </div>
         </article>

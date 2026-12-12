@@ -9,6 +9,7 @@ details:
   - "Issued: November 17, 2026"
   - "Duration: 2 hours"
   - "Format: Online"
+thumbnail: /assets/certificates/thumbs/navt-ai-prompt-engineering.jpg
 file: /assets/certificates/navt-ai-prompt-engineering.pdf
 verify_label: About NAVT ↗
 verify_url: https://navt.gov.np/

@@ -225,6 +225,28 @@ collections:
       - title
 
     fields:
+      - label: "Certificate Title"
+        name: "title"
+        widget: "string"
+        hint: "Example: Cybersecurity Essentials for Everyone"
+
+      - label: "Issuing Organization"
+        name: "issuer"
+        widget: "text"
+        hint: "Who gave you this certificate?"
+
+      - label: "Date and Details"
+        name: "details"
+        widget: "list"
+        required: false
+        hint: "One line per item, for example: Issued March 2026, 4 weeks, Certificate ID 12345."
+
+      - label: "Certificate Type"
+        name: "type"
+        widget: "string"
+        default: "CERTIFICATE OF COMPLETION"
+        hint: "Example: CERTIFICATE OF PARTICIPATION"
+
       - label: "Certificate Icon"
         name: "icon"
         widget: "select"
@@ -236,40 +258,30 @@ collections:
           - { label: "Graduation cap", value: "\U0001F393" }
         hint: "Choose the icon shown on the certificate card."
 
-      - label: "Certificate Type"
-        name: "type"
-        widget: "string"
-        default: "CERTIFICATE OF COMPLETION"
-
-      - label: "Certificate Title"
-        name: "title"
-        widget: "string"
-
-      - label: "Issuing Organization"
-        name: "issuer"
-        widget: "text"
-
-      - label: "Certificate Details"
-        name: "details"
-        widget: "list"
+      - label: "Thumbnail Photo"
+        name: "thumbnail"
+        widget: "image"
         required: false
-        hint: "Add issue date, duration, certificate ID or other details."
+        media_folder: "/assets/certificates/thumbs"
+        public_folder: "/assets/certificates/thumbs"
+        hint: "A picture of the certificate for the card on the website. Click, then upload from your computer."
 
       - label: "Certificate PDF or Image"
         name: "file"
         widget: "file"
-        hint: "Upload the original certificate PDF or image."
+        hint: "The original certificate. This is what opens when someone clicks View."
+
+      - label: "Verification Link (optional)"
+        name: "verify_url"
+        widget: "string"
+        required: false
+        hint: "Only if this certificate can be checked online. Leave empty if not."
 
       - label: "Verification Button Text"
         name: "verify_label"
         widget: "string"
         required: false
         default: "Verify Certificate"
-
-      - label: "Verification URL"
-        name: "verify_url"
-        widget: "string"
-        required: false
 
       - label: "Feature on Homepage"
         name: "featured"
@@ -281,6 +293,8 @@ collections:
         widget: "number"
         default: 1
         value_type: "int"
+        hint: "1 shows first."
+
 
   # 5. WEBSITE PAGES
   - name: "site_pages"
@@ -367,18 +381,6 @@ collections:
                 fields:
                   - { label: "Button Text", name: "label", widget: "string" }
                   - { label: "Destination URL", name: "url", widget: "string" }
-              - label: "Homepage Certificate Cards"
-                name: "items"
-                widget: "list"
-                fields:
-                  - { label: "Icon", name: "icon", widget: "string" }
-                  - { label: "Certificate Type", name: "type", widget: "string" }
-                  - { label: "Certificate Title", name: "title", widget: "string" }
-                  - { label: "Issuing Organization", name: "issuer", widget: "text" }
-                  - { label: "Certificate File", name: "file", widget: "file" }
-                  - { label: "View Button Text", name: "view_label", widget: "string" }
-                  - { label: "Details Button Text", name: "details_label", widget: "string" }
-                  - { label: "Details URL", name: "details_url", widget: "string" }
 
           - label: "Contact Section"
             name: "contact"

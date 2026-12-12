@@ -10,6 +10,7 @@ details:
   - "Duration: 1 hour"
   - "Format: Online"
   - "ID: OPM-8EB1-AC2E-24FC"
+thumbnail: /assets/certificates/thumbs/securing-the-ai-era.jpg
 file: /assets/certificates/cybersecurity-essentials-2.pdf
 verify_label: Verify Online ↗
 verify_url: https://opmahato.com.np/verify/8eb1ac2e24fc

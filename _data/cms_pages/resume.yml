@@ -58,6 +58,14 @@ technical_knowledge:
 training:
   heading: "Training & Participation"
   items:
+    - title: "Cybersecurity"
+      provider: "Asian Development Bank Institute (ADBI)"
+      period: "December 11, 2026"
+      duration: "1 hour (Online)"
+      points:
+        - "Completed an online cybersecurity course."
+        - "Certificate ID: 214129-179-691-6663"
+      verification_url: "https://elearning-adbi.org/certificate-verifier/?code=214129-179-691-6663"
     - title: "Mastering AI with Effective Prompt Engineering"
       provider: "National Academy of Vocational Training (NAVT)"
       period: "November 17, 2026"

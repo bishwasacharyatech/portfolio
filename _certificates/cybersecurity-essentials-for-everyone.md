@@ -9,6 +9,7 @@ details:
   - "Issued: October 27–28, 2026"
   - "Duration: 3 hours"
   - "ID: OPM-7140-6C3C-43BE"
+thumbnail: /assets/certificates/thumbs/cybersecurity-essentials.jpg
 file: /assets/certificates/cybersecurity-essentials.pdf
 verify_label: Verify Online ↗
 verify_url: https://opmahato.com.np/verify/71406c3c43be
