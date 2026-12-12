@@ -61,6 +61,11 @@ const { chromium } = require("playwright");
         constructor(props) {
           this.props = props || {};
           this.state = spec.getInitialState ? spec.getInitialState.call(this) : {};
+          Object.keys(spec).forEach((key) => {
+            if (key !== "getInitialState" && typeof spec[key] === "function") {
+              this[key] = spec[key].bind(this);
+            }
+          });
         }
         setState(update) {
           const patch = typeof update === "function" ? update(this.state, this.props) : update;
