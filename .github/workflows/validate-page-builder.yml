@@ -5,10 +5,13 @@ on:
     paths:
       - "_data/page_builder/**"
       - "_includes/page-builder.html"
+      - "_includes/page-document*.html"
+      - "_includes/about-page-content.html"
       - "admin/config.yml"
       - "admin/index.html"
       - "admin/visual-builder.js"
       - "admin/page-document-builder.js"
+      - "VISUAL-EDITOR-ROADMAP.md"
       - "SECURITY-VISUAL-EDITOR.md"
       - "scripts/**"
       - "VISUAL-EDITOR-ROADMAP.md"
