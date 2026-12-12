@@ -8,6 +8,7 @@ on:
       - "admin/config.yml"
       - "admin/index.html"
       - "admin/visual-builder.js"
+      - "admin/page-document-builder.js"
       - "SECURITY-VISUAL-EDITOR.md"
       - "scripts/**"
       - "VISUAL-EDITOR-ROADMAP.md"
