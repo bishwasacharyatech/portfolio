@@ -222,7 +222,7 @@
           renderItems(active,selected),
           h('div',{className:'vbe-label',style:{marginTop:20}},'SECTION DESIGN'),
           fieldControl(['background','Background color','text'],(active.style||{}).background,function(v){patchStyle('background',v);}),
-          fieldControl(['textColor','Text color','text'],(active.style||{}).textColor,function(v){patchStyle('color',v);}),
+          fieldControl(['color','Text color','text'],(active.style||{}).color,function(v){patchStyle('color',v);}),
           h('label',{className:'vbe-field'},h('span',null,'Text alignment'),h('select',{value:(active.style||{}).textAlign||'left',onChange:function(e){patchStyle('textAlign',e.target.value);}},['left','center','right'].map(function(v){return h('option',{key:v,value:v},v);}))),
           h('label',{className:'vbe-field'},h('span',null,'Corner radius'),h('select',{value:(active.style||{}).borderRadius||'12px',onChange:function(e){patchStyle('borderRadius',e.target.value);}},['0px','8px','12px','20px','28px'].map(function(v){return h('option',{key:v,value:v},v);}))),
           h('div',{style:{display:'flex',gap:6,flexWrap:'wrap',marginTop:14}},
