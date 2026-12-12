@@ -160,12 +160,13 @@
           if(n.type==='heading'||n.type==='text')el.textContent=n.props.text||'';
           else if(n.type==='button'){
             el.textContent=n.props.label||'';
-            if(n.props.href)el.setAttribute('href',n.props.href);
+            if(safePreviewUrl(n.props.href))el.setAttribute('href',n.props.href);
             else el.removeAttribute('href');
           }
           else if(n.type==='image'){
             var img=el.querySelector('img');
-            if(img&&safePreviewUrl(n.props.src))img.setAttribute('src',n.props.src);\n            else if(img)img.removeAttribute('src');
+            if(img&&safePreviewUrl(n.props.src))img.setAttribute('src',n.props.src);
+            else if(img)img.removeAttribute('src');
             if(img)img.setAttribute('alt',n.props.alt||'');
             var cap=el.querySelector('figcaption');if(cap)cap.textContent=n.props.caption||'';
           }
