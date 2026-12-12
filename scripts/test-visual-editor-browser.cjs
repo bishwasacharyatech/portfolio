@@ -36,6 +36,11 @@ const { chromium } = require("playwright");
     assert.match(config, /file:\s*["']_data\/page_builder\/home\.yml["']/);
     assert.match(config, /widget:\s*["']visual_page_builder["']/);
     assert.match(config, /widget:\s*["']visual_design_tokens["']/);
+    assert.match(config, /name:.*builder_pages/);
+    assert.match(config, /widget:.*grapes_page_builder/);
+    const pageBuilderScript = await page.request.get("http://127.0.0.1:4173/admin/grapes-page-builder.js");
+    assert.equal(pageBuilderScript.status(), 200, "The custom page-builder script must be served");
+    assert.ok((await pageBuilderScript.text()).includes("registerWidget("));
 
     const builderScript = await page.request.get(
       "http://127.0.0.1:4173/admin/visual-builder.js"
@@ -101,6 +106,8 @@ const { chromium } = require("playwright");
         onChange() {},
       });
       const designTree = designInstance.render();
+      const pageBuilderInstance = new pageBuilder({ value: { version: 1, nodes: [] }, onChange() {} });
+      const pageBuilderTree = pageBuilderInstance.render();
       function findIframe(node) {
         if (!node || typeof node !== "object") return null;
         if (node.type === "iframe") return node;
@@ -119,6 +126,7 @@ const { chromium } = require("playwright");
         names: Object.keys(registered).sort(),
         builderRoot: builderTree && builderTree.props && builderTree.props.className,
         designRoot: designTree && designTree.props && designTree.props.className,
+        pageBuilderRoot: pageBuilderTree && pageBuilderTree.props && pageBuilderTree.props.className,
         previewTitle: previewIframe && previewIframe.props.title,
         previewSource: previewIframe && previewIframe.props.src,
         previewSandbox: previewIframe && previewIframe.props.sandbox,
@@ -186,12 +194,14 @@ const { chromium } = require("playwright");
     await realPage.waitForFunction(() =>
       window.CMS && typeof window.h === "function" &&
       typeof window.createClass === "function" &&
-      window.CMS.getWidget && window.CMS.getWidget("visual_page_builder"),
+      window.CMS.getWidget && window.CMS.getWidget("visual_page_builder") &&
+      window.CMS.getWidget("grapes_page_builder"),
       { timeout: 30000 }
     );
     const realRuntime = await realPage.evaluate(() => {
       const control = window.CMS.getWidget("visual_page_builder").control;
       const design = window.CMS.getWidget("visual_design_tokens").control;
+      const pageBuilder = window.CMS.getWidget("grapes_page_builder").control;
       const instance = new control({ value: [], onChange() {} });
       const tree = instance.render();
       const designInstance = new design({ value: {}, onChange() {} });
@@ -210,10 +220,11 @@ const { chromium } = require("playwright");
     assert.equal(realRuntime.createClass, "function");
     assert.equal(realRuntime.builderRoot, "vbe");
     assert.equal(realRuntime.designRoot, "vbe");
+    assert.equal(realRuntime.pageBuilderRoot, "gpb-root", "The GrapesJS page builder must register with Decap");
     assert.deepEqual(realPageErrors, [], "The real Decap bundle must not throw browser errors");
     await realPage.close();
 
-    console.log("PASS: admin page, CMS collection contract, right-pane preview registration, left-widget lifecycle, real Decap 3.18.0 widget registration/render, and responsive entry link.");
+    console.log("PASS: admin page, CMS collection contract, homepage preview, custom page-builder registration, real Decap widget rendering, and responsive entry link.");
     console.log("LIMIT: authenticated DecapBridge editing, saving, and publishing are not tested.");
   } finally {
     await browser.close();
