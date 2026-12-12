@@ -1,0 +1,61 @@
+name: Visual editor browser smoke test
+
+on:
+  pull_request:
+    branches: [feature/global-reusable-components]
+    paths:
+      - "_config.yml"
+      - "_data/page_builder/**"
+      - "admin/**"
+      - "assets/data/reusable-components.json"
+      - "_includes/**"
+      - "scripts/test-visual-editor-browser.cjs"
+      - ".github/workflows/visual-editor-browser-smoke.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: visual-editor-browser-smoke-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  browser-smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Build Jekyll site without deploying
+        uses: actions/jekyll-build-pages@v1
+        with:
+          source: ./
+          destination: ./_site
+
+      - name: Install Playwright
+        run: npm install --no-save --no-package-lock playwright
+
+      - name: Install Chromium
+        run: npx playwright install --with-deps chromium
+
+      - name: Serve generated site
+        run: |
+          python3 -m http.server 4173 --directory _site > /tmp/visual-editor-site.log 2>&1 &
+          for attempt in $(seq 1 30); do
+            if curl --fail --silent http://127.0.0.1:4173/ > /dev/null; then
+              exit 0
+            fi
+            sleep 1
+          done
+          cat /tmp/visual-editor-site.log
+          exit 1
+
+      - name: Test admin page and generated reusable-component index
+        run: node scripts/test-visual-editor-browser.cjs
