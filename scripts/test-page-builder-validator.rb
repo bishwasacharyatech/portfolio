@@ -116,4 +116,25 @@ class PageBuilderValidatorTest < Minitest::Test
     _out, _err, status = validate(data)
     refute status.success?
   end
+  def test_rejects_inline_event_handler_html
+    data = Marshal.load(Marshal.dump(VALID_BASE))
+    data["sections"][0]["body"] = %q(<img src="x" onerror="alert(1)">)
+    _out, err, status = validate(data)
+    refute status.success?
+    assert_match(/unsafe active content/, err)
+  end
+
+  def test_rejects_svg_and_inline_style_markup
+    data = Marshal.load(Marshal.dump(VALID_BASE))
+    data["sections"][0]["body"] = %q(<svg><a xlink:href="javascript:alert(1)">x</a></svg>)
+    _out, err, status = validate(data)
+    refute status.success?
+    assert_match(/unsafe active content/, err)
+
+    data["sections"][0]["body"] = %q(<div style="background:url(https://evil.example)">x</div>)
+    _out, err, status = validate(data)
+    refute status.success?
+    assert_match(/unsafe active content/, err)
+  end
+
 end
