@@ -6,7 +6,8 @@ PATH_TO_DATA = ARGV[0] || "_data/page_builder/pages/example.yml"
 NODE_TYPES = %w[section container grid columns column heading text image button spacer divider list card component].freeze
 NODE_KEYS = %w[id type name props style responsive children].freeze
 ROOT_KEYS = %w[version page title description design nodes].freeze
-PROP_KEYS = %w[text markdown src alt href target label items level columns gap component_id caption height].freeze
+PROP_KEYS = %w[text markdown src alt href target label items level columns gap component_id caption height variant].freeze
+VARIANTS = %w[page-hero section section-tight container split grid-2 grid-3 card prose lead eyebrow accent gradient-text muted hero-actions info-list info-row primary secondary].freeze
 STYLE_KEYS = %w[display position width height minWidth maxWidth minHeight maxHeight margin padding gap rowGap columnGap gridTemplateColumns flexDirection justifyContent alignItems alignSelf color background backgroundColor fontFamily fontSize fontWeight lineHeight letterSpacing textAlign textTransform border borderWidth borderStyle borderColor borderRadius boxShadow opacity overflow objectFit].freeze
 DESIGN_KEYS = (STYLE_KEYS + %w[accent surface]).freeze
 MAX_NODES = 300
@@ -92,6 +93,8 @@ def validate_node!(node, path, depth)
       fail_with("#{path}.props.height must be a safe CSS length") unless value.is_a?(String) && value.match?(/\A(?:0|[0-9]+(?:\.[0-9]+)?(?:px|rem|em|vh|vw|%))\z/)
     elsif key.to_s == "target"
       fail_with("#{path}.props.target must be _self or _blank") unless %w[_self _blank].include?(value)
+    elsif key.to_s == "variant"
+      fail_with("#{path}.props.variant is not an approved style variant") unless VARIANTS.include?(value)
     elsif key.to_s == "component_id"
       fail_with("#{path}.props.component_id must be a lowercase slug") unless value.is_a?(String) && value.match?(/\A[a-z0-9]+(?:-[a-z0-9]+)*\z/)
     elsif %w[href src].include?(key.to_s)
