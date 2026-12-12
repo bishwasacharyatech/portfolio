@@ -8,8 +8,8 @@ description: "Explore the technical skills of Bishwas Acharya, including Operati
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#0d1117" id="theme-color-meta">
-<title>{{ site.data.cms_pages.skills.title | escape }}</title>
-<meta name="description" content="{{ site.data.cms_pages.skills.description | escape }}">
+<title>{{ site.data.page_builder.pages.skills.title | default: site.data.cms_pages.skills.title | escape }}</title>
+<meta name="description" content="{{ site.data.page_builder.pages.skills.description | default: site.data.cms_pages.skills.description | escape }}">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://bishwasacharya.com.np/skills.html">
 
