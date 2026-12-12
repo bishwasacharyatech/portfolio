@@ -51,6 +51,8 @@ nodes:
             props:
               columns: 2
               variant: split
+            style:
+              gridTemplateColumns: ".8fr 1.2fr"
             children:
               - id: about-biography-copy
                 type: column
