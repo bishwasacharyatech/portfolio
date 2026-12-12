@@ -190,4 +190,17 @@ class PageDocumentValidatorTest < Minitest::Test
     assert_match(/limit must be an integer from 1 to 50/, err)
   end
 
+  def test_rejects_children_on_dynamic_collection_node
+    document = valid_document
+    document["nodes"][0]["children"] = [{
+      "id" => "posts-grid",
+      "type" => "collection",
+      "props" => { "collection" => "posts" },
+      "children" => [{ "id" => "nested-heading", "type" => "heading", "props" => { "text" => "Not allowed", "level" => 2 } }]
+    }]
+    _out, err, status = validate(document)
+    refute status.success?
+    assert_match(/collection cannot contain child nodes/, err)
+  end
+
 end
