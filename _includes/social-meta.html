@@ -1,4 +1,5 @@
 {%- assign page_key = page.url | split: "/" | last | split: "." | first -%}
+{%- if page_key == blank -%}{%- assign page_key = "index" -%}{%- endif -%}
 {%- assign visual_page = site.data.page_builder.pages[page_key] -%}
 {%- assign page_title = visual_page.title | default: page.title | default: site.title -%}
 {%- assign page_desc  = visual_page.description | default: page.description | default: site.description -%}
