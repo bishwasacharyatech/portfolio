@@ -1,0 +1,66 @@
+version: 1
+page: projects
+title: "Projects | Bishwas Acharya - Web & Security Projects"
+description: "View the web development and cybersecurity projects built by Bishwas Acharya, including a Cyber Crime Complaint System and Password Strength Checker."
+canonical: "https://bishwasacharya.com.np/projects.html"
+image: "/assets/social-preview.jpg"
+robots: "index-follow"
+design:
+  color: "var(--text)"
+  background: "var(--bg)"
+  accent: "var(--blue)"
+  surface: "var(--panel)"
+  fontFamily: "Manrope, system-ui, sans-serif"
+  maxWidth: "1160px"
+  borderRadius: "18px"
+nodes:
+  - id: projects-hero
+    type: section
+    props:
+      variant: page-hero
+    children:
+      - id: projects-hero-container
+        type: container
+        props:
+          variant: container
+        children:
+          - id: projects-hero-eyebrow
+            type: text
+            props:
+              text: "Selected work"
+              variant: eyebrow
+          - id: projects-hero-heading
+            type: heading
+            props:
+              text: "Things I have built and things I am building."
+              level: 1
+          - id: projects-hero-description
+            type: text
+            props:
+              text: "A mix of academic projects, learning utilities and experiments. Filter by category to explore."
+              variant: lead
+  - id: projects-collection-section
+    type: section
+    props:
+      variant: section
+    children:
+      - id: projects-collection-container
+        type: container
+        props:
+          variant: container
+        children:
+          - id: projects-collection-grid
+            type: collection
+            props:
+              collection: projects
+              limit: 50
+              showDescription: true
+              showTags: true
+              showStatus: true
+              showFilters: true
+            style:
+              gridTemplateColumns: "repeat(2, minmax(0, 1fr))"
+              gap: "20px"
+            responsive:
+              mobile:
+                gridTemplateColumns: "1fr"
