@@ -16,6 +16,7 @@ on:
       - "scripts/**"
       - ".github/workflows/validate-page-builder.yml"
       - ".github/workflows/jekyll-gh-pages.yml"
+      - ".github/workflows/jekyll-build.yml"
   push:
     branches: [main, feature/visual-editor-phase-2, feature/global-reusable-components, feature/visual-editor-full-build-roadmap]
     paths:
@@ -32,6 +33,7 @@ on:
       - "VISUAL-EDITOR-ROADMAP.md"
       - ".github/workflows/validate-page-builder.yml"
       - ".github/workflows/jekyll-gh-pages.yml"
+      - ".github/workflows/jekyll-build.yml"
 
 permissions:
   contents: read
