@@ -383,55 +383,6 @@
     style="background: {{ section.style.background | default: 'transparent' | escape }}; color: {{ section.style.color | default: 'inherit' | escape }}; text-align: {{ section.style.textAlign | default: 'left' | escape }}; border-radius: {{ section.style.borderRadius | default: '0px' | escape }};{% if section.style.width != blank %} width: {{ section.style.width | escape }};{% endif %}{% if section.style.maxWidth != blank %} max-width: {{ section.style.maxWidth | escape }};{% endif %}{% if section.style.minHeight != blank %} min-height: {{ section.style.minHeight | escape }};{% endif %}{% if section.style.padding != blank %} padding: {{ section.style.padding | escape }};{% endif %}{% if section.style.margin != blank %} margin: {{ section.style.margin | escape }};{% endif %}{% if section.style.position != blank %} position: {{ section.style.position | escape }};{% endif %}{% if section.style.top != blank %} top: {{ section.style.top | escape }};{% endif %}{% if section.style.zIndex != blank %} z-index: {{ section.style.zIndex | escape }};{% endif %}{% if section.style.fontSize != blank %} font-size: {{ section.style.fontSize | escape }};{% endif %}{% if section.style.fontWeight != blank %} font-weight: {{ section.style.fontWeight | escape }};{% endif %}{% if section.style.lineHeight != blank %} line-height: {{ section.style.lineHeight | escape }};{% endif %}{% if section.style.letterSpacing != blank %} letter-spacing: {{ section.style.letterSpacing | escape }};{% endif %}{% if section.style.boxShadow != blank %} box-shadow: {{ section.style.boxShadow | escape }};{% endif %}{% if section.style.opacity != blank %} opacity: {{ section.style.opacity | escape }};{% endif %}">
 
     {% case section.type %}
-    {% when "component" %}
-    {% assign component_key = section.component_id | slugify %}
-    {% assign shared_component = site.data.page_builder.components[component_key] %}
-    {% if shared_component %}
-    <section class="section">
-      <div class="container">
-        {% case shared_component.type %}
-        {% when "text" %}
-        <div class="prose">
-          {% if shared_component.eyebrow != blank %}<div class="eyebrow">{{ shared_component.eyebrow | escape }}</div>{%
-          endif %}
-          <h2>{{ shared_component.title | escape }}</h2>
-          {% if shared_component.description != blank %}<p>{{ shared_component.description | escape }}</p>{% endif %}
-          {% if shared_component.body != blank %}<p>{{ shared_component.body | escape | newline_to_br }}</p>{% endif %}
-        </div>
-        {% when "cta" %}
-        <div class="card reveal cta-row">
-          <div>
-            {% if shared_component.eyebrow != blank %}<div class="eyebrow">{{ shared_component.eyebrow | escape }}</div>
-            {% endif %}
-            <h2 class="cta-title">{{ shared_component.title | escape }}</h2>
-            {% if shared_component.description != blank %}<p class="muted cta-text">{{ shared_component.description |
-              escape }}</p>{% endif %}
-          </div>
-          {% if shared_component.button_url != blank and shared_component.button_label != blank %}<a
-            class="btn btn-primary" href="{{ shared_component.button_url | escape }}">{{ shared_component.button_label |
-            escape }}</a>{% endif %}
-        </div>
-        {% when "feature_card" %}
-        <article class="card reveal">
-          {% if shared_component.icon != blank %}<div class="card-icon" aria-hidden="true">{{ shared_component.icon |
-            escape }}</div>{% endif %}
-          {% if shared_component.eyebrow != blank %}<div class="card-kicker">{{ shared_component.eyebrow | escape }}
-          </div>{% endif %}
-          <h3>{{ shared_component.title | escape }}</h3>
-          {% if shared_component.description != blank %}<p>{{ shared_component.description | escape }}</p>{% endif %}
-        </article>
-        {% else %}
-        <p class="muted">This reusable component has an unsupported type.</p>
-        {% endcase %}
-      </div>
-    </section>
-    {% else %}
-    <section class="section">
-      <div class="container">
-        <p class="muted">Reusable component not found: {{ section.component_id | escape }}</p>
-      </div>
-    </section>
-    {% endif %}
     {% when "hero" %}
     <section class="container hero">
       <div class="hero-copy">
