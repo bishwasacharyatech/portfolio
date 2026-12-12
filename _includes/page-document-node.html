@@ -44,7 +44,6 @@
     {% when "overflow" %}{% assign css_key = "overflow" %}
     {% when "objectFit" %}{% assign css_key = "object-fit" %}
   {% endcase %}
-{% endunless %}
   {% if css_key != blank %}{% capture node_style %}{{ node_style }}{{ css_key }}:{{ pair[1] | escape }};{% endcapture %}{% endif %}
 {% endfor %}
 {% if include.node.responsive.tablet or include.node.responsive.mobile %}
