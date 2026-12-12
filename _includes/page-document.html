@@ -1,13 +1,13 @@
 {% comment %}Renders a validated canonical page document from site.data.page_builder.pages.{% endcomment %}
 {% assign page_doc = include.document %}
 <style>
-  .page-document { color: var(--pd-text, inherit); background: var(--pd-background, transparent); }
-  .page-document .pd-container { width: min(100% - 40px, 1120px); margin-inline: auto; }
+  .page-document { color: var(--pd-text, inherit); background: var(--pd-background, transparent); font-family: var(--pd-font, inherit); }
+  .page-document .pd-container { width: min(100% - 40px, var(--pd-max-width, 1120px)); margin-inline: auto; }
   .page-document .pd-grid { gap: 20px; }
   .page-document .pd-columns { gap: 24px; }
-  .page-document .pd-card { min-width: 0; }
+  .page-document .pd-card { min-width: 0; background: var(--pd-surface, #111a2d); border-radius: var(--pd-radius, 16px); }
   @media (max-width: 900px) { .page-document .pd-columns { grid-template-columns: 1fr !important; } }
 </style>
-<main id="main" class="page-document" style="--pd-text:{{ page_doc.design.color | default: 'inherit' | escape }};--pd-background:{{ page_doc.design.background | default: 'transparent' | escape }};">
+<main id="main" class="page-document" style="--pd-text:{{ page_doc.design.color | default: 'inherit' | escape }};--pd-background:{{ page_doc.design.background | default: 'transparent' | escape }};--pd-accent:{{ page_doc.design.accent | default: '#60a5fa' | escape }};--pd-surface:{{ page_doc.design.surface | default: '#111a2d' | escape }};--pd-font:{{ page_doc.design.fontFamily | default: 'inherit' | escape }};--pd-max-width:{{ page_doc.design.maxWidth | default: '1120px' | escape }};--pd-radius:{{ page_doc.design.borderRadius | default: '16px' | escape }};">
   {% for node in page_doc.nodes %}{% include page-document-node.html node=node %}{% endfor %}
 </main>
