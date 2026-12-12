@@ -139,7 +139,9 @@
     function field(label,key,part,kind) {
       var value=(active&&active[part]&&active[part][key])||'';
       return h('label',{className:'pde-field',key:part+'-'+key},h('span',null,label),
-        kind==='textarea'?h('textarea',{value:value,onChange:function(e){patch(selected,part,key,e.target.value);}}):
+        kind==='textarea'?h('textarea',{value:Array.isArray(value)?value.join('\
+'):value,onChange:function(e){patch(selected,part,key,key==='items'?e.target.value.split('\
+').map(function(x){return x.trim();}).filter(Boolean):e.target.value);}}):
         h('input',{type:kind==='number'?'number':'text',value:value,onChange:function(e){patch(selected,part,key,kind==='number'?Number(e.target.value):e.target.value);}}));
     }
     var propertyFields=[];
