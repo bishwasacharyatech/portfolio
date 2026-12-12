@@ -161,6 +161,53 @@
     var style = document.createElement('style'); style.id = 'visual-builder-styles'; style.textContent = css; document.head.appendChild(style);
   }
 
+
+  function escapePreview(value) {
+    return String(value == null ? '' : value).replace(/[&<>"']/g, function(ch) {
+      return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch];
+    });
+  }
+  function renderDraftSection(section, index) {
+    var s = section || {}, items = Array.isArray(s.items) ? s.items : [];
+    var e = escapePreview, style = s.style || {};
+    var inline = ['background','color','textAlign','borderRadius','width','maxWidth','minHeight','padding','margin','position','top','zIndex','fontSize','fontWeight','lineHeight','letterSpacing','boxShadow','opacity']
+      .filter(function(k){return style[k] !== undefined && style[k] !== '';})
+      .map(function(k){return (k === 'textAlign' ? 'text-align' : k === 'borderRadius' ? 'border-radius' : k === 'maxWidth' ? 'max-width' : k === 'minHeight' ? 'min-height' : k === 'zIndex' ? 'z-index' : k.replace(/[A-Z]/g,function(c){return '-'+c.toLowerCase();}))+':'+e(style[k]);}).join(';');
+    var out = '', cards = function(list, fn){return '<div class="grid grid-3">'+list.map(fn).join('')+'</div>';};
+    var heading = function(){return '<div class="section-head reveal"><div>'+(s.eyebrow?'<div class="eyebrow">'+e(s.eyebrow)+'</div>':'')+(s.title?'<h2>'+e(s.title)+' '+(s.highlight?'<span class="accent">'+e(s.highlight)+'</span>':'')+'</h2>':'')+'</div>'+(s.description?'<p>'+e(s.description)+'</p>':'')+'</div>';};
+    if (s.enabled === false) return '';
+    switch(s.type) {
+      case 'hero':
+        out='<section class="container hero"><div class="hero-copy"><div class="eyebrow">'+e(s.eyebrow)+'</div><h1>'+e(s.greeting)+' <span class="gradient-text">'+e(s.name)+'</span><span>'+e(s.tagline)+'</span></h1><p class="lead">'+e(s.description)+'</p><div class="hero-actions">'+(s.primary_url?'<a class="btn btn-primary" href="'+e(s.primary_url)+'">'+e(s.primary_label||'Learn more')+'</a>':'')+(s.secondary_url?'<a class="btn btn-secondary" href="'+e(s.secondary_url)+'">'+e(s.secondary_label||'Learn more')+'</a>':'')+'</div><div class="hero-meta">'+(s.status?'<span><i class="status-dot"></i>'+e(s.status)+'</span>':'')+(s.location?'<span>⌖ '+e(s.location)+'</span>':'')+(s.education?'<span>⌘ '+e(s.education)+'</span>':'')+'</div></div>'+(s.photo?'<figure class="hero-photo"><img src="'+e(s.photo)+'" alt="'+e(s.photo_alt)+'"><figcaption class="hero-photo-badge">'+e(s.photo_caption)+'</figcaption></figure>':'')+'</section>'; break;
+      case 'feature_cards':
+        out='<section class="section section-tight"><div class="container">'+heading()+cards(items,function(it){return '<article class="card reveal"><div class="card-icon">'+e(it.icon)+'</div><div class="card-kicker">'+e(it.kicker)+'</div><h3>'+e(it.title)+'</h3><p>'+e(it.description)+'</p></article>';})+'</div></section>'; break;
+      case 'certificate_list':
+        out='<section class="section"><div class="container">'+heading()+'<div class="card certificate-card"><div class="certificate-info"><h3>Featured certificates</h3><p>Certificate records are shown from your Certificates collection on the published page.</p><a class="btn btn-secondary btn-small" href="certifications.html">'+e(s.button_label||'View all')+'</a></div></div></div></section>'; break;
+      case 'cta':
+        out='<section class="section section-tight"><div class="container"><div class="card reveal cta-row"><div><div class="eyebrow">'+e(s.eyebrow)+'</div><h2 class="cta-title">'+e(s.title)+'</h2><p class="muted cta-text">'+e(s.description)+'</p></div><a class="btn btn-primary" href="'+e(s.button_url||'contact.html')+'">'+e(s.button_label||'Contact')+'</a></div></div></section>'; break;
+      case 'text':
+        out='<section class="section"><div class="container prose">'+(s.eyebrow?'<div class="eyebrow">'+e(s.eyebrow)+'</div>':'')+'<h2>'+e(s.title)+'</h2><p>'+e(s.body).replace(/\n/g,'<br>')+'</p></div></section>'; break;
+      case 'image_banner':
+        out='<section class="section"><div class="container"><figure class="card" style="padding:0;overflow:hidden">'+(s.image?'<img src="'+e(s.image)+'" alt="'+e(s.alt)+'" style="display:block;width:100%;max-height:560px;object-fit:cover">':'')+'<figcaption style="padding:16px 20px">'+e(s.caption)+'</figcaption></figure></div></section>'; break;
+      case 'stats':
+        out='<section class="section section-tight"><div class="container"><h2>'+e(s.title)+'</h2>'+cards(items,function(it){return '<article class="card"><div class="card-kicker">'+e(it.label)+'</div><h3>'+e(it.value)+'</h3><p>'+e(it.description)+'</p></article>';})+'</div></section>'; break;
+      case 'timeline':
+        out='<section class="section"><div class="container"><div class="eyebrow">'+e(s.eyebrow)+'</div><h2>'+e(s.title)+'</h2><div class="timeline">'+items.map(function(it){return '<article class="timeline-item"><div class="card-kicker">'+e(it.period)+'</div><h3>'+e(it.title)+'</h3><p>'+e(it.description)+'</p></article>';}).join('')+'</div></div></section>'; break;
+      case 'testimonials':
+        out='<section class="section"><div class="container"><div class="eyebrow">'+e(s.eyebrow)+'</div><h2>'+e(s.title)+'</h2>'+cards(items,function(it){return '<article class="card"><p>“'+e(it.quote)+'”</p><h3>'+e(it.name)+'</h3><span class="card-kicker">'+e(it.role)+'</span></article>';})+'</div></section>'; break;
+      case 'faq':
+        out='<section class="section"><div class="container"><div class="eyebrow">'+e(s.eyebrow)+'</div><h2>'+e(s.title)+'</h2>'+items.map(function(it){return '<details class="card" style="margin:12px 0;padding:18px"><summary><strong>'+e(it.question)+'</strong></summary><p>'+e(it.answer)+'</p></details>';}).join('')+'</div></section>'; break;
+      case 'logo_grid':
+        out='<section class="section section-tight"><div class="container"><div class="eyebrow">'+e(s.eyebrow)+'</div><h2>'+e(s.title)+'</h2><p>'+e(s.description)+'</p>'+cards(items,function(it){return '<article class="card"><div class="card-icon">'+e(it.icon)+'</div><h3>'+e(it.name)+'</h3><p>'+e(it.detail)+'</p></article>';})+'</div></section>'; break;
+      case 'gallery':
+        out='<section class="section"><div class="container"><div class="eyebrow">'+e(s.eyebrow)+'</div><h2>'+e(s.title)+'</h2><p>'+e(s.description)+'</p>'+cards(items,function(it){return '<figure class="card" style="padding:0;overflow:hidden">'+(it.image?'<img src="'+e(it.image)+'" alt="'+e(it.alt)+'" style="display:block;width:100%;height:auto">':'')+'<figcaption style="padding:12px">'+e(it.caption)+'</figcaption></figure>';})+'</div></section>'; break;
+      case 'component':
+        out='<section class="section"><div class="container"><div class="card"><h2>Reusable component</h2><p>'+e(s.component_id||'Choose a component in the inspector.')+'</p></div></div></section>'; break;
+      default: out='<section class="section"><div class="container"><p>'+e(s.title||s.type||'Section')+'</p></div></section>';
+    }
+    return '<div class="page-builder-section page-builder-section-'+index+'" data-vbe-section="'+index+'" style="'+inline+'">'+out+'</div>';
+  }
+
   function VisualBuilderControl(props) {
     injectStyles();
     var sections = plain(props.value);
@@ -199,6 +246,54 @@
     var undoState = useState([]), undoStack = undoState[0], setUndoStack = undoState[1];
     var redoState = useState([]), redoStack = redoState[0], setRedoStack = redoState[1];
     var active = sections[selected] || null;
+    var previewFrame = React.useRef(null);
+    var previewReadyState = useState(false), previewReady = previewReadyState[0], setPreviewReady = previewReadyState[1];
+    function updateLivePreview() {
+      var frame = previewFrame.current;
+      if (!frame || !previewReady) return;
+      try {
+        var doc = frame.contentDocument;
+        var main = doc && doc.querySelector('#main');
+        if (!main) return;
+        main.className = 'page-builder';
+        main.innerHTML = sections.map(renderDraftSection).join('') || '<div class="container section"><p>Your page is empty. Add a section from the left panel.</p></div>';
+        var oldStyle = doc.getElementById('vbe-draft-preview-style');
+        if (oldStyle) oldStyle.remove();
+        var style = doc.createElement('style');
+        style.id = 'vbe-draft-preview-style';
+        style.textContent = '.page-builder-section{cursor:pointer;transition:outline .12s}.page-builder-section.vbe-selected{outline:3px solid #2563eb;outline-offset:-3px}.page-builder-section:hover{outline:2px dashed #60a5fa;outline-offset:-2px}';
+        doc.head.appendChild(style);
+        var selectedNode = main.querySelector('[data-vbe-section="'+selected+'"]');
+        if (selectedNode) selectedNode.classList.add('vbe-selected');
+        if (!main.__vbeClickBound) {
+          main.addEventListener('click', function(event) {
+            var node = event.target.closest('[data-vbe-section]');
+            if (!node) return;
+            event.preventDefault();
+            event.stopPropagation();
+            var index = Number(node.getAttribute('data-vbe-section'));
+            if (isFinite(index)) {
+              frame.contentWindow.__vbeSelectSection = frame.contentWindow.__vbeSelectSection || function(){};
+              var event = new CustomEvent('vbe-draft-select-section', {detail:{index:index}});
+              window.dispatchEvent(event);
+            }
+          }, true);
+          main.__vbeClickBound = true;
+        }
+        main.querySelectorAll('a').forEach(function(link){link.addEventListener('click',function(event){event.preventDefault();});});
+      } catch (error) {
+        console.warn('Visual page preview could not be updated:', error);
+      }
+    }
+    React.useEffect(function(){
+      function selectDraftSection(event) {
+        if (event.detail && typeof event.detail.index === 'number') { setSelected(event.detail.index); setSelectedItem(null); }
+      }
+      window.addEventListener('vbe-draft-select-section', selectDraftSection);
+      return function(){ window.removeEventListener('vbe-draft-select-section', selectDraftSection); };
+    }, []);
+    React.useEffect(function(){ updateLivePreview(); }, [sections, selected, previewReady, view]);
+
 
     function commit(next) {
       if (!historyTimer.current) setUndoStack(undoStack.concat([sections]).slice(-50));
@@ -371,13 +466,9 @@
             ['desktop','tablet','mobile'].map(function(v){return h('button',{type:'button',key:v,className:view===v?'active':'',onClick:function(){setView(v);}},v[0].toUpperCase()+v.slice(1));})
           )
         ),
-        h('div',{className:'vbe-frame',style:{width:width}},
-          h('header',{className:'vbe-canvas-head'},
-            h('small',null,'Simplified editor preview'),
-            h('h2',null,'Bishwas Acharya'),
-            h('p',null,'Select a section or card to edit it. This is a structural preview, not an exact live-site render.')
-          ),
-          sections.length?sections.map(renderPreview):h('div',{className:'vbe-empty',style:{margin:16},},'Your page is empty. Add a section from the left panel.')
+        h('div',{className:'vbe-frame',style:{width:width,overflow:'hidden',minHeight:680}},
+          h('div',{style:{padding:'7px 10px',background:'#111a2d',color:'#a9bdd8',fontSize:11}},'Live site preview · draft changes update here · not published'),
+          h('iframe',{ref:previewFrame,title:'Live website draft preview',src:'/',onLoad:function(){setPreviewReady(true);},style:{display:'block',width:'100%',height:760,border:0,background:'#0d1117'},sandbox:'allow-same-origin allow-scripts allow-forms'})
         )
       ),
       h('aside',{className:'vbe-inspector'},
