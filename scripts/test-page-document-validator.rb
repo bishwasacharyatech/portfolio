@@ -60,6 +60,22 @@ class PageDocumentValidatorTest < Minitest::Test
     assert_match(/unsafe CSS/, err)
   end
 
+  def test_rejects_css_important_override
+    document = valid_document
+    document["nodes"][0]["style"] = { "color" => "red!important" }
+    _out, err, status = validate(document)
+    refute status.success?
+    assert_match(/unsafe CSS/, err)
+  end
+
+  def test_rejects_css_escape_sequences
+    document = valid_document
+    document["nodes"][0]["style"] = { "color" => "red\\\\3b background:blue" }
+    _out, err, status = validate(document)
+    refute status.success?
+    assert_match(/unsafe CSS/, err)
+  end
+
   def test_rejects_leaf_with_children
     document = valid_document
     document["nodes"][0]["children"][0]["children"] = [{ "id" => "nested-text", "type" => "text" }]
