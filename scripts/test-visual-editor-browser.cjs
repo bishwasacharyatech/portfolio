@@ -88,10 +88,11 @@ const { chromium } = require("playwright");
         onChange() {},
       });
       const builderTree = builder.render();
-      const designTree = registered.visual_design_tokens({
+      const designInstance = new registered.visual_design_tokens({
         value: {},
         onChange() {},
       });
+      const designTree = designInstance.render();
       function findIframe(node) {
         if (!node || typeof node !== "object") return null;
         if (node.type === "iframe") return node;
@@ -117,7 +118,7 @@ const { chromium } = require("playwright");
     });
     assert.deepEqual(widgetRuntime.names, ["visual_design_tokens", "visual_page_builder"]);
     assert.equal(widgetRuntime.builderRoot, "vbe", "The page-builder control must render through Decap's class API");
-    assert.equal(widgetRuntime.designRoot, "vbe", "The design-token control must render");
+    assert.equal(widgetRuntime.designRoot, "vbe", "The design-token control must render through Decap's class API");
     assert.equal(widgetRuntime.previewTitle, "Live website draft preview");
     assert.equal(widgetRuntime.previewSource, "/");
     assert.equal(widgetRuntime.previewSandbox, "allow-same-origin");
@@ -189,7 +190,8 @@ const { chromium } = require("playwright");
       const design = window.CMS.getWidget("visual_design_tokens").control;
       const instance = new control({ value: [], onChange() {} });
       const tree = instance.render();
-      const designTree = design({ value: {}, onChange() {} });
+      const designInstance = new design({ value: {}, onChange() {} });
+      const designTree = designInstance.render();
       if (instance.componentDidMount) instance.componentDidMount();
       if (instance.componentWillUnmount) instance.componentWillUnmount();
       return {
