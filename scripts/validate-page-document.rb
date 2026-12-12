@@ -4,7 +4,7 @@ require "uri"
 
 PATH_TO_DATA = ARGV[0] || "_data/page_builder/pages/example.yml"
 NODE_TYPES = %w[section container grid columns column heading text image button spacer divider list card component].freeze
-NODE_KEYS = %w[id type name props style responsive children].freeze
+NODE_KEYS = %w[id type name props style responsive children hidden locked].freeze
 ROOT_KEYS = %w[version page title description design nodes].freeze
 PROP_KEYS = %w[text markdown src alt href target label items level columns gap component_id caption height variant].freeze
 VARIANTS = %w[page-hero section section-tight container split section-head grid-2 grid-3 card prose lead eyebrow accent gradient-text muted hero-actions info-list info-row primary secondary].freeze
@@ -80,6 +80,7 @@ def validate_node!(node, path, depth)
   fail_with("document exceeds #{MAX_NODES} nodes") if $count > MAX_NODES
 
   safe_text!(node["name"], "#{path}.name", 80) if node.key?("name")
+  %w[hidden locked].each { |flag| fail_with("#{path}.#{flag} must be true or false") if node.key?(flag) && node[flag] != true && node[flag] != false }
   props = node.fetch("props", {})
   fail_with("#{path}.props must be a mapping") unless props.is_a?(Hash)
   unknown_props = props.keys.map(&:to_s) - PROP_KEYS
