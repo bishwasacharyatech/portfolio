@@ -4,11 +4,16 @@ on:
   pull_request:
     paths:
       - "_data/page_builder/**"
+      - "_builder_pages/**"
+      - "_layouts/builder-page.html"
+      - "_includes/builder-node.html"
       - "_includes/page-builder.html"
       - "admin/cms-custom.js"
       - "admin/config.yml"
       - "admin/index.html"
       - "admin/visual-builder.js"
+      - "admin/grapes-page-builder.js"
+      - "admin/grapes-page-builder.css"
       - "SECURITY-VISUAL-EDITOR.md"
       - "scripts/**"
       - ".github/workflows/validate-page-builder.yml"
@@ -16,11 +21,16 @@ on:
     branches: [main]
     paths:
       - "_data/page_builder/**"
+      - "_builder_pages/**"
+      - "_layouts/builder-page.html"
+      - "_includes/builder-node.html"
       - "_includes/page-builder.html"
       - "admin/cms-custom.js"
       - "admin/config.yml"
       - "admin/index.html"
       - "admin/visual-builder.js"
+      - "admin/grapes-page-builder.js"
+      - "admin/grapes-page-builder.css"
       - "SECURITY-VISUAL-EDITOR.md"
       - "scripts/**"
       - ".github/workflows/validate-page-builder.yml"
@@ -45,8 +55,12 @@ jobs:
         uses: ruby/setup-ruby@d04e0ade5751d863a3a446549819cebffb0a6973 # v1.349.0
         with:
           ruby-version: "3.3"
-      - name: Validate structured page data
+      - name: Validate structured homepage data
         run: ruby scripts/validate-page-builder.rb
+      - name: Validate custom builder pages
+        run: ruby scripts/validate-builder-pages.rb
+      - name: Test custom builder page validation
+        run: ruby scripts/test-builder-pages.rb
       - name: Run page-builder security tests
         run: ruby scripts/test-page-builder-validator.rb
       - name: Validate Decap CMS configuration YAML
@@ -54,6 +68,8 @@ jobs:
           ruby -e 'require "yaml"; YAML.safe_load_file("admin/config.yml", aliases: true)'
       - name: Check visual editor JavaScript syntax
         run: node --check admin/visual-builder.js
+      - name: Check GrapesJS widget JavaScript syntax
+        run: node --check admin/grapes-page-builder.js
       - name: Check CMS custom JavaScript syntax
         run: node --check admin/cms-custom.js
       - name: Build Jekyll site without deploying
