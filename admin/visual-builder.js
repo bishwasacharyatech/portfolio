@@ -53,7 +53,7 @@
     faq: [['eyebrow','Small heading'],['title','Heading'],['description','Description','textarea']],
     logo_grid: [['eyebrow','Small heading'],['title','Heading'],['description','Description','textarea']],
     gallery: [['eyebrow','Small heading'],['title','Heading'],['description','Description','textarea']],
-    component: [['component_id','Component ID (file slug)','text']]
+    component: [['component_id','Choose a reusable component','component']]
   };
 
   var itemFields = {
@@ -118,6 +118,31 @@
     var dragState = useState(null), dragIndex = dragState[0], setDragIndex = dragState[1];
     var itemState = useState(null), selectedItem = itemState[0], setSelectedItem = itemState[1];
     var itemDragState = useState(null), itemDragIndex = itemDragState[0], setItemDragIndex = itemDragState[1];
+    var componentOptionsState = useState([]), componentOptions = componentOptionsState[0], setComponentOptions = componentOptionsState[1];
+    var componentStatusState = useState('loading'), componentStatus = componentStatusState[0], setComponentStatus = componentStatusState[1];
+    var componentSearchState = useState(''), componentSearch = componentSearchState[0], setComponentSearch = componentSearchState[1];
+    React.useEffect(function() {
+      var cancelled = false;
+      var manifestUrl = new URL('../assets/data/reusable-components.json', window.location.href).toString();
+      fetch(manifestUrl, { credentials: 'same-origin', cache: 'no-store' })
+        .then(function(response) {
+          if (!response.ok) throw new Error('Could not load the component library.');
+          return response.json();
+        })
+        .then(function(payload) {
+          if (cancelled) return;
+          var list = payload && Array.isArray(payload.components) ? payload.components : [];
+          list = list.filter(function(item) {
+            return item && typeof item.id === 'string' && /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(item.id);
+          }).sort(function(a,b) { return String(a.name || a.title || a.id).localeCompare(String(b.name || b.title || b.id)); });
+          setComponentOptions(list);
+          setComponentStatus('ready');
+        })
+        .catch(function() {
+          if (!cancelled) setComponentStatus('error');
+        });
+      return function() { cancelled = true; };
+    }, []);
     var historyTimer = React.useRef(null);
     var undoState = useState([]), undoStack = undoState[0], setUndoStack = undoState[1];
     var redoState = useState([]), redoStack = redoState[0], setRedoStack = redoState[1];
@@ -196,6 +221,23 @@
     function fieldControl(field, value, onValue) {
       var key=field[0], label=field[1], kind=field[2]||'text';
       var inputProps={value:value==null?'':value,onChange:function(e){onValue(e.target.value);}};
+      if (kind === 'component') {
+        var query = componentSearch.trim().toLowerCase();
+        var filtered = componentOptions.filter(function(item) {
+          return [item.id,item.name,item.title,item.type].join(' ').toLowerCase().indexOf(query) !== -1;
+        });
+        var currentExists = componentOptions.some(function(item) { return item.id === value; });
+        return h('div',{className:'vbe-field',key:key},
+          h('span',null,label),
+          h('input',{type:'search',value:componentSearch,placeholder:'Search by component name or type…',onChange:function(e){setComponentSearch(e.target.value);}}),
+          h('select',{value:value||'',disabled:componentStatus!=='ready'||!componentOptions.length,onChange:function(e){onValue(e.target.value);},style:{marginTop:7}},
+            h('option',{value:''},componentStatus==='loading'?'Loading library…':componentStatus==='error'?'Library could not be loaded':'Choose a component…'),
+            value && !currentExists ? h('option',{value:value},'Current reference: '+value+' (not in library)') : null,
+            filtered.map(function(item){return h('option',{key:item.id,value:item.id},(item.name||item.title||item.id)+' · '+item.type+' · '+item.id);})
+          ),
+          h('small',{className:'vbe-muted'},componentStatus==='error'?'Could not load the public component index. Check the site build and reload.':componentStatus==='loading'?'Loading available shared components…':componentOptions.length?'Select a component. Changes to its library entry update every page that references it.':'No components found. Create one in the CMS Reusable Components collection, then reload this editor.')
+        );
+      }
       var control=kind==='textarea'?h('textarea',inputProps):h('input',Object.assign({type:kind==='url'?'url':kind==='image'?'text':'text',placeholder:kind==='image'?'Image path, e.g. /assets/photo.jpg':''},inputProps));
       return h('label',{className:'vbe-field',key:key},h('span',null,label),control);
     }
@@ -219,8 +261,9 @@
     }
 
     function renderPreview(section,index) {
-      var title=section.title||section.name||section.greeting||section.tagline||section.eyebrow||section.component_id||section.type.replace(/_/g,' ');
-      var description=section.type==='component'?'Shared component reference: '+(section.component_id||'Add a component ID in the inspector.'):section.description||section.tagline||section.caption||section.body||'';
+      var sharedComponent = section.type === 'component' ? componentOptions.filter(function(item){return item.id === section.component_id;})[0] : null;
+      var title=section.type === 'component' ? (sharedComponent && (sharedComponent.name||sharedComponent.title) || section.component_id || 'Choose a reusable component') : section.title||section.name||section.greeting||section.tagline||section.eyebrow||section.type.replace(/_/g,' ');
+      var description=section.type==='component' ? (sharedComponent ? (sharedComponent.title||sharedComponent.type+' · '+sharedComponent.id) : 'Shared component reference: '+(section.component_id||'Choose a component in the inspector.')) : section.description||section.tagline||section.caption||section.body||'';
       var items=section.items||[];
       var itemNodes=items.slice(0,6).map(function(item,i){return h('div',{className:'vbe-canvas-item'+(selected===index && selectedItem===i?' selected':''),key:i,draggable:true,
         onDragStart:function(e){e.stopPropagation();setItemDragIndex(i);},
