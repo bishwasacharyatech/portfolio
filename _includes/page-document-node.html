@@ -1,6 +1,26 @@
 {% comment %}Recursive renderer for validated canonical page documents. Only allow-listed node types are rendered.{% endcomment %}
 {% assign node = include.node %}
 {% assign node_type = node.type %}
+{% if node.responsive.tablet or node.responsive.mobile %}
+<style>
+{% assign responsive_style_map = "display:display|position:position|width:width|height:height|minWidth:min-width|maxWidth:max-width|minHeight:min-height|maxHeight:max-height|margin:margin|padding:padding|gap:gap|rowGap:row-gap|columnGap:column-gap|gridTemplateColumns:grid-template-columns|flexDirection:flex-direction|justifyContent:justify-content|alignItems:align-items|alignSelf:align-self|color:color|background:background|backgroundColor:background-color|fontFamily:font-family|fontSize:font-size|fontWeight:font-weight|lineHeight:line-height|letterSpacing:letter-spacing|textAlign:text-align|textTransform:text-transform|border:border|borderWidth:border-width|borderStyle:border-style|borderColor:border-color|borderRadius:border-radius|boxShadow:box-shadow|opacity:opacity|overflow:overflow|objectFit:object-fit" | split: "|" %}
+{% for breakpoint in node.responsive %}
+  {% if breakpoint[0] == "tablet" or breakpoint[0] == "mobile" %}
+    {% if breakpoint[0] == "tablet" %}@media (max-width: 992px) {% else %}@media (max-width: 600px) {% endif %}{
+      #{{ node.id | escape }} {
+        {% for entry in responsive_style_map %}
+          {% assign pair = entry | split: ":" %}
+          {% assign key = pair[0] %}
+          {% assign css_key = pair[1] %}
+          {% assign css_value = breakpoint[1][key] %}
+          {% if css_value != blank %}{{ css_key }}:{{ css_value | escape }};{% endif %}
+        {% endfor %}
+      }
+    }
+  {% endif %}
+{% endfor %}
+</style>
+{% endif %}
 {% assign node_style = "" %}
 {% assign style_map = "display:display|position:position|width:width|height:height|minWidth:min-width|maxWidth:max-width|minHeight:min-height|maxHeight:max-height|margin:margin|padding:padding|gap:gap|rowGap:row-gap|columnGap:column-gap|gridTemplateColumns:grid-template-columns|flexDirection:flex-direction|justifyContent:justify-content|alignItems:align-items|alignSelf:align-self|color:color|background:background|backgroundColor:background-color|fontFamily:font-family|fontSize:font-size|fontWeight:font-weight|lineHeight:line-height|letterSpacing:letter-spacing|textAlign:text-align|textTransform:text-transform|border:border|borderWidth:border-width|borderStyle:border-style|borderColor:border-color|borderRadius:border-radius|boxShadow:box-shadow|opacity:opacity|overflow:overflow|objectFit:object-fit" | split: "|" %}
 {% for entry in style_map %}
