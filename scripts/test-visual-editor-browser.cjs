@@ -63,6 +63,7 @@ const { chromium } = require("playwright");
     await page.evaluate(() => {
       window.__registeredWidgets = {};
       window.__registeredPreviews = {};
+      window.grapesjs = {};
       window.CMS = {
         registerWidget(name, control) {
           window.__registeredWidgets[name] = control;
@@ -94,6 +95,7 @@ const { chromium } = require("playwright");
       };
     });
     await page.addScriptTag({ url: "http://127.0.0.1:4173/admin/visual-builder.js" });
+    await page.addScriptTag({ url: "http://127.0.0.1:4173/admin/grapes-page-builder.js" });
     const widgetRuntime = await page.evaluate(() => {
       const registered = window.__registeredWidgets;
       const builder = new registered.visual_page_builder({
@@ -106,7 +108,8 @@ const { chromium } = require("playwright");
         onChange() {},
       });
       const designTree = designInstance.render();
-      const pageBuilderInstance = new pageBuilder({ value: { version: 1, nodes: [] }, onChange() {} });
+      const pageBuilderControl = registered.grapes_page_builder;
+      const pageBuilderInstance = new pageBuilderControl({ value: { version: 1, nodes: [] }, onChange() {} });
       const pageBuilderTree = pageBuilderInstance.render();
       function findIframe(node) {
         if (!node || typeof node !== "object") return null;
@@ -132,9 +135,10 @@ const { chromium } = require("playwright");
         previewSandbox: previewIframe && previewIframe.props.sandbox,
       };
     });
-    assert.deepEqual(widgetRuntime.names, ["visual_design_tokens", "visual_page_builder"]);
+    assert.deepEqual(widgetRuntime.names, ["grapes_page_builder", "visual_design_tokens", "visual_page_builder"]);
     assert.equal(widgetRuntime.builderRoot, "vbe", "The page-builder control must render through Decap's class API");
     assert.equal(widgetRuntime.designRoot, "vbe", "The design-token control must render through Decap's class API");
+    assert.equal(widgetRuntime.pageBuilderRoot, "gpb-root", "The GrapesJS control must render through Decap's class API");
     assert.equal(widgetRuntime.previewTitle, null, "The left editor must not contain the preview iframe");
     await page.waitForTimeout(100);
     await page.evaluate(() => {
@@ -214,6 +218,7 @@ const { chromium } = require("playwright");
         createClass: typeof window.createClass,
         builderRoot: tree && tree.props && tree.props.className,
         designRoot: designTree && designTree.props && designTree.props.className,
+        pageBuilderRoot: pageBuilderTree && pageBuilderTree.props && pageBuilderTree.props.className,
       };
     });
     assert.equal(realRuntime.cms, "object");
