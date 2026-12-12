@@ -217,7 +217,7 @@ collections:
     label_singular: "Certificate"
     description: "Upload and manage your certificates."
     folder: "_certificates"
-    media_folder: "/assets/certificates"
+    media_folder: "assets/certificates"
     public_folder: "/assets/certificates"
     create: true
     delete: false
@@ -265,7 +265,7 @@ collections:
         name: "thumbnail"
         widget: "image"
         required: false
-        media_folder: "/assets/certificates/thumbs"
+        media_folder: "assets/certificates/thumbs"
         public_folder: "/assets/certificates/thumbs"
         hint: "A picture of the certificate for the card on the website. Click, then upload from your computer."
 
