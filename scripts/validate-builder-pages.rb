@@ -7,9 +7,9 @@ ALLOWED_TAGS = %w[
   ul ol li figure figcaption details summary textarea label select option hr br
 ].freeze
 VOID_TAGS = %w[img hr br].freeze
-ALLOWED_ATTRIBUTES = %w[class href src alt title target rel placeholder value].freeze
+ALLOWED_ATTRIBUTES = %w[id class href src alt title target rel placeholder value].freeze
 ALLOWED_STYLES = %w[
-  display width height min-width max-width min-height max-height padding margin
+  border-top display width height min-width max-width min-height max-height padding margin
   color background background-color border border-width border-style border-color
   border-radius box-shadow font-family font-size font-weight line-height
   letter-spacing text-align text-decoration text-transform position top right bottom
@@ -91,6 +91,8 @@ def validate_node(node, path, depth, counter)
       fail_with("#{path}.attributes.target is invalid") unless %w[_self _blank].include?(value)
     elsif key == "class"
       fail_with("#{path}.attributes.class contains invalid tokens") unless value.match?(/\A[A-Za-z0-9 _-]{0,240}\z/)
+    elsif key == "id"
+      fail_with("#{path}.attributes.id contains invalid tokens") unless value.match?(/\A[A-Za-z][A-Za-z0-9_-]{0,80}\z/)
     elsif key == "rel"
       fail_with("#{path}.attributes.rel contains invalid characters") unless value.match?(/\A[A-Za-z0-9 _-]{0,120}\z/)
     end
