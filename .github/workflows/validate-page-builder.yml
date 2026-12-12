@@ -35,6 +35,8 @@ jobs:
         run: ruby scripts/validate-page-builder.rb
       - name: Run page-builder security tests
         run: ruby scripts/test-page-builder-validator.rb
+      - name: Check visual editor JavaScript syntax
+        run: node --check admin/visual-builder.js
       - name: Build Jekyll site without deploying
         uses: actions/jekyll-build-pages@v1
         with:
