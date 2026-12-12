@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bishwas Acharya — Visual Builder Prototype</title>
+  <link rel="stylesheet" href="https://unpkg.com/grapesjs@0.22.13/dist/css/grapes.min.css">
+  <style>
+    :root{color-scheme:dark;--bg:#0b1020;--panel:#111a2d;--line:#26334b;--muted:#91a0b8;--accent:#62a5ff}
+    *{box-sizing:border-box}html,body{margin:0;height:100%;font:14px Inter,system-ui,sans-serif;background:var(--bg);color:#edf3ff}
+    .app{height:100%;display:grid;grid-template-rows:56px 1fr}
+    .top{display:flex;align-items:center;gap:10px;padding:0 16px;border-bottom:1px solid var(--line);background:#0e1729}
+    .brand{font-weight:750;letter-spacing:.2px;margin-right:auto}.brand span{color:var(--accent)}
+    button{border:1px solid #34435f;background:#17243b;color:#eaf2ff;padding:8px 11px;border-radius:7px;cursor:pointer}
+    button:hover{border-color:var(--accent)}button.primary{background:#2563eb;border-color:#2563eb}
+    button.active{background:#24446d;border-color:var(--accent)}
+    .status{font-size:12px;color:var(--muted);min-width:90px;text-align:right}
+    #editor{height:calc(100vh - 56px)}
+    .gjs-one-bg{background:#101a2c}.gjs-two-color{color:#d9e5f8}.gjs-three-bg{background:#1a2b46;color:#fff}.gjs-four-color,.gjs-four-color-h:hover{color:#75b5ff}
+    .gjs-pn-panel{padding:5px}.gjs-block{width:100%;min-height:auto;padding:10px;margin:0 0 7px;border-radius:7px;background:#18253b;border:1px solid #2b3b57}
+    .gjs-block:hover{border-color:#62a5ff}.gjs-block-label{font-size:12px}.gjs-cv-canvas{background:#dce4ef}
+    .gjs-sm-sector-title,.gjs-clm-tags .gjs-sm-title{background:#18253b;color:#eaf2ff}
+    .gjs-field input,.gjs-field select,.gjs-field textarea{background:#0e1729;color:#eaf2ff}
+    .gjs-layer{background:#111d31}.gjs-layer-title{color:#eaf2ff}
+    @media(max-width:700px){.brand{font-size:12px}.top{gap:5px;padding:0 7px}.top button{font-size:11px;padding:7px}.status{display:none}}
+  </style>
+</head>
+<body>
+<div class="app">
+  <header class="top">
+    <div class="brand">BISHWAS <span>VISUAL BUILDER</span> <small style="color:#91a0b8;font-weight:400">prototype</small></div>
+    <button id="desktop" class="active">Desktop</button>
+    <button id="tablet">Tablet</button>
+    <button id="mobile">Mobile</button>
+    <button id="save" class="primary">Save draft</button>
+    <button id="load">Load draft</button>
+    <button id="export">Export HTML</button>
+    <div id="status" class="status">Not saved</div>
+  </header>
+  <main id="editor"></main>
+</div>
+<script src="https://unpkg.com/grapesjs@0.22.13"></script>
+<script>
+(function(){
+  const KEY='bishwas-visual-builder-prototype-v1';
+  const status=document.getElementById('status');
+  const editor=grapesjs.init({
+    container:'#editor',height:'100%',fromElement:false,storageManager:false,
+    selectorManager:{componentFirst:true},
+    panels:{defaults:[
+      {id:'layers',el:'.gjs-pn-views-container',resizable:{maxDim:350,minDim:180,tc:0,cl:1,cr:0,bc:0}},
+      {id:'devices',buttons:[]}
+    ]},
+    blockManager:{appendTo:'.gjs-pn-views-container'},
+    layerManager:{appendTo:'.gjs-pn-views-container'},
+    styleManager:{appendTo:'.gjs-pn-views-container',sectors:[
+      {name:'Layout',open:true,buildProps:['display','position','top','right','bottom','left','width','height','max-width','min-height','margin','padding','flex-direction','justify-content','align-items','gap','grid-template-columns']},
+      {name:'Typography',open:false,buildProps:['font-family','font-size','font-weight','letter-spacing','color','line-height','text-align','text-decoration']},
+      {name:'Decorations',open:false,buildProps:['background-color','background','border','border-radius','box-shadow','opacity']},
+      {name:'Effects',open:false,buildProps:['transition','transform']}
+    ]},
+    deviceManager:{devices:[
+      {name:'Desktop',width:''},
+      {name:'Tablet',width:'768px',widthMedia:'992px'},
+      {name:'Mobile',width:'375px',widthMedia:'480px'}
+    ]},
+    canvas:{styles:[]},
+    components:''
+  });
+  const bm=editor.BlockManager;
+  const blocks=[
+    ['section','Section','<section style="padding:64px 7%;background:#f3f6fb;color:#172033"><h2>Section heading</h2><p>Introduce this section.</p></section>'],
+    ['container','Container','<div style="max-width:1100px;margin:0 auto;padding:24px"><h2>Container</h2><p>Place content inside this container.</p></div>'],
+    ['columns','Two columns','<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;padding:32px"><div><h2>Left column</h2><p>Content goes here.</p></div><div><h2>Right column</h2><p>Content goes here.</p></div></div>'],
+    ['heading','Heading','<h2 style="font-size:36px;line-height:1.15">Your heading</h2>'],
+    ['text','Text','<p style="font-size:16px;line-height:1.7">Write your paragraph here. Select this text to edit it.</p>'],
+    ['image','Image','<img src="https://placehold.co/900x560/e8eef7/24344d?text=Your+image" alt="Replace with your image" style="width:100%;height:auto;border-radius:12px">'],
+    ['button','Button','<a href="#" style="display:inline-block;padding:12px 20px;background:#2563eb;color:white;border-radius:8px;text-decoration:none">Button label</a>'],
+    ['spacer','Spacer','<div style="height:40px"></div>']
+  ];
+  blocks.forEach(([id,label,content])=>bm.add(id,{label,category:'Basic elements',content,attributes:{title:label}}));
+  editor.setComponents('<main style="font-family:Arial,sans-serif;color:#172033"><section style="padding:72px 8%;background:#101d35;color:white"><p style="letter-spacing:3px;text-transform:uppercase;color:#8abaff">Bishwas Acharya · Portfolio</p><h1 style="font-size:clamp(38px,6vw,68px);max-width:760px;line-height:1.08">Build something meaningful.</h1><p style="max-width:600px;line-height:1.7;color:#d4deed">This is a disposable visual-builder test page. Select elements, edit styles, and add blocks from the left panel.</p><a href="#" style="display:inline-block;padding:13px 20px;background:#3478e5;color:white;border-radius:8px;text-decoration:none">Explore work</a></section><section style="padding:56px 8%;display:grid;grid-template-columns:1fr 1fr;gap:28px"><div><h2>About this prototype</h2><p>Test nested elements, typography, spacing, layout, and responsive modes.</p></div><div><img src="https://placehold.co/800x500/e8eef7/24344d?text=Image+placeholder" alt="Placeholder" style="width:100%;border-radius:12px"></div></section></main>');
+  const devices={desktop:'Desktop',tablet:'Tablet',mobile:'Mobile'};
+  Object.keys(devices).forEach(id=>document.getElementById(id).addEventListener('click',()=>{
+    editor.setDevice(devices[id]);
+    document.querySelectorAll('.top button').forEach(b=>b.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+  }));
+  document.getElementById('save').addEventListener('click',()=>{
+    try{localStorage.setItem(KEY,JSON.stringify(editor.getProjectData()));status.textContent='Saved in this browser';}
+    catch(e){status.textContent='Save failed';alert('Could not save draft: '+e.message);}
+  });
+  document.getElementById('load').addEventListener('click',()=>{
+    const raw=localStorage.getItem(KEY);if(!raw){status.textContent='No saved draft';return;}
+    try{editor.loadProjectData(JSON.parse(raw));status.textContent='Draft loaded';}
+    catch(e){status.textContent='Load failed';alert('Could not load draft: '+e.message);}
+  });
+  document.getElementById('export').addEventListener('click',()=>{
+    const html='<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><style>'+editor.getCss()+'</style></head><body>'+editor.getHtml()+'</body></html>';
+    const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([html],{type:'text/html'}));a.download='builder-prototype-export.html';a.click();URL.revokeObjectURL(a.href);
+  });
+  editor.on('component:selected style:property:update component:update',()=>{status.textContent='Unsaved changes';});
+})();
+</script>
+</body>
+</html>
