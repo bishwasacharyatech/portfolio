@@ -8,6 +8,8 @@ description: "Learning journey of Bishwas Acharya — IT support, networking and
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="{{ site.data.page_builder.pages.learning.description | default: site.data.cms_pages.learning.description | escape }}">
+<meta name="robots" content="{{ site.data.page_builder.pages.learning.robots | default: 'index-follow' | replace: '-', ', ' | escape }}">
+<link rel="canonical" href="{{ site.data.page_builder.pages.learning.canonical | default: 'https://bishwasacharya.com.np/learning.html' | escape }}">
 <meta name="theme-color" content="#0d1117" id="theme-color-meta">
 <title>{{ site.data.page_builder.pages.learning.title | default: site.data.cms_pages.learning.title | escape }}</title>
 
