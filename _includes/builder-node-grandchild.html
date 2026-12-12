@@ -1,0 +1,16 @@
+{% assign node = include.node %}
+{% if node.type == "text" %}
+  {{ node.text | escape }}
+{% else %}
+  {% assign tag = node.tag %}
+  {% if tag == "img" or tag == "hr" or tag == "br" %}
+    <{{ tag }}{% include builder-node-attributes.html node=node %}{% include builder-node-style.html node=node %}>
+  {% else %}
+    <{{ tag }}{% include builder-node-attributes.html node=node %}{% include builder-node-style.html node=node %}>
+      {% if node.text and node.text != "" %}{{ node.text | escape }}{% endif %}
+      {% for child in node.children %}
+        {% include builder-node-great-grandchild.html node=child %}
+      {% endfor %}
+    </{{ tag }}>
+  {% endif %}
+{% endif %}
