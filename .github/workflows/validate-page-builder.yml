@@ -12,7 +12,7 @@ on:
       - "scripts/**"
       - ".github/workflows/validate-page-builder.yml"
   push:
-    branches: [main, feature/visual-editor-phase-2]
+    branches: [main, feature/visual-editor-phase-2, feature/global-reusable-components]
     paths:
       - "_data/page_builder/**"
       - "_includes/page-builder.html"
