@@ -21,7 +21,7 @@ on:
       - "_data/page_builder/**"
       - "_includes/page-builder.html"
       - "_includes/page-document*.html"
-      - "_includes/about-page-content.html"
+      - "_includes/*-page-content.html"
       - "admin/config.yml"
       - "admin/index.html"
       - "admin/visual-builder.js"
