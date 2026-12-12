@@ -3,7 +3,7 @@ require "yaml"
 require "uri"
 
 ALLOWED_TAGS = %w[
-  div section nav header footer h1 h2 h3 h4 h5 h6 p span strong em a img
+  main div section nav header footer h1 h2 h3 h4 h5 h6 p span strong em a img
   ul ol li figure figcaption details summary textarea label select option hr br
 ].freeze
 VOID_TAGS = %w[img hr br].freeze
