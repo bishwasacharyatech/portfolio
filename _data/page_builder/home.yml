@@ -4,56 +4,67 @@ design:
   pageBackground: "#0b1020"
   text: "#e5e7eb"
   muted: "#94a3b8"
-  radius: "16px"
-  sectionSpacing: "72px"
-
+  radius: 16px
+  sectionSpacing: 72px
 sections:
-  - type: hero
-    eyebrow: "IT Support · Cybersecurity · Computer Applications"
-    greeting: "Hi, I'm"
-    name: "Bishwas Acharya."
-    tagline: "Ready to learn, support, and secure."
-    description: "BCA student from Nepal seeking an entry-level IT Support / Help Desk or Cybersecurity Internship to develop practical experience in troubleshooting, computer maintenance, operating systems, networking, and security."
-    primary_label: "Explore my work ↗"
-    primary_url: "projects.html"
-    secondary_label: "View my Resume"
-    secondary_url: "resume.html"
-    status: "Open to Internships"
-    location: "Nepal"
-    education: "BCA Student"
-    photo: "assets/profile.jpg"
-    photo_alt: "Portrait of Bishwas Acharya"
-    photo_caption: "Aspiring IT & Cybersecurity Professional"
-
+  - secondary_url: resume.html
+    education: BCA Student
+    secondary_label: View my Resume
+    eyebrow: IT Support · Cybersecurity · Computer Applications
+    name: Bishwas Acharya.
+    tagline: Ready to learn, support, and secure.
+    primary_url: projects.html
+    photo: assets/profile.jpg
+    status: Open to Internships
+    location: Nepal
+    primary_label: Explore my work ↗
+    greeting: Hi, I'm
+    photo_caption: Aspiring IT & Cybersecurity Professional
+    type: hero
+    photo_alt: Portrait of Bishwas Acharya
+    description: BCA student from Nepal seeking an entry-level IT Support / Help
+      Desk or Cybersecurity Internship to develop practical experience in
+      troubleshooting, computer maintenance, operating systems, networking, and
+      security.
   - type: feature_cards
-    eyebrow: "What I focus on"
-    title: "Technology with a"
-    highlight: "security mindset."
-    description: "I am building knowledge step by step, connecting core computer science concepts with practical IT and security work."
+    eyebrow: What I focus on
+    title: Technology with a
+    highlight: security mindset.
+    description: I am building knowledge step by step, connecting core computer
+      science concepts with practical IT and security work.
     items:
-      - icon: "⌁"
-        kicker: "01 / Systems"
-        title: "Operating Systems"
-        description: "Learning basic computer and operating-system concepts, currently focusing on Windows and Linux."
-      - icon: "◎"
-        kicker: "02 / Networks"
-        title: "Networking Fundamentals"
-        description: "Building an understanding of IP addressing, network communication, and infrastructure."
-      - icon: "⛨"
-        kicker: "03 / Support & Security"
-        title: "IT Support & Cybersecurity"
-        description: "Studying troubleshooting, computer maintenance, safe-computing practices, and cybersecurity fundamentals."
-
+      - icon: ⌁
+        kicker: 01 / Systems
+        title: Operating Systems
+        description: Learning basic computer and operating-system concepts, currently
+          focusing on Windows and Linux.
+      - icon: ◎
+        kicker: 02 / Networks
+        title: Networking Fundamentals
+        description: Building an understanding of IP addressing, network communication,
+          and infrastructure.
+      - icon: ⛨
+        kicker: 03 / Support & Security
+        title: IT Support & Cybersecurity
+        description: Studying troubleshooting, computer maintenance, safe-computing
+          practices, and cybersecurity fundamentals.
   - type: certificate_list
-    eyebrow: "Proof of work"
-    title: "Training &"
-    highlight: "Credentials."
-    button_label: "All Certificates ↗"
-    button_url: "certifications.html"
-
+    eyebrow: Proof of work
+    title: Training &
+    highlight: Credentials.
+    button_label: All Certificates ↗
+    button_url: certifications.html
   - type: cta
-    eyebrow: "Let's connect"
-    title: "Looking for an IT Support or Cybersecurity Intern in Nepal?"
-    description: "I am ready to learn, follow instructions, and contribute to a technical team."
-    button_label: "Contact me ↗"
-    button_url: "contact.html"
+    eyebrow: Let's connect
+    title: Looking for an IT Support or Cybersecurity Intern in Nepal?
+    description: I am ready to learn, follow instructions, and contribute to a
+      technical team.
+    button_label: Contact me ↗
+    button_url: contact.html
+  - type: faq
+    enabled: true
+    style: {}
+    title: Frequently asked questions
+    items:
+      - question: Your question?
+        answer: Your answer.
