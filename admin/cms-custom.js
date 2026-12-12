@@ -73,7 +73,7 @@
   window.CMS.registerPreviewStyle(previewCss, { raw: true });
 
   var PageBuilderPreview = createClass({
-    getInitialState: function () { return { view: 'desktop' }; },
+    getInitialState: function () { return { view: 'desktop', selectedIndex: 0 }; },
     componentDidMount: function () {
       var self = this;
       this._host = window.parent && window.parent !== window ? window.parent : window;
@@ -81,12 +81,18 @@
         var next = event && event.detail && event.detail.view;
         if (['desktop', 'tablet', 'mobile'].indexOf(next) !== -1) self.setState({ view: next });
       };
+      this._selectedListener = function (event) {
+        var index = event && event.detail && event.detail.index;
+        if (typeof index === 'number') self.setState({ selectedIndex: index });
+      };
       this._host.addEventListener('vbe-preview-view', this._viewListener);
+      this._host.addEventListener('vbe-selected-section', this._selectedListener);
       this.updateCanvas();
     },
     componentDidUpdate: function () { this.updateCanvas(); },
     componentWillUnmount: function () {
       if (this._viewListener && this._host) this._host.removeEventListener('vbe-preview-view', this._viewListener);
+      if (this._selectedListener && this._host) this._host.removeEventListener('vbe-selected-section', this._selectedListener);
     },
     getSections: function () {
       var raw = this.props.entry && this.props.entry.getIn(['data', 'sections']);
@@ -113,6 +119,8 @@
         style.id = 'vbe-draft-preview-style';
         style.textContent = '.page-builder-section{cursor:pointer;transition:outline .12s}.page-builder-section.vbe-selected{outline:3px solid #2563eb;outline-offset:-3px}.page-builder-section:hover{outline:2px dashed #60a5fa;outline-offset:-2px}';
         doc.head.appendChild(style);
+        var selectedNode = main.querySelector('[data-vbe-section="' + this.state.selectedIndex + '"]');
+        if (selectedNode) selectedNode.classList.add('vbe-selected');
         if (!main.__vbeClickBound) {
           main.addEventListener('click', function (event) {
             var node = event.target.closest('[data-vbe-section]');
