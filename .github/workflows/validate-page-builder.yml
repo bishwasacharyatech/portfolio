@@ -14,19 +14,21 @@ on:
       - "VISUAL-EDITOR-ROADMAP.md"
       - "SECURITY-VISUAL-EDITOR.md"
       - "scripts/**"
-      - "VISUAL-EDITOR-ROADMAP.md"
       - ".github/workflows/validate-page-builder.yml"
   push:
     branches: [main, feature/visual-editor-phase-2, feature/global-reusable-components, feature/visual-editor-full-build-roadmap]
     paths:
       - "_data/page_builder/**"
       - "_includes/page-builder.html"
+      - "_includes/page-document*.html"
+      - "_includes/about-page-content.html"
       - "admin/config.yml"
       - "admin/index.html"
       - "admin/visual-builder.js"
       - "admin/page-document-builder.js"
       - "SECURITY-VISUAL-EDITOR.md"
       - "scripts/**"
+      - "VISUAL-EDITOR-ROADMAP.md"
       - ".github/workflows/validate-page-builder.yml"
 
 permissions:
