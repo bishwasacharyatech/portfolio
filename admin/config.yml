@@ -814,7 +814,35 @@ collections:
               - { label: "Submit Button Text", name: "button_label", widget: "string" }
               - { label: "Form Note", name: "note", widget: "text" }
 
-  # 6. VISUAL PAGE BUILDER
+  # 6. GLOBAL REUSABLE COMPONENTS
+  - name: "reusable_components"
+    label: "Reusable Components"
+    description: "Create shared content blocks that can be placed on supported pages."
+    folder: "_data/page_builder/components"
+    create: true
+    delete: false
+    extension: "yml"
+    format: "yaml"
+    slug: "{{slug}}"
+    summary: "{{name}} ({{type}})"
+    fields:
+      - { label: "Component Name", name: "name", widget: "string" }
+      - label: "Component Type"
+        name: "type"
+        widget: "select"
+        options:
+          - { label: "Text block", value: "text" }
+          - { label: "Call to action", value: "cta" }
+          - { label: "Feature card", value: "feature_card" }
+      - { label: "Small Heading", name: "eyebrow", widget: "string", required: false }
+      - { label: "Title", name: "title", widget: "string" }
+      - { label: "Description", name: "description", widget: "text", required: false }
+      - { label: "Body", name: "body", widget: "text", required: false }
+      - { label: "Icon", name: "icon", widget: "string", required: false }
+      - { label: "Button Text", name: "button_label", widget: "string", required: false }
+      - { label: "Button URL", name: "button_url", widget: "string", required: false }
+
+  # 7. VISUAL PAGE BUILDER
   - name: "page_builder"
     label: "Visual Website Editor"
     description: "Arrange homepage sections on a live canvas and edit their content and design."
