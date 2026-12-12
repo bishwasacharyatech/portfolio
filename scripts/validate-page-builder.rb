@@ -57,7 +57,7 @@ def walk(value, path = "$", key = nil)
     value.each_with_index { |child, index| walk(child, "#{path}[#{index}]") }
   when String
     fail_with("#{path} contains control characters") if value.match?(/[\x00-\x08\x0B\x0C\x0E-\x1F]/)
-    fail_with("#{path} contains unsafe active content") if value.match?(/<\s*script\b|javascript\s*:|vbscript\s*:|data\s*:\s*text\/html|<\s*iframe\b|<\s*object\b|<\s*embed\b/i)
+    fail_with("#{path} contains unsafe active content") if value.match?(/<\s*(?:script|iframe|object|embed|svg|math|style|form|input|button|video|audio|source|link|meta|base)\b|\bon[a-z][a-z0-9_-]*\s*=|\bstyle\s*=|\b(?:href|src|xlink:href|formaction|srcdoc)\s*=\s*["\x27]?\s*(?:javascript|vbscript|data):|javascript\s*:|vbscript\s*:|data\s*:\s*text\/html/i)
   end
 end
 
