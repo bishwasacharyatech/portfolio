@@ -1,0 +1,57 @@
+require "minitest/autorun"
+require "tempfile"
+require "yaml"
+require "open3"
+
+class PageBuilderValidatorTest < Minitest::Test
+  VALID_BASE = {
+    "design" => { "accent" => "#60a5fa" },
+    "sections" => [{ "type" => "hero", "photo" => "assets/profile.jpg", "primary_url" => "projects.html" }]
+  }.freeze
+
+  def validate(data)
+    Tempfile.create(["page-builder", ".yml"]) do |file|
+      file.write(YAML.dump(data))
+      file.flush
+      Open3.capture3("ruby", "scripts/validate-page-builder.rb", file.path)
+    end
+  end
+
+  def test_accepts_safe_local_and_https_urls
+    data = Marshal.load(Marshal.dump(VALID_BASE))
+    data["sections"][0]["image"] = "/assets/banner.webp"
+    data["sections"][0]["button_url"] = "https://example.com/work"
+    data["sections"][0]["nested"] = [{ "image" => "./assets/card.png" }]
+    _out, _err, status = validate(data)
+    assert status.success?
+  end
+
+  def test_rejects_protocol_relative_url
+    data = Marshal.load(Marshal.dump(VALID_BASE))
+    data["sections"][0]["image"] = "//attacker.example/image.svg"
+    _out, err, status = validate(data)
+    refute status.success?
+    assert_match(/safe local path/, err)
+  end
+
+  def test_rejects_parent_directory_traversal
+    data = Marshal.load(Marshal.dump(VALID_BASE))
+    data["sections"][0]["photo"] = "../private/file.png"
+    _out, _err, status = validate(data)
+    refute status.success?
+  end
+
+  def test_rejects_unencrypted_http
+    data = Marshal.load(Marshal.dump(VALID_BASE))
+    data["sections"][0]["button_url"] = "http://example.com"
+    _out, _err, status = validate(data)
+    refute status.success?
+  end
+
+  def test_rejects_active_content_in_nested_fields
+    data = Marshal.load(Marshal.dump(VALID_BASE))
+    data["sections"][0]["items"] = [{ "image" => "javascript:alert(1)" }]
+    _out, _err, status = validate(data)
+    refute status.success?
+  end
+end
