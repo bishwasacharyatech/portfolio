@@ -7,7 +7,7 @@
   var TYPES = [
     ['section','Section'],['container','Container'],['grid','Grid'],['columns','Columns'],['column','Column'],
     ['card','Card'],['heading','Heading'],['text','Text'],['image','Image'],['button','Button'],
-    ['spacer','Spacer'],['divider','Divider'],['list','List'],['collection','Dynamic collection'],['component','Shared component']
+    ['spacer','Spacer'],['divider','Divider'],['list','List'],['collection','Dynamic collection'],['contact_details','Contact details'],['contact_form','Contact form'],['component','Shared component']
   ];
   var CONTAINERS = ['section','container','grid','columns','column','card'];
   var VARIANTS = ['page-hero','section','section-tight','container','split','section-head','grid-2','grid-3','card','hero','hero-photo','card-icon','cta-row','prose','lead','eyebrow','accent','gradient-text','muted','hero-actions','info-list','info-row','primary','secondary'];
@@ -77,6 +77,8 @@
         n.type==='image'?h('div',{className:'pde-placeholder'},n.props.src?'Image: '+n.props.src:'Image placeholder'):
         n.type==='button'?h('span',{className:'pde-preview-button'},n.props.label||'Button'):
         n.type==='collection'?h('div',{className:'pde-placeholder'},'Dynamic collection: '+(n.props.collection||'posts')):
+        n.type==='contact_details'?h('div',{className:'pde-placeholder'},'Contact details from existing CMS data'):
+        n.type==='contact_form'?h('div',{className:'pde-placeholder'},'Contact form · existing form handler'):
         n.type==='spacer'?h('div',{style:{height:'18px'}}):
         n.type==='divider'?h('hr'):
         n.type==='list'?h('ul',null,(n.props.items||[]).map(function(x,i){return h('li',{key:i},x);})):
@@ -143,7 +145,9 @@
     function field(label,key,part,kind) {
       var value=(active&&active[part]&&active[part][key])||'';
       return h('label',{className:'pde-field',key:part+'-'+key},h('span',null,label),
-        kind==='textarea'?h('textarea',{disabled:!!active.locked,value:Array.isArray(value)?value.join('\n'):value,onChange:function(e){patch(selected,part,key,key==='items'?e.target.value.split('\n').map(function(x){return x.trim();}).filter(Boolean):e.target.value);}}):
+        kind==='textarea'?h('textarea',{disabled:!!active.locked,value:Array.isArray(value)?value.join('
+'):value,onChange:function(e){patch(selected,part,key,key==='items'?e.target.value.split('
+').map(function(x){return x.trim();}).filter(Boolean):e.target.value);}}):
         h('input',{disabled:!!active.locked,type:kind==='number'?'number':'text',value:value,onChange:function(e){patch(selected,part,key,kind==='number'?Number(e.target.value):e.target.value);}}));
     }
     var propertyFields=[];
