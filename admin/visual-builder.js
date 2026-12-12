@@ -96,7 +96,7 @@
       '.vbe-canvas-head{padding:30px 24px;background:#111827;color:#f8fafc}.vbe-canvas-head small{color:#93c5fd;letter-spacing:1px;text-transform:uppercase}.vbe-canvas-head h2{font-size:26px;margin:8px 0}.vbe-canvas-head p{color:#cbd5e1;margin:0}',
       '.vbe-canvas-section{position:relative;margin:12px;padding:22px;border:1px solid #e2e8f0;border-radius:10px;background:white;color:#172033;min-height:90px;cursor:pointer}',
       '.vbe-canvas-section.selected{outline:2px solid #2563eb;outline-offset:1px}.vbe-canvas-section.disabled{opacity:.45}.vbe-canvas-section h3{margin:5px 0 8px;font-size:18px}.vbe-canvas-section p{margin:4px 0;color:#64748b;line-height:1.5}',
-      '.vbe-canvas-tag{font-size:9px;letter-spacing:1px;text-transform:uppercase;color:#2563eb;font-weight:800}.vbe-canvas-items{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:12px}.vbe-canvas-item{padding:12px;border:1px solid #e2e8f0;border-radius:7px;background:#f8fafc;min-width:0}.vbe-canvas-item b{display:block}.vbe-canvas-item span{display:block;color:#64748b;font-size:11px;margin-top:4px}',
+      '.vbe-canvas-tag{font-size:9px;letter-spacing:1px;text-transform:uppercase;color:#2563eb;font-weight:800}.vbe-canvas-items{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:12px}.vbe-canvas-item{padding:12px;border:1px solid #e2e8f0;border-radius:7px;background:#f8fafc;min-width:0;cursor:grab}.vbe-canvas-item:active{cursor:grabbing}.vbe-canvas-item.selected{outline:2px solid #2563eb;background:#eff6ff}.vbe-canvas-item b{display:block}.vbe-canvas-item span{display:block;color:#64748b;font-size:11px;margin-top:4px}.vbe-canvas-item small{display:block;color:#2563eb;font-size:9px;margin-top:8px}',
       '.vbe-field{display:block;margin:0 0 12px}.vbe-field span{display:block;font-size:11px;color:#b8c8df;margin-bottom:5px}.vbe-field input,.vbe-field textarea,.vbe-field select{width:100%;padding:8px 9px;border:1px solid #354967;border-radius:7px;background:#0b1425;color:#f1f5f9;outline:none}.vbe-field textarea{min-height:76px;resize:vertical}.vbe-field input:focus,.vbe-field textarea:focus{border-color:#60a5fa}',
       '.vbe-inspector h3{font-size:14px;margin:0 0 14px}.vbe-muted{font-size:11px;color:#8ea3bf}.vbe-item-edit{border:1px solid #293b59;border-radius:8px;padding:10px;margin:10px 0}.vbe-danger{color:#fecaca!important;border-color:#7f1d1d!important}.vbe-empty{padding:28px;text-align:center;color:#94a3b8;border:1px dashed #3a4d6c;border-radius:9px}',
       '.vbe-check{display:flex;align-items:center;gap:8px;margin:10px 0;color:#cbd5e1}.vbe-check input{accent-color:#3b82f6}',
@@ -114,12 +114,16 @@
     var viewState = useState('desktop'), view = viewState[0], setView = viewState[1];
     var dragState = useState(null), dragIndex = dragState[0], setDragIndex = dragState[1];
     var itemState = useState(null), selectedItem = itemState[0], setSelectedItem = itemState[1];
+    var itemDragState = useState(null), itemDragIndex = itemDragState[0], setItemDragIndex = itemDragState[1];
+    var historyTimer = React.useRef(null);
     var undoState = useState([]), undoStack = undoState[0], setUndoStack = undoState[1];
     var redoState = useState([]), redoStack = redoState[0], setRedoStack = redoState[1];
     var active = sections[selected] || null;
 
     function commit(next) {
-      setUndoStack(undoStack.concat([sections]).slice(-50));
+      if (!historyTimer.current) setUndoStack(undoStack.concat([sections]).slice(-50));
+      if (historyTimer.current) clearTimeout(historyTimer.current);
+      historyTimer.current = setTimeout(function(){ historyTimer.current = null; }, 650);
       setRedoStack([]);
       saveValue(next, props.onChange);
     }
@@ -213,7 +217,11 @@
       var title=section.title||section.name||section.greeting||section.tagline||section.eyebrow||section.type.replace(/_/g,' ');
       var description=section.description||section.tagline||section.caption||section.body||'';
       var items=section.items||[];
-      var itemNodes=items.slice(0,6).map(function(item,i){return h('div',{className:'vbe-canvas-item'+(selected===index && selectedItem===i?' selected':''),key:i,onClick:function(e){e.stopPropagation();setSelected(index);setSelectedItem(i);}},
+      var itemNodes=items.slice(0,6).map(function(item,i){return h('div',{className:'vbe-canvas-item'+(selected===index && selectedItem===i?' selected':''),key:i,draggable:true,
+        onDragStart:function(e){e.stopPropagation();setItemDragIndex(i);},
+        onDragOver:function(e){e.preventDefault();e.stopPropagation();},
+        onDrop:function(e){e.preventDefault();e.stopPropagation();if(itemDragIndex!==null)itemMove(index,itemDragIndex,i);setItemDragIndex(null);},
+        onClick:function(e){e.stopPropagation();setSelected(index);setSelectedItem(i);}},
         h('b',null,item.title||item.value||item.label||item.name||item.question||item.period||item.icon||'Item'),
         h('span',null,item.description||item.detail||item.answer||item.role||item.caption||item.quote||''),
         h('small',null,'Select item to edit')
