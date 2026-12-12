@@ -10,7 +10,7 @@
     ['spacer','Spacer'],['divider','Divider'],['list','List'],['collection','Dynamic collection'],['component','Shared component']
   ];
   var CONTAINERS = ['section','container','grid','columns','column','card'];
-  var VARIANTS = ['page-hero','section','section-tight','container','split','section-head','grid-2','grid-3','card','prose','lead','eyebrow','accent','gradient-text','muted','hero-actions','info-list','info-row','primary','secondary'];
+  var VARIANTS = ['page-hero','section','section-tight','container','split','section-head','grid-2','grid-3','card','hero','hero-photo','card-icon','cta-row','prose','lead','eyebrow','accent','gradient-text','muted','hero-actions','info-list','info-row','primary','secondary'];
   function plain(v) { return v && typeof v.toJS === 'function' ? v.toJS() : (v || []); }
   function id() { return 'node-' + Math.random().toString(36).slice(2,10); }
   function defaults(type) {
@@ -158,7 +158,7 @@
       if(active.type==='collection'){
         propertyFields.push(h('label',{className:'pde-field',key:'collection-source'},h('span',null,'Collection source'),h('select',{disabled:!!active.locked,value:active.props.collection||'posts',onChange:function(e){patch(selected,'props','collection',e.target.value);}},['posts','projects','labs','certificates'].map(function(v){return h('option',{key:v,value:v},v);}))));
         propertyFields.push(field('Maximum items','limit','props','number'));
-        ['showDescription','showTags','showStatus','showDate'].forEach(function(k){propertyFields.push(h('label',{className:'pde-field',key:k},h('input',{type:'checkbox',disabled:!!active.locked,checked:!!active.props[k],onChange:function(e){patch(selected,'props',k,e.target.checked);}}),' '+k));});
+        ['showDescription','showTags','showStatus','showDate','featuredOnly'].forEach(function(k){propertyFields.push(h('label',{className:'pde-field',key:k},h('input',{type:'checkbox',disabled:!!active.locked,checked:!!active.props[k],onChange:function(e){patch(selected,'props',k,e.target.checked);}}),' '+k));});
       }
       if(active.type==='component')propertyFields.push(field('Shared component ID','component_id','props'));
       propertyFields.push(h('label',{className:'pde-field',key:'variant-field'},h('span',null,'Approved style variant'),
