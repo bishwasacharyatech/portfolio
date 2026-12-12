@@ -86,4 +86,19 @@ class PageBuilderValidatorTest < Minitest::Test
     _out, _err, status = validate(data)
     assert status.success?
   end
+
+  def test_accepts_mail_and_telephone_links
+    data = Marshal.load(Marshal.dump(VALID_BASE))
+    data["sections"][0]["contact_url"] = "mailto:hello@example.com"
+    data["sections"][0]["phone_url"] = "tel:+977123456789"
+    _out, _err, status = validate(data)
+    assert status.success?
+  end
+
+  def test_rejects_https_urls_with_embedded_credentials
+    data = Marshal.load(Marshal.dump(VALID_BASE))
+    data["sections"][0]["button_url"] = "https://user:pass@example.com/path"
+    _out, _err, status = validate(data)
+    refute status.success?
+  end
 end
