@@ -158,7 +158,7 @@
       if(active.type==='collection'){
         propertyFields.push(h('label',{className:'pde-field',key:'collection-source'},h('span',null,'Collection source'),h('select',{disabled:!!active.locked,value:active.props.collection||'posts',onChange:function(e){patch(selected,'props','collection',e.target.value);}},['posts','projects','labs','certificates'].map(function(v){return h('option',{key:v,value:v},v);}))));
         propertyFields.push(field('Maximum items','limit','props','number'));
-        ['showDescription','showTags','showStatus','showDate','featuredOnly'].forEach(function(k){propertyFields.push(h('label',{className:'pde-field',key:k},h('input',{type:'checkbox',disabled:!!active.locked,checked:!!active.props[k],onChange:function(e){patch(selected,'props',k,e.target.checked);}}),' '+k));});
+        ['showDescription','showTags','showStatus','showDate','showFilters','featuredOnly'].forEach(function(k){propertyFields.push(h('label',{className:'pde-field',key:k},h('input',{type:'checkbox',disabled:!!active.locked,checked:!!active.props[k],onChange:function(e){patch(selected,'props',k,e.target.checked);}}),' '+k));});
       }
       if(active.type==='component')propertyFields.push(field('Shared component ID','component_id','props'));
       propertyFields.push(h('label',{className:'pde-field',key:'variant-field'},h('span',null,'Approved style variant'),
