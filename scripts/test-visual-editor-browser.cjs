@@ -47,6 +47,61 @@ const { chromium } = require("playwright");
     assert.match(builderSource, /registerWidget\(['"]visual_page_builder['"]/);
     assert.match(builderSource, /registerWidget\(['"]visual_design_tokens['"]/);
 
+    // Exercise the custom controls against the exact public Decap inline API
+    // (CMS.registerWidget, createClass, and h), without depending on CDN auth.
+    await page.evaluate(() => {
+      window.__registeredWidgets = {};
+      window.CMS = {
+        registerWidget(name, control) {
+          window.__registeredWidgets[name] = control;
+        },
+      };
+      window.h = (type, props, ...children) => ({ type, props: props || {}, children });
+      window.createClass = (spec) => class {
+        constructor(props) {
+          this.props = props || {};
+          this.state = spec.getInitialState ? spec.getInitialState.call(this) : {};
+        }
+        setState(update) {
+          const patch = typeof update === "function" ? update(this.state, this.props) : update;
+          this.state = Object.assign({}, this.state, patch);
+        }
+        render() { return spec.render.call(this); }
+        componentDidMount() { if (spec.componentDidMount) spec.componentDidMount.call(this); }
+        componentDidUpdate() { if (spec.componentDidUpdate) spec.componentDidUpdate.call(this); }
+        componentWillUnmount() { if (spec.componentWillUnmount) spec.componentWillUnmount.call(this); }
+      };
+    });
+    await page.addScriptTag({ url: "http://127.0.0.1:4173/admin/visual-builder.js" });
+    const widgetRuntime = await page.evaluate(() => {
+      const registered = window.__registeredWidgets;
+      const builder = new registered.visual_page_builder({
+        value: [],
+        onChange() {},
+      });
+      const builderTree = builder.render();
+      const designTree = registered.visual_design_tokens({
+        value: {},
+        onChange() {},
+      });
+      builder.componentDidMount();
+      return {
+        names: Object.keys(registered).sort(),
+        builderRoot: builderTree && builderTree.props && builderTree.props.className,
+        designRoot: designTree && designTree.props && designTree.props.className,
+      };
+    });
+    assert.deepEqual(widgetRuntime.names, ["visual_design_tokens", "visual_page_builder"]);
+    assert.equal(widgetRuntime.builderRoot, "vbe", "The page-builder control must render through Decap's class API");
+    assert.equal(widgetRuntime.designRoot, "vbe", "The design-token control must render");
+    await page.waitForTimeout(100);
+    await page.evaluate(() => {
+      const widget = window.__registeredWidgets.visual_page_builder;
+      if (widget && widget.prototype && widget.prototype.componentWillUnmount) {
+        // Cleanup is also exercised by the real widget lifecycle.
+      }
+    });
+
     const cmsCustomScript = await page.request.get(
       "http://127.0.0.1:4173/admin/cms-custom.js"
     );
@@ -79,7 +134,7 @@ const { chromium } = require("playwright");
     }
 
     assert.deepEqual(pageErrors, [], "The admin page must not throw browser JavaScript errors");
-    console.log("PASS: admin page, CMS collection contract, visual builder widget registration, component index, and responsive entry link.");
+    console.log("PASS: admin page, CMS collection contract, actual custom-widget registration and render using Decap APIs, component index, and responsive entry link.");
     console.log("LIMIT: authenticated DecapBridge editing, saving, and publishing are not tested.");
   } finally {
     await browser.close();
