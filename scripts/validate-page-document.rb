@@ -3,7 +3,7 @@ require "yaml"
 require "uri"
 
 PATH_TO_DATA = ARGV[0] || "_data/page_builder/pages/example.yml"
-NODE_TYPES = %w[section container grid columns column heading text image button spacer divider list card component collection contact_details contact_form].freeze
+NODE_TYPES = %w[section container grid columns column heading text image button spacer divider list card component collection contact_details contact_form resume_content].freeze
 NODE_KEYS = %w[id type name props style responsive children hidden locked].freeze
 ROOT_KEYS = %w[version page title description canonical image robots design nodes].freeze
 PROP_KEYS = %w[text markdown src alt href target label items level columns gap component_id caption height variant collection limit showDescription showTags showStatus showDate showFilters featuredOnly emptyMessage category].freeze
@@ -131,7 +131,7 @@ def validate_node!(node, path, depth)
 
   children = node.fetch("children", [])
   fail_with("#{path}.children must be an array") unless children.is_a?(Array)
-  if %w[heading text image button spacer divider list component collection contact_details contact_form].include?(type) && !children.empty?
+  if %w[heading text image button spacer divider list component collection contact_details contact_form resume_content].include?(type) && !children.empty?
     fail_with("#{path} (#{type}) cannot contain child nodes")
   end
   if %w[grid columns].include?(type) && children.any? { |child| !child.is_a?(Hash) || !%w[column card].include?(child["type"]) }
