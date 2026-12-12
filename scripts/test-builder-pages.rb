@@ -18,12 +18,12 @@ class BuilderPagesValidatorTest < Minitest::Test
   def run_validator(page)
     Dir.mktmpdir("builder-pages") do |dir|
       FileUtils.mkdir_p(File.join(dir, "_builder_pages"))
-      yaml = YAML.dump(page).sub(/\\A---\\s*\\n/, "")\n      File.write(File.join(dir, "_builder_pages", "sample.md"), "---\\n#{yaml}---\\n")
+      yaml = YAML.dump(page).sub(/\A---\s*\n/, "")
+      File.write(File.join(dir, "_builder_pages", "sample.md"), "---\n#{yaml}---\n")
       script = File.expand_path("validate-builder-pages.rb", __dir__)
       Open3.capture3("ruby", script, chdir: dir)
     end
   end
-
   def base_page
     {
       "title" => "Sample page",
