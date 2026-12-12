@@ -203,7 +203,7 @@
             <div class="container prose">
               {% if section.eyebrow != blank %}<div class="eyebrow">{{ section.eyebrow | escape }}</div>{% endif %}
               {% if section.title != blank %}<h2>{{ section.title | escape }}</h2>{% endif %}
-              {{ section.body | markdownify }}
+              {{ section.body | escape | newline_to_br }}
             </div>
           </section>
 
