@@ -166,7 +166,7 @@
       {% when "posts" %}{% assign collection_items = site.posts %}
       {% when "projects" %}{% assign collection_items = site.projects | sort: "order" %}
       {% when "labs" %}{% assign collection_items = site.labs | sort: "order" %}
-      {% when "certificates" %}{% assign collection_items = site.certificates | sort: "order" %}
+      {% when "certificates" %}{% if include.node.props.featuredOnly %}{% assign collection_items = site.certificates | where: "featured", true | sort: "order" %}{% else %}{% assign collection_items = site.certificates | sort: "order" %}{% endif %}
     {% endcase %}
     <div id="{{ node_id }}" class="pd-node pd-collection-grid {{ variant }}" style="display:grid;{{ node_style }}">
       {% assign collection_count = 0 %}
