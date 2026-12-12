@@ -62,6 +62,8 @@ jobs:
           ruby -e 'require "yaml"; YAML.safe_load_file("admin/config.yml", aliases: true)'
       - name: Check visual editor JavaScript syntax
         run: node --check admin/visual-builder.js
+      - name: Check nested page editor JavaScript syntax
+        run: node --check admin/page-document-builder.js
       - name: Build Jekyll site without deploying
         uses: actions/jekyll-build-pages@v1
         with:
