@@ -18,6 +18,8 @@ on:
     paths:
       - "_data/page_builder/**"
       - "_includes/page-builder.html"
+      - "assets/data/reusable-components.json"
+      - "admin/cms-custom.js"
       - "admin/config.yml"
       - "admin/index.html"
       - "admin/visual-builder.js"
