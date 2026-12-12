@@ -4,13 +4,13 @@ on:
   pull_request:
     paths:
       - "_data/page_builder/**"
-      - "scripts/validate-page-builder.rb"
+      - "scripts/**"
       - ".github/workflows/validate-page-builder.yml"
   push:
     branches: [main, feature/advanced-visual-editor-security]
     paths:
       - "_data/page_builder/**"
-      - "scripts/validate-page-builder.rb"
+      - "scripts/**"
       - ".github/workflows/validate-page-builder.yml"
 
 permissions:
@@ -33,3 +33,5 @@ jobs:
           ruby-version: "3.3"
       - name: Validate structured page data
         run: ruby scripts/validate-page-builder.rb
+      - name: Run page-builder security tests
+        run: ruby scripts/test-page-builder-validator.rb
