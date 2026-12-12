@@ -1,0 +1,188 @@
+version: 1
+page: learning
+title: "Learning | Bishwas Acharya"
+description: "Learning journey of Bishwas Acharya — IT support, networking and cybersecurity milestones."
+canonical: "https://bishwasacharya.com.np/learning.html"
+image: "/assets/social-preview.jpg"
+robots: "index-follow"
+design:
+  color: "var(--text)"
+  background: "var(--bg)"
+  accent: "var(--blue)"
+  surface: "var(--panel)"
+  fontFamily: "Manrope, system-ui, sans-serif"
+  maxWidth: "1160px"
+  borderRadius: "18px"
+nodes:
+  - id: learning-hero
+    type: section
+    props:
+      variant: page-hero
+    children:
+      - id: learning-hero-container
+        type: container
+        props:
+          variant: container
+        children:
+          - id: learning-hero-eyebrow
+            type: text
+            props:
+              text: "Learning journey"
+              variant: eyebrow
+          - id: learning-hero-heading
+            type: heading
+            props:
+              text: "Always learning something new."
+              level: 1
+          - id: learning-hero-lead
+            type: text
+            props:
+              text: "A timeline of the concepts, labs and projects I am working through on the path toward IT support and cybersecurity."
+              variant: lead
+  - id: learning-timeline-section
+    type: section
+    props:
+      variant: section
+    children:
+      - id: learning-timeline-container
+        type: container
+        props:
+          variant: container
+        children:
+          - id: learning-timeline-grid
+            type: grid
+            props:
+              variant: grid-2
+            style:
+              gridTemplateColumns: "repeat(2, minmax(0, 1fr))"
+            children:
+              - id: learning-timeline-current
+                type: card
+                props:
+                  variant: card
+                children:
+                  - id: learning-current-period
+                    type: text
+                    props:
+                      text: "Present"
+                      variant: eyebrow
+                  - id: learning-current-title
+                    type: heading
+                    props:
+                      text: "Windows, Linux & Networking Foundations"
+                      level: 3
+                  - id: learning-current-description
+                    type: text
+                    props:
+                      text: "Building daily comfort with operating systems, IP addressing, and core networking concepts. Practising in safe, authorized lab environments only."
+              - id: learning-timeline-support
+                type: card
+                props:
+                  variant: card
+                children:
+                  - id: learning-support-period
+                    type: text
+                    props:
+                      text: "Ongoing"
+                      variant: eyebrow
+                  - id: learning-support-title
+                    type: heading
+                    props:
+                      text: "IT Support Skills"
+                      level: 3
+                  - id: learning-support-description
+                    type: text
+                    props:
+                      text: "Studying computer hardware, software installation, troubleshooting, and help desk practices."
+              - id: learning-timeline-security
+                type: card
+                props:
+                  variant: card
+                children:
+                  - id: learning-security-period
+                    type: text
+                    props:
+                      text: "Recent"
+                      variant: eyebrow
+                  - id: learning-security-title
+                    type: heading
+                    props:
+                      text: "Cybersecurity Essentials"
+                      level: 3
+                  - id: learning-security-description
+                    type: text
+                    props:
+                      text: "Completed an introductory cybersecurity learning program (OPMAHATO) and studying safe-computing practices."
+              - id: learning-timeline-portfolio
+                type: card
+                props:
+                  variant: card
+                children:
+                  - id: learning-portfolio-period
+                    type: text
+                    props:
+                      text: "Recent"
+                      variant: eyebrow
+                  - id: learning-portfolio-title
+                    type: heading
+                    props:
+                      text: "Personal Portfolio Website"
+                      level: 3
+                  - id: learning-portfolio-description
+                    type: text
+                    props:
+                      text: "Built this responsive portfolio with theme switching, scroll progress, and accessible navigation."
+              - id: learning-timeline-bca
+                type: card
+                props:
+                  variant: card
+                children:
+                  - id: learning-bca-period
+                    type: text
+                    props:
+                      text: "Foundation"
+                      variant: eyebrow
+                  - id: learning-bca-title
+                    type: heading
+                    props:
+                      text: "BCA — Bachelor of Computer Applications"
+                      level: 3
+                  - id: learning-bca-description
+                    type: text
+                    props:
+                      text: "Studying at Kabhre Multiple Campus, covering programming, databases, operating systems, and networking."
+  - id: learning-cta-section
+    type: section
+    props:
+      variant: section-tight
+    children:
+      - id: learning-cta-container
+        type: container
+        props:
+          variant: container
+        children:
+          - id: learning-cta-card
+            type: card
+            props:
+              variant: card
+            children:
+              - id: learning-cta-eyebrow
+                type: text
+                props:
+                  text: "Currently learning"
+                  variant: eyebrow
+              - id: learning-cta-title
+                type: heading
+                props:
+                  text: "Want to learn together?"
+                  level: 2
+              - id: learning-cta-description
+                type: text
+                props:
+                  text: "I am always open to study groups, lab partners and conversations about IT and cybersecurity."
+              - id: learning-cta-button
+                type: button
+                props:
+                  label: "Say hello ↗"
+                  href: "contact.html"
+                  variant: primary
