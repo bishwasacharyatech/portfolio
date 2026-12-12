@@ -8,6 +8,94 @@ description: "Get in touch with Bishwas Acharya for IT Support or Cybersecurity 
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#0d1117" id="theme-color-meta">
+<title>{{ site.data.page_builder.pages.contact.title | default: site.data.cms_pages.contact.title | escape }}</title>
+<meta name="description" content="{{ site.data.page_builder.pages.contact.description | default: site.data.cms_pages.contact.description | escape }}">
+<meta name="robots" content="{{ site.data.page_builder.pages.contact.robots | default: 'index-follow' | replace: '-', ', ' | escape }}">
+<link rel="canonical" href="{{ site.data.page_builder.pages.contact.canonical | default: 'https://bishwasacharya.com.np/contact.html' | escape }}">
+
+{% include social-meta.html %}
+
+<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon_io/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="assets/favicon_io/favicon-16x16.png">
+<link rel="apple-touch-icon" sizes="180x180" href="assets/favicon_io/apple-touch-icon.png">
+
+<script>
+  (function () {
+    try {
+      var t = localStorage.getItem('bishwas-theme');
+      if (t) {
+        document.documentElement.dataset.theme = t;
+        var m = document.querySelector('meta[name="theme-color"]');
+        if (m) m.content = t === 'light' ? '#f5f8fc' : '#0d1117';
+      }
+    } catch (e) {}
+    document.documentElement.classList.add('js');
+  })();
+</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+
+<a class="skip-link" href="#main">Skip to content</a>
+<div class="progress-line" aria-hidden="true"></div>
+
+<header class="site-header">
+  <div class="container nav">
+    <a class="brand" href="index.html" aria-label="Bishwas Acharya home">
+      <img src="assets/profile.jpg" alt="Bishwas Acharya" class="brand-avatar">
+      <span>Bishwas <span class="accent">Acharya</span></span>
+    </a>
+    <nav class="nav-links" id="primary-nav" data-nav aria-label="Main navigation">
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="skills.html">Skills</a>
+      <a href="projects.html">Projects</a>
+      <a href="labs.html">Labs</a>
+      <a href="certifications.html">Certificates</a>
+      <a href="blog.html">Blog</a>
+      <a href="resume.html">Resume</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+    <div class="nav-actions">
+      <button class="icon-btn" data-theme-toggle type="button" aria-label="Switch to light theme">☼</button>
+      <a class="btn btn-primary btn-small" href="contact.html">Get in touch ↗</a>
+      <button class="menu-btn" data-menu-toggle type="button" aria-label="Open menu" aria-expanded="false" aria-controls="primary-nav">☰</button>
+    </div>
+  </div>
+</header>
+
+{% include contact-page-content.html %}
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <span>© 2026 Bishwas Acharya. Build to secure.</span>
+    <div class="footer-links">
+      <a href="https://github.com/bishwasacharyatech" target="_blank" rel="noopener">GitHub</a>
+      <a href="https://linkedin.com/in/bishwasacharya" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="resume.html">Resume</a>
+      <a href="contact.html">Contact</a>
+      <a href="mailto:bishwasacharya.tech@gmail.com">Email</a>
+    </div>
+    <span class="mono">LEARN · BUILD · SECURE</span>
+  </div>
+</footer>
+
+<button class="back-top" type="button" aria-label="Back to top">↑</button>
+<script src="assets/app.js"></script>
+</body>
+</html>{% include page-document.html document=site.data.page_builder.pages.contact %}tle: "Contact Bishwas Acharya | IT Support & Cybersecurity Intern Nepal"
+description: "Get in touch with Bishwas Acharya for IT Support or Cybersecurity internships, help desk roles, or technical collaboration in Nepal. Email: bishwasacharya.tech@gmail.com."
+---
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0d1117" id="theme-color-meta">
 <title>{{ site.data.cms_pages.contact.title | escape }}</title>
 <meta name="description" content="{{ site.data.cms_pages.contact.description | escape }}">
 <meta name="robots" content="index, follow">
