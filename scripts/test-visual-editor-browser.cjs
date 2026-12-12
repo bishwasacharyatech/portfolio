@@ -49,6 +49,11 @@ const { chromium } = require("playwright");
     assert.match(builderSource, /function renderDraftSection/);
     assert.match(builderSource, /data-vbe-section/);
     assert.match(builderSource, /Live site preview/);
+    assert.match(builderSource, /function safeCssValue/);
+    assert.match(builderSource, /position:relative;grid-column:1/);
+    assert.match(builderSource, /VisualDesignWidget = createClass/);
+    const rendererResponse = await page.request.get("http://127.0.0.1:4173/_includes/page-builder.html");
+    assert.equal(rendererResponse.status(), 404, "Liquid includes are source files, not public routes");
 
     // Exercise the custom controls against the exact public Decap inline API
     // (CMS.registerWidget, createClass, and h), without depending on CDN auth.
@@ -145,6 +150,10 @@ const { chromium } = require("playwright");
       index.components.some((component) => component.id === "contact-panel"),
       "The generated index must include the sample contact-panel component"
     );
+    const componentTemplate = await page.request.get("http://127.0.0.1:4173/assets/data/reusable-components.json");
+    assert.equal(componentTemplate.status(), 200);
+    const homeYaml = await page.request.get("http://127.0.0.1:4173/_data/page_builder/home.yml");
+    assert.equal(homeYaml.status(), 404, "Source YAML must not be publicly served");
 
     for (const viewport of [
       { width: 1365, height: 900 },
