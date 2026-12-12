@@ -1,0 +1,82 @@
+version: 1
+page: labs
+title: "Practical Labs | Bishwas Acharya - IT & Cybersecurity"
+description: "Explore the practical IT and cybersecurity labs of Bishwas Acharya, including Windows/Linux fundamentals, network analysis, and safe computing practices."
+canonical: "https://bishwasacharya.com.np/labs.html"
+image: "/assets/social-preview.jpg"
+robots: "index-follow"
+design:
+  color: "var(--text)"
+  background: "var(--bg)"
+  accent: "var(--blue)"
+  surface: "var(--panel)"
+  fontFamily: "Manrope, system-ui, sans-serif"
+  maxWidth: "1160px"
+  borderRadius: "18px"
+nodes:
+  - id: labs-hero
+    type: section
+    props:
+      variant: page-hero
+    children:
+      - id: labs-hero-container
+        type: container
+        props:
+          variant: container
+        children:
+          - id: labs-hero-eyebrow
+            type: text
+            props:
+              text: "Practical Learning"
+              variant: eyebrow
+          - id: labs-hero-heading
+            type: heading
+            props:
+              text: "IT & Cybersecurity Labs"
+              level: 1
+          - id: labs-hero-description
+            type: text
+            props:
+              text: "A record of hands-on experiments, troubleshooting practice, and authorized cybersecurity learning."
+              variant: lead
+  - id: labs-list-section
+    type: section
+    props:
+      variant: section
+    children:
+      - id: labs-list-container
+        type: container
+        props:
+          variant: container
+        children:
+          - id: labs-collection
+            type: collection
+            props:
+              collection: labs
+              limit: 50
+              showDescription: true
+              showTags: true
+              showStatus: true
+            style:
+              gap: "0"
+  - id: labs-note-section
+    type: section
+    props:
+      variant: section-tight
+    children:
+      - id: labs-note-container
+        type: container
+        props:
+          variant: container
+        children:
+          - id: labs-note
+            type: text
+            props:
+              text: "These are learning topics. Publish evidence only after performing the experiment and documenting its results."
+              variant: muted
+          - id: labs-learning-button
+            type: button
+            props:
+              label: "See my full Learning Journey ↗"
+              href: "learning.html"
+              variant: primary
