@@ -46,6 +46,9 @@ const { chromium } = require("playwright");
     const builderSource = await builderScript.text();
     assert.match(builderSource, /registerWidget\(['"]visual_page_builder['"]/);
     assert.match(builderSource, /registerWidget\(['"]visual_design_tokens['"]/);
+    assert.match(builderSource, /function renderDraftSection/);
+    assert.match(builderSource, /data-vbe-section/);
+    assert.match(builderSource, /Live site preview/);
 
     // Exercise the custom controls against the exact public Decap inline API
     // (CMS.registerWidget, createClass, and h), without depending on CDN auth.
@@ -89,16 +92,35 @@ const { chromium } = require("playwright");
         value: {},
         onChange() {},
       });
+      function findIframe(node) {
+        if (!node || typeof node !== "object") return null;
+        if (node.type === "iframe") return node;
+        const children = node.children || [];
+        for (const child of children) {
+          const found = Array.isArray(child)
+            ? child.map(findIframe).find(Boolean)
+            : findIframe(child);
+          if (found) return found;
+        }
+        return null;
+      }
+      const previewIframe = findIframe(builderTree);
       builder.componentDidMount();
       return {
         names: Object.keys(registered).sort(),
         builderRoot: builderTree && builderTree.props && builderTree.props.className,
         designRoot: designTree && designTree.props && designTree.props.className,
+        previewTitle: previewIframe && previewIframe.props.title,
+        previewSource: previewIframe && previewIframe.props.src,
+        previewSandbox: previewIframe && previewIframe.props.sandbox,
       };
     });
     assert.deepEqual(widgetRuntime.names, ["visual_design_tokens", "visual_page_builder"]);
     assert.equal(widgetRuntime.builderRoot, "vbe", "The page-builder control must render through Decap's class API");
     assert.equal(widgetRuntime.designRoot, "vbe", "The design-token control must render");
+    assert.equal(widgetRuntime.previewTitle, "Live website draft preview");
+    assert.equal(widgetRuntime.previewSource, "/");
+    assert.equal(widgetRuntime.previewSandbox, "allow-same-origin");
     await page.waitForTimeout(100);
     await page.evaluate(() => {
       const widget = window.__registeredWidgets.visual_page_builder;
@@ -185,7 +207,7 @@ const { chromium } = require("playwright");
     assert.deepEqual(realPageErrors, [], "The real Decap bundle must not throw browser errors");
     await realPage.close();
 
-    console.log("PASS: admin page, CMS collection contract, mocked widget lifecycle, real Decap 3.18.0 widget registration/render, component index, and responsive entry link.");
+    console.log("PASS: admin page, CMS collection contract, live iframe preview markup, mocked widget lifecycle, real Decap 3.18.0 widget registration/render, component index, and responsive entry link.");
     console.log("LIMIT: authenticated DecapBridge editing, saving, and publishing are not tested.");
   } finally {
     await browser.close();
