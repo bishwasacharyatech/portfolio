@@ -4,6 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex,nofollow">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://unpkg.com; style-src 'self' https://unpkg.com 'unsafe-inline'; img-src 'self' https: data: blob:; font-src 'self' https://unpkg.com data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
   <title>Visual Editor | Bishwas Acharya Admin</title>
   <link rel="stylesheet" href="https://unpkg.com/grapesjs@0.22.13/dist/css/grapes.min.css">
   <style>
@@ -85,6 +87,29 @@
     ['spacer','Spacer','<div style="height:40px"></div>']
   ].forEach(([id,label,content])=>bm.add(id,{label,category:'Basic elements',content,attributes:{title:label}}));
 
+  // Treat fetched page markup as untrusted before placing it in the editor canvas.
+  function sanitizeImportedMarkup(markup){
+    const parsed=new DOMParser().parseFromString(markup,'text/html');
+    parsed.querySelectorAll('script,iframe,object,embed,base,meta,link').forEach(node=>node.remove());
+    parsed.querySelectorAll('*').forEach(node=>{
+      [...node.attributes].forEach(attribute=>{
+        const name=attribute.name.toLowerCase(), value=attribute.value.trim();
+        if(name.startsWith('on') || name==='srcdoc' || name==='formaction'){
+          node.removeAttribute(attribute.name); return;
+        }
+        if(['href','src','xlink:href','action'].includes(name)){
+          const safe=/^(https:\/\/|mailto:|tel:|\/|\.\/|\.\.\/|#)/i.test(value) ||
+            (name==='src' && node.tagName==='IMG' && /^data:image\/(png|jpeg|gif|webp);base64,/i.test(value));
+          if(!safe) node.removeAttribute(attribute.name);
+        }
+        if(name==='style' && /(url\s*\(|expression\s*\(|javascript:|@import|-moz-binding|behavior\s*:)/i.test(value)){
+          node.removeAttribute(attribute.name);
+        }
+      });
+    });
+    return parsed.body.innerHTML;
+  }
+
   async function loadPage(){
     const path=pageSelect.value;status.textContent='Loading '+path+'…';
     try{
@@ -92,7 +117,7 @@
       if(!response.ok)throw new Error('HTTP '+response.status);
       const source=await response.text(), doc=new DOMParser().parseFromString(source,'text/html');
       doc.querySelectorAll('script,iframe,object,embed').forEach(el=>el.remove());
-      const body=doc.body?doc.body.innerHTML:'';
+      const body=doc.body?sanitizeImportedMarkup(doc.body.innerHTML):'';
       if(!body.trim())throw new Error('No page body found');
       editor.setComponents(body);
       editor.setStyle('');
