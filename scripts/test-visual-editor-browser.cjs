@@ -6,9 +6,8 @@ const { chromium } = require("playwright");
   const page = await browser.newPage({ viewport: { width: 1365, height: 900 } });
   const pageErrors = [];
 
-  // The CMS authentication/CDN services are deliberately excluded: this is an
-  // unauthenticated, non-publishing smoke test of the locally built site.
-  await page.route(/^https?:\/\/(?!127\.0\.0\.1)/, (route) => route.abort());
+  // Keep the smoke test isolated from external CMS and authentication services.
+  await page.route(/^https?:\\/\\/(?!127\\.0\\.0\\.1)/, (route) => route.abort());
   page.on("pageerror", (error) => pageErrors.push(error.message));
 
   try {
@@ -16,12 +15,12 @@ const { chromium } = require("playwright");
       waitUntil: "domcontentloaded",
     });
     assert.equal(adminResponse.status(), 200, "The /admin/ page must load");
+    assert.match(await page.title(), /Admin Portal/i);
 
-    assert.match(await page.title(), /Admin Portal/i, "The admin page title should be present");
-
-    const builderLink = page.getByRole("link", { name: /Open Visual Page Builder/i });
+    // The link has a descriptive aria-label, so select it by its stable route.
+    const builderLink = page.locator('a[href="./#/edit/page_builder/home"]');
     await builderLink.waitFor({ state: "visible" });
-    assert.equal(await builderLink.getAttribute("href"), "./#/edit/page_builder/home");
+    assert.match(await builderLink.innerText(), /Open Visual Page Builder/i);
 
     const builderScript = await page.request.get(
       "http://127.0.0.1:4173/admin/visual-builder.js"
