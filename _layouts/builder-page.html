@@ -25,7 +25,7 @@
   <main id="main" class="builder-page">
     {% assign builder_nodes = page.builder_content.nodes %}
     {% for node in builder_nodes %}
-      {% include builder-node.html node=node %}
+      {% render "builder-node.html", node: node %}
     {% endfor %}
   </main>
   <script src="/assets/app.js"></script>
