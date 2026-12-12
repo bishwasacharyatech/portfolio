@@ -141,3 +141,4 @@
     {% assign shared_component = site.data.page_builder.components[component_key] %}
     {% if shared_component %}<section id="{{ node_id }}" class="pd-node pd-component {{ variant }}" style="{{ node_style }}">{% if shared_component.eyebrow %}<p class="eyebrow">{{ shared_component.eyebrow | escape }}</p>{% endif %}{% if shared_component.title %}<h2>{{ shared_component.title | escape }}</h2>{% endif %}{% if shared_component.description %}<p>{{ shared_component.description | escape }}</p>{% endif %}{% if shared_component.body %}<p>{{ shared_component.body | escape | newline_to_br }}</p>{% endif %}{% if shared_component.button_label and shared_component.button_url %}<a class="btn btn-primary" href="{{ shared_component.button_url | relative_url }}">{{ shared_component.button_label | escape }}</a>{% endif %}</section>{% endif %}
 {% endcase %}
+{% endunless %}
