@@ -830,3 +830,27 @@ collections:
           - label: "Visual Page Canvas"
             name: "sections"
             widget: "visual_page_builder"
+
+  # 8. CUSTOM PAGES
+  - name: "builder_pages"
+    label: "Custom Pages"
+    label_singular: "Custom Page"
+    description: "Create additional website pages with the visual drag-and-drop editor."
+    folder: "_builder_pages"
+    create: true
+    delete: false
+    slug: "{{slug}}"
+    summary: "{{title}}"
+    sortable_fields:
+      - title
+    fields:
+      - label: "Page Title"
+        name: "title"
+        widget: "string"
+      - label: "SEO Description"
+        name: "description"
+        widget: "text"
+        required: false
+      - label: "Visual Page Canvas"
+        name: "builder_content"
+        widget: "grapes_page_builder"
