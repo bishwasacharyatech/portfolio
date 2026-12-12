@@ -1,0 +1,261 @@
+/* Visual Website Editor for Decap CMS.
+ * Keeps page data in the existing YAML content files.
+ */
+(function () {
+  'use strict';
+  if (!window.CMS || !window.React) return;
+
+  var React = window.React;
+  var h = React.createElement;
+  var Immutable = window.Immutable;
+  var useState = React.useState;
+
+  function plain(value) {
+    if (value && typeof value.toJS === 'function') return value.toJS();
+    return value || [];
+  }
+  function saveValue(value, onChange) {
+    onChange(Immutable && Immutable.fromJS ? Immutable.fromJS(value) : value);
+  }
+
+  var sectionTypes = [
+    ['hero', 'Hero', 'Intro with image and buttons'],
+    ['feature_cards', 'Feature cards', 'Cards in a responsive grid'],
+    ['certificate_list', 'Certificates', 'Featured certificates from your collection'],
+    ['cta', 'Call to action', 'A highlighted contact or action panel'],
+    ['text', 'Text content', 'Rich text and headings'],
+    ['image_banner', 'Image banner', 'Wide image with caption'],
+    ['stats', 'Statistics', 'Numbers and short explanations'],
+    ['timeline', 'Timeline', 'Milestones and learning progress'],
+    ['testimonials', 'Testimonials', 'Quotes and attribution'],
+    ['faq', 'FAQ', 'Questions and answers'],
+    ['logo_grid', 'Logo / tool grid', 'A grid of tools, platforms or technologies'],
+    ['gallery', 'Image gallery', 'A responsive image collection']
+  ];
+
+  var fields = {
+    hero: [
+      ['eyebrow','Small heading'],['greeting','Greeting'],['name','Name'],['tagline','Tagline'],
+      ['description','Introduction','textarea'],['photo','Profile image','image'],['photo_alt','Image alt text'],
+      ['photo_caption','Image caption'],['primary_label','Primary button text'],['primary_url','Primary button URL','url'],
+      ['secondary_label','Secondary button text'],['secondary_url','Secondary button URL','url'],
+      ['status','Availability'],['location','Location'],['education','Education']
+    ],
+    feature_cards: [['eyebrow','Small heading'],['title','Heading'],['highlight','Highlighted heading'],['description','Description','textarea']],
+    certificate_list: [['eyebrow','Small heading'],['title','Heading'],['highlight','Highlighted heading'],['button_label','Button text'],['button_url','Button URL','url']],
+    cta: [['eyebrow','Small heading'],['title','Heading'],['description','Description','textarea'],['button_label','Button text'],['button_url','Button URL','url']],
+    text: [['eyebrow','Small heading'],['title','Heading'],['body','Body (Markdown)','textarea']],
+    image_banner: [['image','Image','image'],['alt','Alt text'],['caption','Caption']],
+    stats: [['title','Heading']],
+    timeline: [['eyebrow','Small heading'],['title','Heading']],
+    testimonials: [['eyebrow','Small heading'],['title','Heading'],['description','Description','textarea']],
+    faq: [['eyebrow','Small heading'],['title','Heading'],['description','Description','textarea']],
+    logo_grid: [['eyebrow','Small heading'],['title','Heading'],['description','Description','textarea']],
+    gallery: [['eyebrow','Small heading'],['title','Heading'],['description','Description','textarea']]
+  };
+
+  var itemFields = {
+    feature_cards: [['icon','Icon'],['kicker','Small label'],['title','Card title'],['description','Description','textarea']],
+    stats: [['label','Label'],['value','Value'],['description','Description']],
+    timeline: [['period','Period'],['title','Title'],['description','Description','textarea']],
+    testimonials: [['quote','Quote','textarea'],['name','Person'],['role','Role / organization']],
+    faq: [['question','Question'],['answer','Answer','textarea']],
+    logo_grid: [['name','Name'],['detail','Short detail'],['icon','Icon / emoji']],
+    gallery: [['image','Image','image'],['alt','Alt text'],['caption','Caption']]
+  };
+
+  function defaults(type) {
+    var base = { type: type, enabled: true, style: {} };
+    if (type === 'hero') return Object.assign(base,{ greeting:"Hi, I'm",name:'Your name',tagline:'Your headline',description:'Write a short introduction.' });
+    if (type === 'feature_cards') return Object.assign(base,{title:'What I do',items:[{title:'First feature',description:'Describe it.'}]});
+    if (type === 'certificate_list') return Object.assign(base,{title:'Certificates'});
+    if (type === 'cta') return Object.assign(base,{title:'Let’s work together',description:'Add a short message.',button_label:'Contact me',button_url:'contact.html'});
+    if (type === 'text') return Object.assign(base,{title:'Section heading',body:'Write your content here.'});
+    if (type === 'image_banner') return Object.assign(base,{image:'',alt:'',caption:''});
+    if (type === 'stats') return Object.assign(base,{title:'By the numbers',items:[{label:'Projects',value:'0',description:'Add a description'}]});
+    if (type === 'timeline') return Object.assign(base,{title:'My journey',items:[{period:'2026',title:'Milestone',description:'Describe this milestone.'}]});
+    if (type === 'testimonials') return Object.assign(base,{title:'What people say',items:[{quote:'Add a testimonial.',name:'Name',role:'Role'}]});
+    if (type === 'faq') return Object.assign(base,{title:'Frequently asked questions',items:[{question:'Your question?',answer:'Your answer.'}]});
+    if (type === 'logo_grid') return Object.assign(base,{title:'Tools and technologies',items:[{name:'Linux',detail:'Operating system',icon:'⌘'}]});
+    return Object.assign(base,{title:'Gallery',items:[{image:'',alt:'',caption:''}]});
+  }
+
+  function injectStyles() {
+    if (document.getElementById('visual-builder-styles')) return;
+    var css = [
+      '.vbe{display:grid;grid-template-columns:220px minmax(320px,1fr) 290px;min-height:760px;background:#0b1020;color:#e5e7eb;border:1px solid #263653;border-radius:14px;overflow:hidden;font:13px/1.5 Inter,system-ui,sans-serif}',
+      '.vbe *{box-sizing:border-box}.vbe button,.vbe input,.vbe textarea,.vbe select{font:inherit}.vbe button{cursor:pointer}',
+      '.vbe-side,.vbe-inspector{padding:16px;background:#101a2d;min-width:0}.vbe-side{border-right:1px solid #263653}.vbe-inspector{border-left:1px solid #263653}',
+      '.vbe-label{font-size:10px;letter-spacing:1.4px;color:#8ea6c6;font-weight:800;text-transform:uppercase;margin:0 0 12px}',
+      '.vbe-section-list{display:flex;flex-direction:column;gap:7px}.vbe-section-row{display:flex;gap:5px;align-items:center;padding:8px;border:1px solid #293b59;border-radius:9px;background:#14213a}',
+      '.vbe-section-row.active{border-color:#60a5fa;background:#172d50}.vbe-pick{flex:1;text-align:left;background:none;border:0;color:#e5e7eb;padding:3px}.vbe-row-actions{display:flex;gap:2px}.vbe-row-actions button{border:0;background:transparent;color:#9fb2cc;padding:4px}',
+      '.vbe-add{margin-top:14px;width:100%;padding:9px;border:1px dashed #466187;border-radius:9px;background:#14213a;color:#bfdbfe}',
+      '.vbe-main{padding:14px;min-width:0;background:#0b1220}.vbe-toolbar{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:12px}',
+      '.vbe-toolbar button,.vbe-action{border:1px solid #344967;background:#15233b;color:#dbeafe;border-radius:7px;padding:7px 10px}.vbe-toolbar button.active{background:#1d4ed8;border-color:#3b82f6;color:white}',
+      '.vbe-frame{margin:0 auto;background:#f7f9fc;color:#172033;min-height:650px;border-radius:9px;overflow:hidden;box-shadow:0 12px 35px #0005;transition:width .2s;max-width:100%}',
+      '.vbe-canvas-head{padding:30px 24px;background:#111827;color:#f8fafc}.vbe-canvas-head small{color:#93c5fd;letter-spacing:1px;text-transform:uppercase}.vbe-canvas-head h2{font-size:26px;margin:8px 0}.vbe-canvas-head p{color:#cbd5e1;margin:0}',
+      '.vbe-canvas-section{position:relative;margin:12px;padding:22px;border:1px solid #e2e8f0;border-radius:10px;background:white;color:#172033;min-height:90px;cursor:pointer}',
+      '.vbe-canvas-section.selected{outline:2px solid #2563eb;outline-offset:1px}.vbe-canvas-section.disabled{opacity:.45}.vbe-canvas-section h3{margin:5px 0 8px;font-size:18px}.vbe-canvas-section p{margin:4px 0;color:#64748b;line-height:1.5}',
+      '.vbe-canvas-tag{font-size:9px;letter-spacing:1px;text-transform:uppercase;color:#2563eb;font-weight:800}.vbe-canvas-items{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:12px}.vbe-canvas-item{padding:12px;border:1px solid #e2e8f0;border-radius:7px;background:#f8fafc;min-width:0}.vbe-canvas-item b{display:block}.vbe-canvas-item span{display:block;color:#64748b;font-size:11px;margin-top:4px}',
+      '.vbe-field{display:block;margin:0 0 12px}.vbe-field span{display:block;font-size:11px;color:#b8c8df;margin-bottom:5px}.vbe-field input,.vbe-field textarea,.vbe-field select{width:100%;padding:8px 9px;border:1px solid #354967;border-radius:7px;background:#0b1425;color:#f1f5f9;outline:none}.vbe-field textarea{min-height:76px;resize:vertical}.vbe-field input:focus,.vbe-field textarea:focus{border-color:#60a5fa}',
+      '.vbe-inspector h3{font-size:14px;margin:0 0 14px}.vbe-muted{font-size:11px;color:#8ea3bf}.vbe-item-edit{border:1px solid #293b59;border-radius:8px;padding:10px;margin:10px 0}.vbe-danger{color:#fecaca!important;border-color:#7f1d1d!important}.vbe-empty{padding:28px;text-align:center;color:#94a3b8;border:1px dashed #3a4d6c;border-radius:9px}',
+      '.vbe-check{display:flex;align-items:center;gap:8px;margin:10px 0;color:#cbd5e1}.vbe-check input{accent-color:#3b82f6}',
+      '@media(max-width:1050px){.vbe{grid-template-columns:190px minmax(260px,1fr)}.vbe-inspector{grid-column:1/-1;border-left:0;border-top:1px solid #263653}}',
+      '@media(max-width:650px){.vbe{display:block}.vbe-side,.vbe-inspector{border:0;border-bottom:1px solid #263653}.vbe-section-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.vbe-canvas-items{grid-template-columns:repeat(2,minmax(0,1fr))}.vbe-frame{min-height:450px}}'
+    ].join('');
+    var style = document.createElement('style'); style.id = 'visual-builder-styles'; style.textContent = css; document.head.appendChild(style);
+  }
+
+  function VisualBuilderControl(props) {
+    injectStyles();
+    var sections = plain(props.value);
+    if (!Array.isArray(sections)) sections = [];
+    var state = useState(0), selected = state[0], setSelected = state[1];
+    var viewState = useState('desktop'), view = viewState[0], setView = viewState[1];
+    var dragState = useState(null), dragIndex = dragState[0], setDragIndex = dragState[1];
+    var active = sections[selected] || null;
+
+    function commit(next) { saveValue(next, props.onChange); }
+    function patch(index, key, value) {
+      var next = sections.map(function (s,i) { return i === index ? Object.assign({},s,(function(){var o={};o[key]=value;return o;})()) : s; });
+      commit(next);
+    }
+    function patchStyle(key,value) {
+      if (!active) return;
+      patch(selected,'style',Object.assign({},active.style || {},(function(){var o={};o[key]=value;return o;})()));
+    }
+    function add(type) { var next=sections.concat([defaults(type)]); commit(next); setSelected(next.length-1); }
+    function remove(index) { var next=sections.filter(function(_,i){return i!==index;});commit(next);setSelected(Math.max(0,Math.min(index,next.length-1))); }
+    function move(from,to) { if(to<0||to>=sections.length)return;var next=sections.slice();var item=next.splice(from,1)[0];next.splice(to,0,item);commit(next);setSelected(to); }
+    function duplicate(index) { var next=sections.slice();next.splice(index+1,0,JSON.parse(JSON.stringify(sections[index])));commit(next);setSelected(index+1); }
+    function itemPatch(index,itemIndex,key,value) { var items=(sections[index].items||[]).map(function(it,i){return i===itemIndex?Object.assign({},it,(function(){var o={};o[key]=value;return o;})()):it;});patch(index,'items',items); }
+    function itemAdd(index) { var type=sections[index].type;var schema=itemFields[type]||[];var item={};schema.forEach(function(f){item[f[0]]='';});patch(index,'items',(sections[index].items||[]).concat([item])); }
+    function itemRemove(index,itemIndex) { patch(index,'items',(sections[index].items||[]).filter(function(_,i){return i!==itemIndex;})); }
+
+    function fieldControl(field, value, onValue) {
+      var key=field[0], label=field[1], kind=field[2]||'text';
+      var inputProps={value:value==null?'':value,onChange:function(e){onValue(e.target.value);}};
+      var control=kind==='textarea'?h('textarea',inputProps):h('input',Object.assign({type:kind==='url'?'url':kind==='image'?'text':'text',placeholder:kind==='image'?'Image path, e.g. /assets/photo.jpg':''},inputProps));
+      return h('label',{className:'vbe-field',key:key},h('span',null,label),control);
+    }
+
+    function renderItems(section,index) {
+      var schema=itemFields[section.type];if(!schema)return null;
+      var items=section.items||[];
+      return h('div',null,
+        h('div',{className:'vbe-label'},'CONTENT ITEMS'),
+        items.map(function(item,itemIndex){
+          return h('div',{className:'vbe-item-edit',key:itemIndex},
+            h('div',{style:{display:'flex',justifyContent:'space-between',alignItems:'center'}},
+              h('strong',null,'Item '+(itemIndex+1)),
+              h('button',{type:'button',className:'vbe-action vbe-danger',onClick:function(){itemRemove(index,itemIndex);}},'Remove')
+            ),
+            schema.map(function(field){return fieldControl(field,item[field[0]],function(v){itemPatch(index,itemIndex,field[0],v);});})
+          );
+        }),
+        h('button',{type:'button',className:'vbe-action',onClick:function(){itemAdd(index);}},'+ Add item')
+      );
+    }
+
+    function renderPreview(section,index) {
+      var title=section.title||section.name||section.greeting||section.tagline||section.eyebrow||section.type.replace(/_/g,' ');
+      var description=section.description||section.tagline||section.caption||section.body||'';
+      var items=section.items||[];
+      var itemNodes=items.slice(0,6).map(function(item,i){return h('div',{className:'vbe-canvas-item',key:i},
+        h('b',null,item.title||item.value||item.label||item.name||item.question||item.period||item.icon||'Item'),
+        h('span',null,item.description||item.detail||item.answer||item.role||item.caption||item.quote||'')
+      );});
+      return h('section',{key:index,className:'vbe-canvas-section'+(selected===index?' selected':'')+(section.enabled===false?' disabled':''),onClick:function(){setSelected(index);},style:section.style||{}},
+        h('div',{className:'vbe-canvas-tag'},(index+1)+' · '+section.type.replace(/_/g,' ')+(section.enabled===false?' · hidden':'')),
+        h('h3',null,title),
+        description?h('p',null,String(description).slice(0,220)):null,
+        section.photo||section.image?h('p',{className:'vbe-muted'},'Image: '+(section.photo||section.image)):null,
+        itemNodes.length?h('div',{className:'vbe-canvas-items'},itemNodes):null
+      );
+    }
+
+    var selectedFields=active?(fields[active.type]||[]):[];
+    var width=view==='mobile'?'375px':view==='tablet'?'768px':'100%';
+    var typeButtons=sectionTypes.map(function(t){return h('button',{type:'button',className:'vbe-add',key:t[0],onClick:function(){add(t[0]);}},'+ '+t[1]);});
+    return h('div',{className:'vbe'},
+      h('aside',{className:'vbe-side'},
+        h('div',{className:'vbe-label'},'PAGE STRUCTURE'),
+        h('div',{className:'vbe-section-list'},
+          sections.map(function(section,index){
+            return h('div',{className:'vbe-section-row'+(selected===index?' active':''),key:index,draggable:true,
+              onDragStart:function(){setDragIndex(index);},
+              onDragOver:function(e){e.preventDefault();},
+              onDrop:function(e){e.preventDefault();if(dragIndex!==null)move(dragIndex,index);setDragIndex(null);}},
+              h('button',{type:'button',className:'vbe-pick',onClick:function(){setSelected(index);}},(index+1)+'. '+(section.type||'section').replace(/_/g,' ')),
+              h('div',{className:'vbe-row-actions'},
+                h('button',{type:'button',title:'Move up',onClick:function(){move(index,index-1);}},'↑'),
+                h('button',{type:'button',title:'Move down',onClick:function(){move(index,index+1);}},'↓')
+              )
+            );
+          })
+        ),
+        h('div',{style:{marginTop:18},className:'vbe-label'},'ADD SECTION'),
+        typeButtons
+      ),
+      h('main',{className:'vbe-main'},
+        h('div',{className:'vbe-toolbar'},
+          h('strong',null,'Live page canvas'),
+          h('div',{style:{display:'flex',gap:5}},
+            ['desktop','tablet','mobile'].map(function(v){return h('button',{type:'button',key:v,className:view===v?'active':'',onClick:function(){setView(v);}},v[0].toUpperCase()+v.slice(1));})
+          )
+        ),
+        h('div',{className:'vbe-frame',style:{width:width}},
+          h('header',{className:'vbe-canvas-head'},
+            h('small',null,'Website preview'),
+            h('h2',null,'Bishwas Acharya'),
+            h('p',null,'Select a section to edit its content and layout.')
+          ),
+          sections.length?sections.map(renderPreview):h('div',{className:'vbe-empty',style:{margin:16},},'Your page is empty. Add a section from the left panel.')
+        )
+      ),
+      h('aside',{className:'vbe-inspector'},
+        h('div',{className:'vbe-label'},'PROPERTIES'),
+        active?h(React.Fragment,null,
+          h('h3',null,(active.type||'Section').replace(/_/g,' ').replace(/\b\w/g,function(c){return c.toUpperCase();})),
+          h('label',{className:'vbe-check'},h('input',{type:'checkbox',checked:active.enabled!==false,onChange:function(e){patch(selected,'enabled',e.target.checked);}}),'Show this section'),
+          selectedFields.map(function(field){return fieldControl(field,active[field[0]],function(v){patch(selected,field[0],v);});}),
+          renderItems(active,selected),
+          h('div',{className:'vbe-label',style:{marginTop:20}},'SECTION DESIGN'),
+          fieldControl(['background','Background color','text'],(active.style||{}).background,function(v){patchStyle('background',v);}),
+          fieldControl(['color','Text color','text'],(active.style||{}).color,function(v){patchStyle('color',v);}),
+          h('label',{className:'vbe-field'},h('span',null,'Text alignment'),h('select',{value:(active.style||{}).textAlign||'left',onChange:function(e){patchStyle('textAlign',e.target.value);}},['left','center','right'].map(function(v){return h('option',{key:v,value:v},v);}))),
+          h('label',{className:'vbe-field'},h('span',null,'Corner radius'),h('select',{value:(active.style||{}).borderRadius||'12px',onChange:function(e){patchStyle('borderRadius',e.target.value);}},['0px','8px','12px','20px','28px'].map(function(v){return h('option',{key:v,value:v},v);}))),
+          h('div',{style:{display:'flex',gap:6,flexWrap:'wrap',marginTop:14}},
+            h('button',{type:'button',className:'vbe-action',onClick:function(){duplicate(selected);}},'Duplicate'),
+            h('button',{type:'button',className:'vbe-action vbe-danger',onClick:function(){remove(selected);}},'Delete')
+          )
+        ):h('div',{className:'vbe-empty'},'Select a section to edit its content and design.')
+      )
+    );
+  }
+
+  function VisualDesignControl(props) {
+    injectStyles();
+    var data=plain(props.value)||{};
+    function update(key,value){var next=Object.assign({},data);next[key]=value;saveValue(next,props.onChange);}
+    var designFields=[
+      ['accent','Accent color','#60a5fa'],['surface','Card / surface color','#111a2d'],
+      ['pageBackground','Page background','#0b1020'],['text','Main text color','#e5e7eb'],
+      ['muted','Muted text color','#94a3b8'],['radius','Card corner radius','16px'],
+      ['sectionSpacing','Section spacing','72px']
+    ];
+    return h('div',{className:'vbe',style:{display:'block',minHeight:0,padding:18}},
+      h('div',{className:'vbe-label'},'GLOBAL DESIGN TOKENS'),
+      h('p',{className:'vbe-muted'},'These values are shared by the page builder. Leave a value unchanged to keep the current site theme.'),
+      h('div',{style:{display:'grid',gridTemplateColumns:'repeat(auto-fit,minmax(190px,1fr))',gap:12}},
+        designFields.map(function(f){return h('label',{className:'vbe-field',key:f[0]},
+          h('span',null,f[1]),
+          h('input',{type:f[0]==='radius'||f[0]==='sectionSpacing'?'text':'color',value:data[f[0]]||f[2],onChange:function(e){update(f[0],e.target.value);}})
+        );})
+      )
+    );
+  }
+
+  window.CMS.registerWidget('visual_page_builder', VisualBuilderControl);
+  window.CMS.registerWidget('visual_design_tokens', VisualDesignControl);
+})();
