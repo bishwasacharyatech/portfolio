@@ -4,18 +4,12 @@
 {% else %}
   {% assign tag = node.tag %}
   {% if tag == "img" or tag == "hr" or tag == "br" %}
-    <{{ tag }}
-      {% for attribute in node.attributes %}{{ attribute[0] }}="{{ attribute[1] | escape }}" {% endfor %}
-      {% if node.style and node.style.size > 0 %}style="{% for declaration in node.style %}{{ declaration[0] }}:{{ declaration[1] | escape }};{% endfor %}"{% endif %}
-      >
+    <{{ tag }}{% include builder-node-attributes.html node=node %}{% include builder-node-style.html node=node %}>
   {% else %}
-    <{{ tag }}
-      {% for attribute in node.attributes %}{{ attribute[0] }}="{{ attribute[1] | escape }}" {% endfor %}
-      {% if node.style and node.style.size > 0 %}style="{% for declaration in node.style %}{{ declaration[0] }}:{{ declaration[1] | escape }};{% endfor %}"{% endif %}
-      >
+    <{{ tag }}{% include builder-node-attributes.html node=node %}{% include builder-node-style.html node=node %}>
       {% if node.text and node.text != "" %}{{ node.text | escape }}{% endif %}
       {% for child in node.children %}
-        {% include builder-node.html node=child %}
+        {% include builder-node-child.html node=child %}
       {% endfor %}
     </{{ tag }}>
   {% endif %}
