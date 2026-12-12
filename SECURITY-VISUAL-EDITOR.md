@@ -31,3 +31,13 @@ The obsolete admin GrapesJS editor page (`admin/visual-editor.html` and `admin/v
 The CMS is configured to use Decap's editorial workflow so saves create GitHub draft branches and pull requests instead of committing directly to `main`. Publishing is a separate approval/merge action. This applies to every Decap CMS collection, not only the homepage visual builder.
 
 The DecapBridge GitHub access token must include repository Contents read/write and Pull Requests read/write permissions for this workflow. The token must remain inside DecapBridge; it must never be copied into browser JavaScript, localStorage, or the repository. If the current DecapBridge token lacks Pull Requests permission, the owner must update its fine-grained repository permissions in the DecapBridge dashboard before the CMS can create or merge draft pull requests.
+
+## Custom page builder data model
+
+The Custom Pages collection stores a versioned JSON-compatible component tree in YAML front matter. It does not store arbitrary HTML, JavaScript, or CSS source. GrapesJS is loaded only inside the authenticated Decap CMS admin.
+
+The renderer accepts a fixed list of HTML tags, attributes, and CSS properties. Text and attribute values are escaped by Liquid. URLs are limited to safe local paths, HTTPS, mailto, and telephone links. Inline event handlers, script-like elements, arbitrary embeds, unknown fields, and unsafe CSS declarations are rejected by `scripts/validate-builder-pages.rb` before deployment.
+
+New pages are Jekyll collection documents in `_builder_pages/`, rendered with `_layouts/builder-page.html` and `_includes/builder-node.html`. Their public URLs use the `/:name.html` permalink pattern. The existing homepage visual editor and its data file remain separate and unchanged.
+
+The GrapesJS editor currently supports adding and editing approved page elements, drag-and-drop ordering, responsive canvas widths, basic style editing, and undo/redo. Media upload from the editor is not implemented yet; image sources can be entered as safe URLs. Do not add arbitrary HTML import or raw HTML export without a separate security review and corresponding validator tests.
