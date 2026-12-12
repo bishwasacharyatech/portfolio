@@ -4,6 +4,9 @@
 {%- assign page_desc  = visual_page.description | default: page.description | default: site.description -%}
 {%- assign page_image = visual_page.image | default: page.image | default: site.image -%}
 {%- assign page_url   = site.url | append: page.url -%}
+{%- if visual_page.canonical != blank -%}
+  {%- assign page_url = visual_page.canonical -%}
+{%- endif -%}
 
 <!-- Open Graph -->
 <meta property="og:type"             content="website">
