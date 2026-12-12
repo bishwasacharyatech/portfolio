@@ -175,7 +175,7 @@ class PageDocumentValidatorTest < Minitest::Test
     }]
     _out, err, status = validate(document)
     refute status.success?
-    assert_match(/collection must be posts, projects, or labs/, err)
+    assert_match(/collection must be posts, projects, labs, or certificates/, err)
   end
 
   def test_rejects_excessive_collection_limit
