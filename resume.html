@@ -8,6 +8,115 @@ description: "View the professional resume of Bishwas Acharya, BCA student and a
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#0d1117" id="theme-color-meta">
+<title>{{ site.data.page_builder.pages.resume.title | default: site.data.cms_pages.resume.title | escape }}</title>
+<meta name="description" content="{{ site.data.page_builder.pages.resume.description | default: site.data.cms_pages.resume.description | escape }}">
+<meta name="robots" content="{{ site.data.page_builder.pages.resume.robots | default: 'index-follow' | replace: '-', ', ' | escape }}">
+<link rel="canonical" href="{{ site.data.page_builder.pages.resume.canonical | default: 'https://bishwasacharya.com.np/resume.html' | escape }}">
+
+{% include social-meta.html %}
+
+<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon_io/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="assets/favicon_io/favicon-16x16.png">
+<link rel="apple-touch-icon" sizes="180x180" href="assets/favicon_io/apple-touch-icon.png">
+
+<script>
+  (function () {
+    try {
+      var t = localStorage.getItem('bishwas-theme');
+      if (t) {
+        document.documentElement.dataset.theme = t;
+        var m = document.querySelector('meta[name="theme-color"]');
+        if (m) m.content = t === 'light' ? '#f5f8fc' : '#0d1117';
+      }
+    } catch (e) {}
+    document.documentElement.classList.add('js');
+  })();
+</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="assets/style.css">
+<style>
+  .resume-container { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 40px; max-width: 850px; margin: 0 auto; }
+  .resume-header { text-align: center; border-bottom: 2px solid var(--line); padding-bottom: 20px; margin-bottom: 30px; }
+  .resume-header h1 { font-size: 2rem; margin: 0 0 10px; letter-spacing: normal; }
+  .resume-header h2 { font-size: 1rem; color: var(--muted); margin: 0 0 15px; font-weight: 600; letter-spacing: normal; }
+  .resume-contact { display: flex; justify-content: center; flex-wrap: wrap; gap: 15px; font-size: 0.85rem; color: var(--text); }
+  .resume-contact a { color: var(--blue); text-decoration: underline; }
+  .resume-section { margin-bottom: 30px; }
+  .resume-section h3 { font-size: 1.1rem; color: var(--blue); text-transform: uppercase; letter-spacing: 1px; border-bottom: 1px solid var(--line); padding-bottom: 5px; margin-bottom: 15px; }
+  .resume-item { margin-bottom: 15px; }
+  .resume-item h4 { font-size: 1rem; margin: 0 0 5px; }
+  .resume-item .sub { font-size: 0.85rem; color: var(--muted); font-style: italic; margin-bottom: 8px; display: block; }
+  .resume-list { padding-left: 20px; color: var(--muted); font-size: 0.9rem; line-height: 1.6; }
+  .resume-list li { margin-bottom: 8px; }
+  .resume-list strong { color: var(--text); }
+  @media (max-width: 720px) {
+    .resume-container { padding: 20px; }
+    .resume-contact { flex-direction: column; gap: 5px; align-items: center; }
+  }
+</style>
+</head>
+<body>
+
+<a class="skip-link" href="#main">Skip to content</a>
+<div class="progress-line" aria-hidden="true"></div>
+
+<header class="site-header">
+  <div class="container nav">
+    <a class="brand" href="index.html" aria-label="Bishwas Acharya home">
+      <img src="assets/profile.jpg" alt="Bishwas Acharya" class="brand-avatar">
+      <span>Bishwas <span class="accent">Acharya</span></span>
+    </a>
+    <nav class="nav-links" id="primary-nav" data-nav aria-label="Main navigation">
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="skills.html">Skills</a>
+      <a href="projects.html">Projects</a>
+      <a href="labs.html">Labs</a>
+      <a href="certifications.html">Certificates</a>
+      <a href="blog.html">Blog</a>
+      <a href="resume.html">Resume</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+    <div class="nav-actions">
+      <button class="icon-btn" data-theme-toggle type="button" aria-label="Switch to light theme">☼</button>
+      <a class="btn btn-primary btn-small" href="contact.html">Get in touch ↗</a>
+      <button class="menu-btn" data-menu-toggle type="button" aria-label="Open menu" aria-expanded="false" aria-controls="primary-nav">☰</button>
+    </div>
+  </div>
+</header>
+
+{% include resume-page-content.html %}
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <span>© 2026 Bishwas Acharya. Build to secure.</span>
+    <div class="footer-links">
+      <a href="https://github.com/bishwasacharyatech" target="_blank" rel="noopener">GitHub</a>
+      <a href="https://linkedin.com/in/bishwasacharya" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="resume.html">Resume</a>
+      <a href="learning.html">Learning</a>
+      <a href="contact.html">Contact</a>
+      <a href="mailto:bishwasacharya.tech@gmail.com">Email</a>
+    </div>
+    <span class="mono">LEARN · BUILD · SECURE</span>
+  </div>
+</footer>
+
+<button class="back-top" type="button" aria-label="Back to top">↑</button>
+<script src="assets/app.js"></script>
+</body>
+</html>{% include page-document.html document=site.data.page_builder.pages.resume %}tle: "Resume | Bishwas Acharya - IT Support & Cybersecurity Profile"
+description: "View the professional resume of Bishwas Acharya, BCA student and aspiring IT Support or Cybersecurity Professional in Nepal. Download the PDF or view his education and skills online."
+---
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0d1117" id="theme-color-meta">
 <title>{{ site.data.cms_pages.resume.title | escape }}</title>
 <meta name="description" content="{{ site.data.cms_pages.resume.description | escape }}">
 <meta name="robots" content="index, follow">
