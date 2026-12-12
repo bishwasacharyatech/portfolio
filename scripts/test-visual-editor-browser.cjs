@@ -32,8 +32,6 @@ const { chromium } = require("playwright");
     const config = await configResponse.text();
     assert.match(config, /backend:\s*\n\s+name:\s*["']?git-gateway/i);
     assert.match(config, /publish_mode:\s*editorial_workflow/);
-    assert.match(config, /name:\s*["']reusable_components["']/);
-    assert.match(config, /folder:\s*["']_data\/page_builder\/components["']/);
     assert.match(config, /name:\s*["']page_builder["']/);
     assert.match(config, /file:\s*["']_data\/page_builder\/home\.yml["']/);
     assert.match(config, /widget:\s*["']visual_page_builder["']/);
@@ -149,18 +147,8 @@ const { chromium } = require("playwright");
     }));
     assert.equal(previewRegistration.registered, true, "The homepage canvas must register in the right preview pane");
 
-    const indexResponse = await page.request.get(
-      "http://127.0.0.1:4173/assets/data/reusable-components.json"
-    );
-    assert.equal(indexResponse.status(), 200, "The generated component index must load");
-    const index = await indexResponse.json();
-    assert.ok(Array.isArray(index.components), "The index must contain a components array");
-    assert.ok(
-      index.components.some((component) => component.id === "contact-panel"),
-      "The generated index must include the sample contact-panel component"
-    );
-    const componentTemplate = await page.request.get("http://127.0.0.1:4173/assets/data/reusable-components.json");
-    assert.equal(componentTemplate.status(), 200);
+    const retiredComponentIndex = await page.request.get("http://127.0.0.1:4173/assets/data/reusable-components.json");
+    assert.equal(retiredComponentIndex.status(), 404, "Reusable component index must be removed");
     const homeYaml = await page.request.get("http://127.0.0.1:4173/_data/page_builder/home.yml");
     assert.equal(homeYaml.status(), 404, "Source YAML must not be publicly served");
 
@@ -227,7 +215,7 @@ const { chromium } = require("playwright");
     assert.deepEqual(realPageErrors, [], "The real Decap bundle must not throw browser errors");
     await realPage.close();
 
-    console.log("PASS: admin page, CMS collection contract, right-pane preview registration, left-widget lifecycle, real Decap 3.18.0 widget registration/render, component index, and responsive entry link.");
+    console.log("PASS: admin page, CMS collection contract, right-pane preview registration, left-widget lifecycle, real Decap 3.18.0 widget registration/render, retired component-index absence, and responsive entry link.");
     console.log("LIMIT: authenticated DecapBridge editing, saving, and publishing are not tested.");
   } finally {
     await browser.close();
