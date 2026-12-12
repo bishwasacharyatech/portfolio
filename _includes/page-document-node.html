@@ -182,7 +182,7 @@
       {% endif %}
       {% assign collection_class = "pd-collection-grid" %}
       {% if include.node.props.collection == "labs" %}{% assign collection_class = "labs-list" %}{% endif %}
-      <div id="{{ node_id }}" class="pd-node {{ collection_class }} {{ variant }}" style="display:grid;{{ node_style }}">
+      <div id="{{ node_id }}" class="pd-node {{ collection_class }} {{ variant }}" style="{% if include.node.props.collection == 'labs' %}display:block;{% else %}display:grid;{% endif %}{{ node_style }}">
         {% assign collection_count = 0 %}
         {% for item in collection_items limit: collection_limit %}
           {% assign collection_count = collection_count | plus: 1 %}
