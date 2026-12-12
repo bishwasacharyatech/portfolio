@@ -842,7 +842,34 @@ collections:
       - { label: "Button Text", name: "button_label", widget: "string", required: false }
       - { label: "Button URL", name: "button_url", widget: "string", required: false }
 
-  # 7. VISUAL PAGE BUILDER
+  # 7. NESTED PAGE DOCUMENTS
+  - name: "page_documents"
+    label: "Visual Pages"
+    description: "Build supported static pages with nested elements, layout controls, and responsive overrides."
+    folder: "_data/page_builder/pages"
+    create: true
+    delete: false
+    extension: "yml"
+    format: "yaml"
+    slug: "{{slug}}"
+    summary: "{{title}} ({{page}})"
+    fields:
+      - { label: "Schema Version", name: "version", widget: "number", default: 1, value_type: "int" }
+      - { label: "Page Slug", name: "page", widget: "string" }
+      - { label: "Page Title", name: "title", widget: "string" }
+      - { label: "Description", name: "description", widget: "text", required: false }
+      - label: "Global Design"
+        name: "design"
+        widget: "object"
+        collapsed: true
+        fields:
+          - { label: "Text Color", name: "color", widget: "string", required: false }
+          - { label: "Page Background", name: "background", widget: "string", required: false }
+      - label: "Visual Page Canvas"
+        name: "nodes"
+        widget: "page_document_builder"
+
+  # 8. VISUAL PAGE BUILDER
   - name: "page_builder"
     label: "Visual Website Editor"
     description: "Arrange homepage sections on a live canvas and edit their content and design."
