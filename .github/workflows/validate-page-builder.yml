@@ -69,6 +69,9 @@ jobs:
       - name: Validate Decap CMS configuration YAML
         run: |
           ruby -e 'require "yaml"; YAML.safe_load_file("admin/config.yml", aliases: true)'
+      - name: Validate production deployment workflow YAML
+        run: |
+          ruby -e 'require "yaml"; YAML.safe_load_file(".github/workflows/jekyll-gh-pages.yml", aliases: true)'
       - name: Check visual editor JavaScript syntax
         run: node --check admin/visual-builder.js
       - name: Check nested page editor JavaScript syntax
