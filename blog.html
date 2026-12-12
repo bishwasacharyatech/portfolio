@@ -7,9 +7,11 @@ description: "Technical Articles and learning notes by Bishwas Acharya."
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="{{ site.data.cms_pages.blog.description | escape }}">
+<meta name="description" content="{{ site.data.page_builder.pages.blog.description | default: site.data.cms_pages.blog.description | escape }}">
+<meta name="robots" content="{{ site.data.page_builder.pages.blog.robots | default: 'index-follow' | replace: '-', ', ' | escape }}">
+<link rel="canonical" href="{{ site.data.page_builder.pages.blog.canonical | default: 'https://bishwasacharya.com.np/blog.html' | escape }}">
 <meta name="theme-color" content="#0d1117" id="theme-color-meta">
-<title>{{ site.data.cms_pages.blog.title | escape }}</title>
+<title>{{ site.data.page_builder.pages.blog.title | default: site.data.cms_pages.blog.title | escape }}</title>
 
 {% include social-meta.html %}
 
@@ -66,6 +68,10 @@ description: "Technical Articles and learning notes by Bishwas Acharya."
   </div>
 </header>
 
+{% assign blog_document = site.data.page_builder.pages.blog %}
+{% if blog_document.nodes %}
+  {% include page-document.html document=blog_document %}
+{% else %}
 <main id="main">
 {% include collection-page-hero.html key="blog" label="Blog" %}
 
@@ -97,6 +103,7 @@ description: "Technical Articles and learning notes by Bishwas Acharya."
     </div>
   </section>
 </main>
+{% endif %}
 
 <footer class="site-footer">
   <div class="container footer-inner">

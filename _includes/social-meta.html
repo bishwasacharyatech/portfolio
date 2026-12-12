@@ -1,7 +1,17 @@
-{%- assign page_title = page.title | default: site.title -%}
-{%- assign page_desc  = page.description | default: site.description -%}
-{%- assign page_image = page.image | default: site.image -%}
+{%- assign page_key = page.url | split: "/" | last | split: "." | first -%}
+{%- if page_key == blank -%}{%- assign page_key = "index" -%}{%- endif -%}
+{%- assign visual_page = site.data.page_builder.pages[page_key] -%}
+{%- assign page_title = visual_page.title | default: page.title | default: site.title -%}
+{%- assign page_desc  = visual_page.description | default: page.description | default: site.description -%}
+{%- assign page_image = visual_page.image | default: page.image | default: site.image -%}
+{%- assign page_image_url = page_image -%}
+{%- unless page_image contains "://" -%}
+  {%- assign page_image_url = site.url | append: page_image -%}
+{%- endunless -%}
 {%- assign page_url   = site.url | append: page.url -%}
+{%- if visual_page.canonical != blank -%}
+  {%- assign page_url = visual_page.canonical -%}
+{%- endif -%}
 
 <!-- Open Graph -->
 <meta property="og:type"             content="website">
@@ -11,8 +21,8 @@
 <meta property="og:url"              content="{{ page_url }}">
 <meta property="og:title"            content="{{ page_title }}">
 <meta property="og:description"      content="{{ page_desc }}">
-<meta property="og:image"            content="{{ site.url }}{{ page_image }}">
-<meta property="og:image:secure_url" content="{{ site.url }}{{ page_image }}">
+<meta property="og:image"            content="{{ page_image_url }}">
+<meta property="og:image:secure_url" content="{{ page_image_url }}">
 <meta property="og:image:type"       content="image/jpeg">
 <meta property="og:image:width"      content="1200">
 <meta property="og:image:height"     content="630">
@@ -26,12 +36,12 @@
 <meta name="twitter:url"         content="{{ page_url }}">
 <meta name="twitter:title"       content="{{ page_title }}">
 <meta name="twitter:description" content="{{ page_desc }}">
-<meta name="twitter:image"       content="{{ site.url }}{{ page_image }}">
+<meta name="twitter:image"       content="{{ page_image_url }}">
 <meta name="twitter:image:alt"   content="Bishwas Acharya — IT Support &amp; Cybersecurity Student in Nepal">
 
 <!-- Pinterest Rich Pins -->
 <meta name="pinterest-rich-pin" content="true">
-<meta property="pinterest:media" content="{{ site.url }}{{ page_image }}">
+<meta property="pinterest:media" content="{{ page_image_url }}">
 <meta property="pinterest:description" content="{{ page_desc }}">
 
 <!-- LinkedIn -->

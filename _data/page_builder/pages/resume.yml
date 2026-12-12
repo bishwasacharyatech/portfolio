@@ -1,0 +1,43 @@
+version: 1
+page: resume
+title: "Resume | Bishwas Acharya - IT Support & Cybersecurity"
+description: "View the resume of Bishwas Acharya, a BCA student seeking an entry-level IT Support or Cybersecurity internship in Nepal."
+canonical: "https://bishwasacharya.com.np/resume.html"
+image: "/assets/social-preview.jpg"
+robots: "index-follow"
+design:
+  color: "var(--text)"
+  background: "var(--bg)"
+  accent: "var(--blue)"
+  surface: "var(--panel)"
+  fontFamily: "Manrope, system-ui, sans-serif"
+  maxWidth: "1160px"
+  borderRadius: "18px"
+nodes:
+  - id: resume-hero
+    type: section
+    props:
+      variant: page-hero
+    children:
+      - id: resume-hero-container
+        type: container
+        props:
+          variant: container
+        children:
+          - id: resume-hero-eyebrow
+            type: text
+            props:
+              text: "Professional profile"
+              variant: eyebrow
+          - id: resume-hero-heading
+            type: heading
+            props:
+              text: "Resume"
+              level: 1
+          - id: resume-hero-description
+            type: text
+            props:
+              text: "Education, technical knowledge, training and practical learning."
+              variant: lead
+  - id: resume-body
+    type: resume_content

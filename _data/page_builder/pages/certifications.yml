@@ -1,0 +1,60 @@
+version: 1
+page: certifications
+title: "Certifications | Bishwas Acharya - Cybersecurity & AI"
+description: "View the verified cybersecurity and AI certificates of Bishwas Acharya, including Cybersecurity Essentials, Securing the AI Era, and NAVT Prompt Engineering."
+canonical: "https://bishwasacharya.com.np/certifications.html"
+image: "/assets/social-preview.jpg"
+robots: "index-follow"
+design:
+  color: "var(--text)"
+  background: "var(--bg)"
+  accent: "var(--blue)"
+  surface: "var(--panel)"
+  fontFamily: "Manrope, system-ui, sans-serif"
+  maxWidth: "1160px"
+  borderRadius: "18px"
+nodes:
+  - id: certifications-hero
+    type: section
+    props:
+      variant: page-hero
+    children:
+      - id: certifications-hero-container
+        type: container
+        props:
+          variant: container
+        children:
+          - id: certifications-hero-eyebrow
+            type: text
+            props:
+              text: "Training & Recognition"
+              variant: eyebrow
+          - id: certifications-hero-title
+            type: heading
+            props:
+              text: "Certifications & Training"
+              level: 1
+          - id: certifications-hero-description
+            type: text
+            props:
+              text: "Training and credentials I have completed."
+              variant: lead
+  - id: certifications-list-section
+    type: section
+    props:
+      variant: section
+    children:
+      - id: certifications-list-container
+        type: container
+        props:
+          variant: container
+        children:
+          - id: certifications-list
+            type: collection
+            props:
+              collection: certificates
+              limit: 50
+              showDescription: false
+              showTags: false
+              showDate: false
+              showStatus: false

@@ -1,3 +1,7 @@
+{% assign learning_document = site.data.page_builder.pages.learning %}
+{% if learning_document.nodes %}
+  {% include page-document.html document=learning_document %}
+{% else %}
 ﻿<main id="main">
   <section class="page-hero">
     <div class="container">
@@ -35,3 +39,5 @@
     </div>
   </section>
 </main>
+
+{% endif %}

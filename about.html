@@ -8,10 +8,10 @@ description: "Learn more about Bishwas Acharya, a BCA student at Kabhre Multiple
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#0d1117" id="theme-color-meta">
-<title>{{ site.data.cms_pages.about.title | escape }}</title>
-<meta name="description" content="{{ site.data.cms_pages.about.description | escape }}">
-<meta name="robots" content="index, follow">
-<link rel="canonical" href="https://bishwasacharya.com.np/about.html">
+<title>{{ site.data.page_builder.pages.about.title | default: site.data.cms_pages.about.title | escape }}</title>
+<meta name="description" content="{{ site.data.page_builder.pages.about.description | default: site.data.cms_pages.about.description | escape }}">
+<meta name="robots" content="{{ site.data.page_builder.pages.about.robots | default: 'index-follow' | replace: '-', ', ' | escape }}">
+<link rel="canonical" href="{{ site.data.page_builder.pages.about.canonical | default: 'https://bishwasacharya.com.np/about.html' | escape }}">
 
 {% include social-meta.html %}
 

@@ -1,0 +1,92 @@
+version: 1
+page: blog
+title: "Blog | Bishwas Acharya"
+description: "Technical articles and learning notes by Bishwas Acharya."
+canonical: "https://bishwasacharya.com.np/blog.html"
+image: "/assets/social-preview.jpg"
+robots: "index-follow"
+design:
+  color: "var(--text)"
+  background: "var(--bg)"
+  accent: "var(--blue)"
+  surface: "var(--panel)"
+  fontFamily: "Manrope, system-ui, sans-serif"
+  maxWidth: "1160px"
+  borderRadius: "18px"
+nodes:
+  - id: blog-hero
+    type: section
+    props:
+      variant: page-hero
+    children:
+      - id: blog-hero-container
+        type: container
+        props:
+          variant: container
+        children:
+          - id: blog-hero-eyebrow
+            type: text
+            props:
+              text: "Sharing Knowledge"
+              variant: eyebrow
+          - id: blog-hero-heading
+            type: heading
+            props:
+              text: "Technical Articles"
+              level: 1
+          - id: blog-hero-description
+            type: text
+            props:
+              text: "Notes, explanations and lessons from my learning."
+              variant: lead
+  - id: blog-posts-section
+    type: section
+    props:
+      variant: section
+    children:
+      - id: blog-posts-container
+        type: container
+        props:
+          variant: container
+        children:
+          - id: blog-posts-grid
+            type: collection
+            props:
+              collection: posts
+              limit: 12
+              showDescription: true
+              showDate: true
+              showTags: false
+              showStatus: false
+            style:
+              gridTemplateColumns: "repeat(2, minmax(0, 1fr))"
+            responsive:
+              tablet:
+                gridTemplateColumns: "repeat(2, minmax(0, 1fr))"
+              mobile:
+                gridTemplateColumns: "1fr"
+  - id: blog-cta-section
+    type: section
+    props:
+      variant: section-tight
+    children:
+      - id: blog-cta-container
+        type: container
+        props:
+          variant: container
+        children:
+          - id: blog-cta-card
+            type: card
+            props:
+              variant: card
+            children:
+              - id: blog-cta-description
+                type: text
+                props:
+                  text: "Want to see a timeline of my technical milestones?"
+              - id: blog-cta-button
+                type: button
+                props:
+                  label: "View My Learning Journey ↗"
+                  href: "learning.html"
+                  variant: secondary

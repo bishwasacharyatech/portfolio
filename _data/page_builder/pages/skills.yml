@@ -1,0 +1,181 @@
+version: 1
+page: skills
+title: "Technical Skills | Bishwas Acharya - IT Support, Networking & Cybersecurity"
+canonical: "https://bishwasacharya.com.np/skills.html"
+image: "/assets/social-preview.jpg"
+robots: "index-follow"
+description: "Explore the technical skills of Bishwas Acharya, including Operating Systems (Windows, Linux), Networking (IP addressing), IT Support, Cybersecurity, and Programming (Python, Java, JavaScript)."
+design:
+  color: "var(--text)"
+  background: "var(--bg)"
+  accent: "var(--blue)"
+  surface: "var(--panel)"
+  fontFamily: "Manrope, system-ui, sans-serif"
+  maxWidth: "1160px"
+  borderRadius: "18px"
+nodes:
+  - id: skills-hero
+    type: section
+    props:
+      variant: page-hero
+    children:
+      - id: skills-hero-container
+        type: container
+        props:
+          variant: container
+        children:
+          - id: skills-hero-eyebrow
+            type: text
+            props:
+              text: "Technical Knowledge"
+              variant: eyebrow
+          - id: skills-hero-heading
+            type: heading
+            props:
+              text: "Tools and concepts I am building on."
+              level: 1
+          - id: skills-hero-lead
+            type: text
+            props:
+              text: "A growing set of technical foundations across systems, networks, support, security, and software development."
+              variant: lead
+  - id: skills-groups-section
+    type: section
+    props:
+      variant: section
+    children:
+      - id: skills-groups-container
+        type: container
+        props:
+          variant: container
+        children:
+          - id: skills-groups-grid
+            type: grid
+            props:
+              variant: grid-2
+            style:
+              gridTemplateColumns: "repeat(2, minmax(0, 1fr))"
+            children:
+              - id: skills-operating-systems
+                type: card
+                props:
+                  variant: card
+                children:
+                  - id: skills-os-number
+                    type: text
+                    props:
+                      text: "01 / Operating Systems"
+                      variant: eyebrow
+                  - id: skills-os-list
+                    type: list
+                    props:
+                      items:
+                        - "Windows — basic administration"
+                        - "Linux — command line · permissions"
+                        - "Computer Fundamentals — operations · file management"
+              - id: skills-networking
+                type: card
+                props:
+                  variant: card
+                children:
+                  - id: skills-networking-number
+                    type: text
+                    props:
+                      text: "02 / Networking"
+                      variant: eyebrow
+                  - id: skills-networking-list
+                    type: list
+                    props:
+                      items:
+                        - "IP Addressing — IPv4 · subnets"
+                        - "Network Fundamentals — protocols · communication"
+                        - "Troubleshooting — connectivity · diagnostics"
+              - id: skills-support-security
+                type: card
+                props:
+                  variant: card
+                children:
+                  - id: skills-support-number
+                    type: text
+                    props:
+                      text: "03 / IT Support & Cybersecurity"
+                      variant: eyebrow
+                  - id: skills-support-list
+                    type: list
+                    props:
+                      items:
+                        - "Help Desk Support — ticketing · user assistance"
+                        - "Computer Maintenance — hardware · software"
+                        - "Safe Computing — security basics · best practices"
+                        - "Cybersecurity Fundamentals — introductory concepts"
+              - id: skills-programming
+                type: card
+                props:
+                  variant: card
+                children:
+                  - id: skills-programming-number
+                    type: text
+                    props:
+                      text: "04 / Programming & Web"
+                      variant: eyebrow
+                  - id: skills-programming-list
+                    type: list
+                    props:
+                      items:
+                        - "Python — scripting · automation"
+                        - "Java — object-oriented basics"
+                        - "JavaScript — basic interactivity"
+                        - "HTML & CSS — structure · styling"
+                        - "AI Prompt Engineering — NAVT Certified · ethical AI"
+  - id: skills-cta-section
+    type: section
+    props:
+      variant: section-tight
+    children:
+      - id: skills-cta-container
+        type: container
+        props:
+          variant: container
+        children:
+          - id: skills-cta-card
+            type: card
+            props:
+              variant: card
+            children:
+              - id: skills-cta-eyebrow
+                type: text
+                props:
+                  text: "Next step"
+                  variant: eyebrow
+              - id: skills-cta-heading
+                type: heading
+                props:
+                  text: "Want to see how I learned these skills?"
+                  level: 2
+              - id: skills-cta-description
+                type: text
+                props:
+                  text: "Take a look at my practical learning labs, the projects I am building, and my learning timeline."
+              - id: skills-cta-buttons
+                type: columns
+                props:
+                  columns: 2
+                children:
+                  - id: skills-labs-column
+                    type: column
+                    children:
+                      - id: skills-labs-button
+                        type: button
+                        props:
+                          label: "View Labs ↗"
+                          href: "labs.html"
+                          variant: primary
+                  - id: skills-timeline-column
+                    type: column
+                    children:
+                      - id: skills-timeline-button
+                        type: button
+                        props:
+                          label: "My Timeline"
+                          href: "learning.html"
+                          variant: secondary

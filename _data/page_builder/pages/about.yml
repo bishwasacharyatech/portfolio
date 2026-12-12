@@ -1,0 +1,230 @@
+version: 1
+page: about
+title: "About Bishwas Acharya | BCA Student in Kavrepalanchok, Nepal"
+canonical: "https://bishwasacharya.com.np/about.html"
+image: "/assets/social-preview.jpg"
+robots: "index-follow"
+description: "Learn more about Bishwas Acharya, a BCA student at Kabhre Multiple Campus seeking an IT Support or Cybersecurity internship. Discover his background, career goals, and technical learning journey."
+design:
+  color: "var(--text)"
+  background: "var(--bg)"
+  accent: "var(--blue)"
+  surface: "var(--panel)"
+  fontFamily: "Manrope, system-ui, sans-serif"
+  maxWidth: "1160px"
+  borderRadius: "18px"
+nodes:
+  - id: about-hero
+    type: section
+    props:
+      variant: page-hero
+    children:
+      - id: about-hero-container
+        type: container
+        props:
+          variant: container
+        children:
+          - id: about-hero-eyebrow
+            type: text
+            props:
+              text: "About me"
+              variant: eyebrow
+          - id: about-hero-heading
+            type: heading
+            props:
+              text: "Curious about systems, ready to support."
+              level: 1
+          - id: about-hero-lead
+            type: text
+            props:
+              text: "I am a BCA student from Kavrepalanchok, Nepal, building a practical foundation in IT support, networking, operating systems, and cybersecurity."
+              variant: lead
+  - id: about-biography
+    type: section
+    props:
+      variant: section
+    children:
+      - id: about-biography-container
+        type: container
+        props:
+          variant: container
+        children:
+          - id: about-biography-columns
+            type: columns
+            props:
+              columns: 2
+              variant: split
+            style:
+              gridTemplateColumns: ".8fr 1.2fr"
+            children:
+              - id: about-biography-copy
+                type: column
+                children:
+                  - id: about-biography-eyebrow
+                    type: text
+                    props:
+                      text: "Who I am"
+                      variant: eyebrow
+                  - id: about-biography-heading
+                    type: heading
+                    props:
+                      text: "Learning by doing."
+                      level: 2
+                  - id: about-biography-paragraph-one
+                    type: text
+                    props:
+                      text: "My interest in technology started with a simple question: how do computer systems actually work, and how do we keep them safe? That curiosity led me to pursue a Bachelor of Computer Applications (BCA) at Kabhre Multiple Campus."
+                  - id: about-biography-paragraph-two
+                    type: text
+                    props:
+                      text: "I am currently seeking an entry-level IT Support / Help Desk or Cybersecurity Internship to develop practical experience in troubleshooting, computer maintenance, operating systems, networking, and security. I am building foundational IT and cybersecurity knowledge through academic study and independent learning."
+                  - id: about-biography-paragraph-three
+                    type: text
+                    props:
+                      text: "I am ready to learn, follow instructions, and contribute to a technical team. My long-term goal is to grow into a security-focused IT role while continuing to build my practical skills."
+              - id: about-quick-facts
+                type: column
+                children:
+                  - id: about-quick-facts-card
+                    type: card
+                    props:
+                      variant: card
+                    children:
+                      - id: about-quick-facts-eyebrow
+                        type: text
+                        props:
+                          text: "Quick facts"
+                          variant: eyebrow
+                      - id: about-quick-facts-list
+                        type: list
+                        props:
+                          variant: info-list
+                          items:
+                            - "Name — Bishwas Acharya"
+                            - "Location — Kavrepalanchok, Nepal"
+                            - "Education — BCA at Kabhre Multiple Campus"
+                            - "Career goal — IT Support / Cybersecurity"
+                            - "Learning — Windows · Linux · Networking"
+                            - "Email — bishwasacharya.tech@gmail.com"
+                      - id: about-quick-facts-buttons
+                        type: columns
+                        props:
+                          columns: 2
+                        children:
+                          - id: about-contact-column
+                            type: column
+                            children:
+                              - id: about-contact-button
+                                type: button
+                                props:
+                                  label: "Contact me ↗"
+                                  href: "contact.html"
+                                  variant: primary
+                          - id: about-resume-column
+                            type: column
+                            children:
+                              - id: about-resume-button
+                                type: button
+                                props:
+                                  label: "View Resume"
+                                  href: "resume.html"
+                                  variant: secondary
+  - id: about-process
+    type: section
+    props:
+      variant: section-tight
+    children:
+      - id: about-process-container
+        type: container
+        props:
+          variant: container
+        children:
+          - id: about-process-heading-row
+            type: columns
+            props:
+              columns: 2
+            children:
+              - id: about-process-title
+                type: column
+                children:
+                  - id: about-process-eyebrow
+                    type: text
+                    props:
+                      text: "How I work"
+                      variant: eyebrow
+                  - id: about-process-heading
+                    type: heading
+                    props:
+                      text: "A simple process."
+                      level: 2
+              - id: about-process-description
+                type: column
+                children:
+                  - id: about-process-summary
+                    type: text
+                    props:
+                      text: "Learn the fundamentals, practice in real environments, document the outcome, then repeat."
+          - id: about-process-grid
+            type: grid
+            props:
+              variant: grid-3
+            style:
+              gridTemplateColumns: "repeat(3, minmax(0, 1fr))"
+            children:
+              - id: about-step-learn
+                type: card
+                props:
+                  variant: card
+                children:
+                  - id: about-step-learn-number
+                    type: heading
+                    props:
+                      text: "01"
+                      level: 3
+                  - id: about-step-learn-title
+                    type: heading
+                    props:
+                      text: "Learn"
+                      level: 3
+                  - id: about-step-learn-description
+                    type: text
+                    props:
+                      text: "Study core concepts in operating systems, networking and security before touching tools."
+              - id: about-step-practice
+                type: card
+                props:
+                  variant: card
+                children:
+                  - id: about-step-practice-number
+                    type: heading
+                    props:
+                      text: "02"
+                      level: 3
+                  - id: about-step-practice-title
+                    type: heading
+                    props:
+                      text: "Practice"
+                      level: 3
+                  - id: about-step-practice-description
+                    type: text
+                    props:
+                      text: "Apply what I learn through small labs, projects and safe, ethical testing environments."
+              - id: about-step-document
+                type: card
+                props:
+                  variant: card
+                children:
+                  - id: about-step-document-number
+                    type: heading
+                    props:
+                      text: "03"
+                      level: 3
+                  - id: about-step-document-title
+                    type: heading
+                    props:
+                      text: "Document"
+                      level: 3
+                  - id: about-step-document-description
+                    type: text
+                    props:
+                      text: "Write down what worked, what failed and what I would do differently next time."

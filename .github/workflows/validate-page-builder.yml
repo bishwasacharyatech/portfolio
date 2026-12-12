@@ -5,23 +5,35 @@ on:
     paths:
       - "_data/page_builder/**"
       - "_includes/page-builder.html"
+      - "_includes/*.html"
+      - "_includes/*-page-content.html"
       - "admin/config.yml"
       - "admin/index.html"
       - "admin/visual-builder.js"
+      - "admin/page-document-builder.js"
+      - "VISUAL-EDITOR-ROADMAP.md"
       - "SECURITY-VISUAL-EDITOR.md"
       - "scripts/**"
       - ".github/workflows/validate-page-builder.yml"
+      - ".github/workflows/jekyll-gh-pages.yml"
+      - ".github/workflows/jekyll-build.yml"
   push:
-    branches: [main, feature/visual-editor-phase-2, feature/global-reusable-components]
+    branches: [main, feature/visual-editor-phase-2, feature/global-reusable-components, feature/visual-editor-full-build-roadmap]
     paths:
       - "_data/page_builder/**"
       - "_includes/page-builder.html"
+      - "_includes/*.html"
+      - "_includes/*-page-content.html"
       - "admin/config.yml"
       - "admin/index.html"
       - "admin/visual-builder.js"
+      - "admin/page-document-builder.js"
       - "SECURITY-VISUAL-EDITOR.md"
       - "scripts/**"
+      - "VISUAL-EDITOR-ROADMAP.md"
       - ".github/workflows/validate-page-builder.yml"
+      - ".github/workflows/jekyll-gh-pages.yml"
+      - ".github/workflows/jekyll-build.yml"
 
 permissions:
   contents: read
@@ -32,13 +44,15 @@ concurrency:
 
 jobs:
   validate:
-    runs-on: ubuntu-latest
-    timeout-minutes: 5
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
     steps:
       - name: Check out repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
       - name: Set up Ruby
-        uses: ruby/setup-ruby@v1
+        uses: ruby/setup-ruby@d04e0ade5751d863a3a446549819cebffb0a6973 # v1.349.0
         with:
           ruby-version: "3.3"
       - name: Validate structured page data
@@ -49,13 +63,42 @@ jobs:
         run: ruby scripts/validate-reusable-components.rb
       - name: Test global reusable component validation
         run: ruby scripts/test-reusable-components-validator.rb
+      - name: Validate canonical page documents when present
+        run: |
+          if compgen -G "_data/page_builder/pages/*.yml" > /dev/null; then
+            for file in _data/page_builder/pages/*.yml; do ruby scripts/validate-page-document.rb "$file"; done
+          fi
+      - name: Test canonical page document validator
+        run: ruby scripts/test-page-document-validator.rb
       - name: Validate Decap CMS configuration YAML
         run: |
           ruby -e 'require "yaml"; YAML.safe_load_file("admin/config.yml", aliases: true)'
+      - name: Validate production deployment workflow YAML
+        run: |
+          ruby -e 'require "yaml"; YAML.safe_load_file(".github/workflows/jekyll-gh-pages.yml", aliases: true)'
       - name: Check visual editor JavaScript syntax
         run: node --check admin/visual-builder.js
+      - name: Check nested page editor JavaScript syntax
+        run: node --check admin/page-document-builder.js
+      - name: Test visual editor drag-and-drop rules
+        run: node scripts/test-page-document-editor.js
       - name: Build Jekyll site without deploying
-        uses: actions/jekyll-build-pages@v1
+        uses: actions/jekyll-build-pages@44a6e6beabd48582f863aeeb6cb2151cc1716697 # v1.0.13
         with:
           source: ./
           destination: ./_site
+
+      - name: Install pinned browser-test dependency
+        run: |
+          npm install --no-save --no-package-lock playwright@1.58.2
+          npx playwright install --with-deps chromium
+      - name: Serve built site and run browser smoke tests
+        run: |
+          python3 -m http.server 4173 --directory ./_site >/tmp/page-builder-http.log 2>&1 &
+          echo $! > /tmp/page-builder-http.pid
+          for attempt in $(seq 1 30); do
+            if curl --fail --silent http://127.0.0.1:4173/ >/dev/null; then break; fi
+            sleep 1
+          done
+          curl --fail --silent http://127.0.0.1:4173/ >/dev/null
+          node scripts/test-built-site-browser.cjs

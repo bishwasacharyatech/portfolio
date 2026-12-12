@@ -1,0 +1,297 @@
+{% comment %}Recursive renderer for validated canonical page documents. Only allow-listed node types and CSS properties are rendered.{% endcomment %}
+{% unless include.node.hidden %}
+{% assign node_type = include.node.type %}
+{% assign node_id = include.node.id | escape %}
+{% assign node_style = "" %}
+{% for pair in include.node.style %}
+  {% assign css_key = "" %}
+  {% case pair[0] %}
+    {% when "display" %}{% assign css_key = "display" %}
+    {% when "position" %}{% assign css_key = "position" %}
+    {% when "width" %}{% assign css_key = "width" %}
+    {% when "height" %}{% assign css_key = "height" %}
+    {% when "minWidth" %}{% assign css_key = "min-width" %}
+    {% when "maxWidth" %}{% assign css_key = "max-width" %}
+    {% when "minHeight" %}{% assign css_key = "min-height" %}
+    {% when "maxHeight" %}{% assign css_key = "max-height" %}
+    {% when "margin" %}{% assign css_key = "margin" %}
+    {% when "marginTop" %}{% assign css_key = "margin-top" %}
+    {% when "marginRight" %}{% assign css_key = "margin-right" %}
+    {% when "marginBottom" %}{% assign css_key = "margin-bottom" %}
+    {% when "marginLeft" %}{% assign css_key = "margin-left" %}
+    {% when "padding" %}{% assign css_key = "padding" %}
+    {% when "paddingTop" %}{% assign css_key = "padding-top" %}
+    {% when "paddingRight" %}{% assign css_key = "padding-right" %}
+    {% when "paddingBottom" %}{% assign css_key = "padding-bottom" %}
+    {% when "paddingLeft" %}{% assign css_key = "padding-left" %}
+    {% when "gap" %}{% assign css_key = "gap" %}
+    {% when "rowGap" %}{% assign css_key = "row-gap" %}
+    {% when "columnGap" %}{% assign css_key = "column-gap" %}
+    {% when "gridTemplateColumns" %}{% assign css_key = "grid-template-columns" %}
+    {% when "flexDirection" %}{% assign css_key = "flex-direction" %}
+    {% when "justifyContent" %}{% assign css_key = "justify-content" %}
+    {% when "alignItems" %}{% assign css_key = "align-items" %}
+    {% when "alignSelf" %}{% assign css_key = "align-self" %}
+    {% when "color" %}{% assign css_key = "color" %}
+    {% when "background" %}{% assign css_key = "background" %}
+    {% when "backgroundColor" %}{% assign css_key = "background-color" %}
+    {% when "fontFamily" %}{% assign css_key = "font-family" %}
+    {% when "fontSize" %}{% assign css_key = "font-size" %}
+    {% when "fontWeight" %}{% assign css_key = "font-weight" %}
+    {% when "lineHeight" %}{% assign css_key = "line-height" %}
+    {% when "letterSpacing" %}{% assign css_key = "letter-spacing" %}
+    {% when "textAlign" %}{% assign css_key = "text-align" %}
+    {% when "textTransform" %}{% assign css_key = "text-transform" %}
+    {% when "border" %}{% assign css_key = "border" %}
+    {% when "borderWidth" %}{% assign css_key = "border-width" %}
+    {% when "borderStyle" %}{% assign css_key = "border-style" %}
+    {% when "borderColor" %}{% assign css_key = "border-color" %}
+    {% when "borderRadius" %}{% assign css_key = "border-radius" %}
+    {% when "boxShadow" %}{% assign css_key = "box-shadow" %}
+    {% when "opacity" %}{% assign css_key = "opacity" %}
+    {% when "overflow" %}{% assign css_key = "overflow" %}
+    {% when "objectFit" %}{% assign css_key = "object-fit" %}
+    {% when "transform" %}{% assign css_key = "transform" %}
+    {% when "transition" %}{% assign css_key = "transition" %}
+    {% when "filter" %}{% assign css_key = "filter" %}
+    {% when "textDecoration" %}{% assign css_key = "text-decoration" %}
+    {% when "cursor" %}{% assign css_key = "cursor" %}
+  {% endcase %}
+  {% if css_key != blank %}{% capture node_style %}{{ node_style }}{{ css_key }}:{{ pair[1] | escape }};{% endcapture %}{% endif %}
+{% endfor %}
+{% if include.node.responsive.tablet or include.node.responsive.mobile %}
+<style>
+{% for breakpoint in include.node.responsive %}
+  {% if breakpoint[0] == "tablet" or breakpoint[0] == "mobile" %}
+    {% if breakpoint[0] == "tablet" %}@media (max-width: 992px) {% else %}@media (max-width: 600px) {% endif %}{
+      #{{ node_id }} {
+        {% for pair in breakpoint[1] %}
+          {% assign css_key = "" %}
+          {% case pair[0] %}
+            {% when "display" %}{% assign css_key = "display" %}
+            {% when "position" %}{% assign css_key = "position" %}
+            {% when "width" %}{% assign css_key = "width" %}
+            {% when "height" %}{% assign css_key = "height" %}
+            {% when "minWidth" %}{% assign css_key = "min-width" %}
+            {% when "maxWidth" %}{% assign css_key = "max-width" %}
+            {% when "minHeight" %}{% assign css_key = "min-height" %}
+            {% when "maxHeight" %}{% assign css_key = "max-height" %}
+            {% when "margin" %}{% assign css_key = "margin" %}
+            {% when "marginTop" %}{% assign css_key = "margin-top" %}
+            {% when "marginRight" %}{% assign css_key = "margin-right" %}
+            {% when "marginBottom" %}{% assign css_key = "margin-bottom" %}
+            {% when "marginLeft" %}{% assign css_key = "margin-left" %}
+            {% when "padding" %}{% assign css_key = "padding" %}
+            {% when "paddingTop" %}{% assign css_key = "padding-top" %}
+            {% when "paddingRight" %}{% assign css_key = "padding-right" %}
+            {% when "paddingBottom" %}{% assign css_key = "padding-bottom" %}
+            {% when "paddingLeft" %}{% assign css_key = "padding-left" %}
+            {% when "gap" %}{% assign css_key = "gap" %}
+            {% when "rowGap" %}{% assign css_key = "row-gap" %}
+            {% when "columnGap" %}{% assign css_key = "column-gap" %}
+            {% when "gridTemplateColumns" %}{% assign css_key = "grid-template-columns" %}
+            {% when "flexDirection" %}{% assign css_key = "flex-direction" %}
+            {% when "justifyContent" %}{% assign css_key = "justify-content" %}
+            {% when "alignItems" %}{% assign css_key = "align-items" %}
+            {% when "alignSelf" %}{% assign css_key = "align-self" %}
+            {% when "color" %}{% assign css_key = "color" %}
+            {% when "background" %}{% assign css_key = "background" %}
+            {% when "backgroundColor" %}{% assign css_key = "background-color" %}
+            {% when "fontFamily" %}{% assign css_key = "font-family" %}
+            {% when "fontSize" %}{% assign css_key = "font-size" %}
+            {% when "fontWeight" %}{% assign css_key = "font-weight" %}
+            {% when "lineHeight" %}{% assign css_key = "line-height" %}
+            {% when "letterSpacing" %}{% assign css_key = "letter-spacing" %}
+            {% when "textAlign" %}{% assign css_key = "text-align" %}
+            {% when "textTransform" %}{% assign css_key = "text-transform" %}
+            {% when "border" %}{% assign css_key = "border" %}
+            {% when "borderWidth" %}{% assign css_key = "border-width" %}
+            {% when "borderStyle" %}{% assign css_key = "border-style" %}
+            {% when "borderColor" %}{% assign css_key = "border-color" %}
+            {% when "borderRadius" %}{% assign css_key = "border-radius" %}
+            {% when "boxShadow" %}{% assign css_key = "box-shadow" %}
+            {% when "opacity" %}{% assign css_key = "opacity" %}
+            {% when "overflow" %}{% assign css_key = "overflow" %}
+            {% when "objectFit" %}{% assign css_key = "object-fit" %}
+            {% when "transform" %}{% assign css_key = "transform" %}
+            {% when "transition" %}{% assign css_key = "transition" %}
+            {% when "filter" %}{% assign css_key = "filter" %}
+            {% when "textDecoration" %}{% assign css_key = "text-decoration" %}
+            {% when "cursor" %}{% assign css_key = "cursor" %}
+          {% endcase %}
+          {% if css_key != blank %}{{ css_key }}:{{ pair[1] | escape }};{% endif %}
+        {% endfor %}
+      }
+    }
+  {% endif %}
+{% endfor %}
+</style>
+{% endif %}
+{% assign variant = include.node.props.variant | escape %}
+{% case node_type %}
+  {% when "section" %}
+    <section id="{{ node_id }}" class="pd-node pd-section {{ variant }}" style="{{ node_style }}">{% for child in include.node.children %}{% include page-document-node.html node=child %}{% endfor %}</section>
+  {% when "container" %}
+    <div id="{{ node_id }}" class="pd-node pd-container {{ variant }}" style="{{ node_style }}">{% for child in include.node.children %}{% include page-document-node.html node=child %}{% endfor %}</div>
+  {% when "grid" %}
+    <div id="{{ node_id }}" class="pd-node pd-grid {{ variant }}" style="display:grid;{{ node_style }}">{% for child in include.node.children %}{% include page-document-node.html node=child %}{% endfor %}</div>
+  {% when "columns" %}
+    <div id="{{ node_id }}" class="pd-node pd-columns {{ variant }}" style="display:grid;grid-template-columns:repeat({{ include.node.props.columns | default: 2 | at_least: 1 }},minmax(0,1fr));{{ node_style }}">{% for child in include.node.children %}{% include page-document-node.html node=child %}{% endfor %}</div>
+  {% when "column" %}
+    <div id="{{ node_id }}" class="pd-node pd-column {{ variant }}" style="{{ node_style }}">{% for child in include.node.children %}{% include page-document-node.html node=child %}{% endfor %}</div>
+  {% when "heading" %}
+    {% assign heading_level = include.node.props.level | default: 2 %}
+    {% if heading_level == 1 %}<h1 id="{{ node_id }}" class="pd-node {{ variant }}" style="{{ node_style }}">{{ include.node.props.text | escape }}</h1>
+    {% elsif heading_level == 3 %}<h3 id="{{ node_id }}" class="pd-node {{ variant }}" style="{{ node_style }}">{{ include.node.props.text | escape }}</h3>
+    {% elsif heading_level == 4 %}<h4 id="{{ node_id }}" class="pd-node {{ variant }}" style="{{ node_style }}">{{ include.node.props.text | escape }}</h4>
+    {% elsif heading_level == 5 %}<h5 id="{{ node_id }}" class="pd-node {{ variant }}" style="{{ node_style }}">{{ include.node.props.text | escape }}</h5>
+    {% elsif heading_level == 6 %}<h6 id="{{ node_id }}" class="pd-node {{ variant }}" style="{{ node_style }}">{{ include.node.props.text | escape }}</h6>
+    {% else %}<h2 id="{{ node_id }}" class="pd-node {{ variant }}" style="{{ node_style }}">{{ include.node.props.text | escape }}</h2>{% endif %}
+  {% when "text" %}
+    <p id="{{ node_id }}" class="pd-node {{ variant }}" style="{{ node_style }}">{{ include.node.props.text | escape | newline_to_br }}</p>
+  {% when "image" %}
+    {% if include.node.props.src != blank %}<figure id="{{ node_id }}" class="pd-node pd-image {{ variant }}" style="{{ node_style }}"><img src="{{ include.node.props.src | relative_url }}" alt="{{ include.node.props.alt | escape }}" loading="lazy" style="max-width:100%;height:auto;"><figcaption>{{ include.node.props.caption | escape }}</figcaption></figure>{% endif %}
+  {% when "button" %}
+    <a id="{{ node_id }}" class="pd-node btn btn-{{ include.node.props.variant | default: 'primary' | escape }}" href="{{ include.node.props.href | relative_url }}" {% if include.node.props.target == "_blank" %}target="_blank" rel="noopener noreferrer"{% endif %} style="{{ node_style }}">{{ include.node.props.label | escape }}</a>
+  {% when "spacer" %}
+    <div id="{{ node_id }}" class="pd-node {{ variant }}" aria-hidden="true" style="height:{{ include.node.props.height | default: '24px' | escape }};{{ node_style }}"></div>
+  {% when "divider" %}
+    <hr id="{{ node_id }}" class="pd-node {{ variant }}" style="{{ node_style }}">
+  {% when "list" %}
+    <ul id="{{ node_id }}" class="pd-node {{ variant }}" style="{{ node_style }}">{% for item in include.node.props.items %}<li>{{ item | escape }}</li>{% endfor %}</ul>
+  {% when "collection" %}
+    {% assign collection_limit = include.node.props.limit | default: 6 %}
+    {% assign collection_items = nil %}
+    {% case include.node.props.collection %}
+      {% when "posts" %}{% assign collection_items = site.posts %}
+      {% when "projects" %}{% assign collection_items = site.projects | sort: "order" %}
+      {% when "labs" %}{% assign collection_items = site.labs | sort: "order" %}
+      {% when "certificates" %}
+        {% if include.node.props.featuredOnly %}{% assign collection_items = site.certificates | where: "featured", true | sort: "order" %}
+        {% else %}{% assign collection_items = site.certificates | sort: "order" %}{% endif %}
+    {% endcase %}
+    <div class="pd-collection-wrap">
+      {% if include.node.props.collection == "projects" and include.node.props.showFilters %}
+        {% assign project_categories = site.projects | map: "category" | uniq | compact %}
+        <div class="filters" role="group" aria-label="Filter projects">
+          <button class="filter-btn active" type="button" data-filter="all" aria-pressed="true">All</button>
+          {% for category in project_categories %}
+            <button class="filter-btn" type="button" data-filter="{{ category | escape }}" aria-pressed="false">{{ category | capitalize | escape }}</button>
+          {% endfor %}
+        </div>
+      {% endif %}
+      {% assign collection_class = "pd-collection-grid" %}
+      {% if include.node.props.collection == "labs" %}{% assign collection_class = "labs-list" %}{% endif %}
+      <div id="{{ node_id }}" class="pd-node {{ collection_class }} {{ variant }}" style="{% if include.node.props.collection == 'labs' %}display:block;{% else %}display:grid;{% endif %}{{ node_style }}">
+        {% assign collection_count = 0 %}
+        {% for item in collection_items limit: collection_limit %}
+          {% assign collection_count = collection_count | plus: 1 %}
+          {% if include.node.props.collection == "certificates" %}
+            <article class="certificate-card card reveal">
+              {% if item.thumbnail %}<div class="cert-thumb"><img src="{{ item.thumbnail | relative_url }}" alt="Certificate: {{ item.title | escape }}" loading="lazy"></div>{% else %}<div class="certificate-icon" aria-hidden="true">{{ item.icon | default: "🏅" | escape }}</div>{% endif %}
+              <div class="certificate-info">
+                <span class="card-kicker">{{ item.type | default: "CERTIFICATE" | escape }}</span>
+                <h3>{{ item.title | escape }}</h3>
+                <p>{{ item.issuer | escape | newline_to_br }}</p>
+                {% if item.details %}<div class="certificate-details">{% for detail in item.details %}<span>{{ detail | escape }}</span>{% endfor %}</div>{% endif %}
+                <div class="certificate-actions">
+                  {% if item.file %}<a class="btn btn-primary" href="{{ item.file | relative_url }}" target="_blank" rel="noopener noreferrer">View Certificate ↗</a>{% endif %}
+                  {% if item.verify_url %}
+                    {% assign verify_scheme = item.verify_url | slice: 0, 8 %}
+                    {% if verify_scheme == "https://" %}<a class="btn btn-secondary" href="{{ item.verify_url | escape }}" target="_blank" rel="noopener noreferrer">{{ item.verify_label | default: "Verify Online ↗" | escape }}</a>{% endif %}
+                  {% endif %}
+                </div>
+              </div>
+            </article>
+          {% elsif include.node.props.collection == "projects" %}
+            <article class="card project-card reveal" data-category="{{ item.category | default: 'web' | escape }}">
+              <div class="card-kicker">{{ item.kicker | escape }}</div>
+              <h3>{{ item.title | escape }}</h3>
+              <p>{{ item.description | escape }}</p>
+              <div class="tag-row">{% for tag in item.tags %}<span class="tag">{{ tag | escape }}</span>{% endfor %}</div>
+              <div class="project-bottom">
+                <span class="project-status">{{ item.status | escape }}</span>
+                {% if item.link_url %}
+                  {% assign project_link_prefix = item.link_url | slice: 0, 8 %}
+                  {% assign project_link_first = item.link_url | slice: 0, 1 %}
+                  {% if project_link_prefix == "https://" or project_link_first == "/" %}
+                    <a class="btn btn-secondary btn-small" href="{{ item.link_url | escape }}" {% if project_link_prefix == "https://" %}target="_blank" rel="noopener noreferrer"{% endif %}>{{ item.link_label | default: "View project ↗" | escape }}</a>
+                  {% endif %}
+                {% endif %}
+              </div>
+            </article>
+          {% elsif include.node.props.collection == "labs" %}
+            <article class="lab-item">
+              <div class="lab-number">{{ forloop.index | prepend: "0" }}</div>
+              <div class="lab-content">
+                <h3>{{ item.title | escape }}</h3>
+                <p>{{ item.description | escape }}</p>
+                <div class="tag-row">{% for tool in item.tools %}<span class="tag">{{ tool | escape }}</span>{% endfor %}</div>
+              </div>
+              <span class="lab-status">{{ item.status | escape }}</span>
+            </article>
+          {% else %}
+            <article class="pd-card card">
+              {% if item.category %}<div class="card-kicker">{{ item.category | escape }}</div>{% endif %}
+              <h3><a href="{{ item.url | relative_url }}">{{ item.title | escape }}</a></h3>
+              {% if include.node.props.showDescription != false %}<p>{{ item.description | default: item.excerpt | strip_html | truncate: 180 | escape }}</p>{% endif %}
+              {% if include.node.props.showDate and item.date %}<span class="project-status">{{ item.date | date: "%b %d, %Y" }}{% if item.read_time %} · {{ item.read_time | escape }}{% endif %}</span>{% endif %}
+              {% if include.node.props.showTags and item.tags %}
+                <div class="tag-row">{% for tag in item.tags limit: 5 %}<span class="tag">{{ tag | escape }}</span>{% endfor %}</div>
+              {% elsif include.node.props.showTags and item.tools %}
+                <div class="tag-row">{% for tag in item.tools limit: 5 %}<span class="tag">{{ tag | escape }}</span>{% endfor %}</div>
+              {% endif %}
+              {% if include.node.props.showStatus and item.status %}<span class="project-status">{{ item.status | escape }}</span>{% endif %}
+            </article>
+          {% endif %}
+        {% endfor %}
+        {% if collection_count == 0 %}<p class="note">{{ include.node.props.emptyMessage | default: "No items have been published yet." | escape }}</p>{% endif %}
+      </div>
+    </div>
+  {% when "card" %}
+    <article id="{{ node_id }}" class="pd-node pd-card card {{ variant }}" style="{{ node_style }}">{% for child in include.node.children %}{% include page-document-node.html node=child %}{% endfor %}</article>
+  {% when "contact_details" %}
+    {% assign contact_data = site.data.cms_pages.contact %}
+    <section id="{{ node_id }}" class="pd-node contact-panel card {{ variant }}" style="{{ node_style }}">
+      <p class="eyebrow">{{ contact_data.direct_contact.eyebrow | escape }}</p>
+      <h2>{{ contact_data.direct_contact.title | escape }}</h2>
+      <div class="contact-methods">
+        {% for item in contact_data.direct_contact.items %}
+          <div class="contact-method">
+            <span class="contact-method-icon" aria-hidden="true">{{ item.icon | escape }}</span>
+            <div><span class="contact-method-label">{{ item.label | escape }}</span>
+              {% if item.label == "Email" %}<a href="mailto:{{ item.value | escape }}">{{ item.value | escape }}</a>
+              {% elsif item.label == "Phone" %}<a href="tel:{{ item.value | remove: ' ' | remove: '-' | escape }}">{{ item.value | escape }}</a>
+              {% elsif item.label == "GitHub" %}<a href="https://{{ item.value | remove_first: 'https://' | escape }}" target="_blank" rel="noopener noreferrer">{{ item.value | escape }}</a>
+              {% elsif item.label == "LinkedIn" %}<a href="https://{{ item.value | remove_first: 'https://' | escape }}" target="_blank" rel="noopener noreferrer">{{ item.value | escape }}</a>
+              {% else %}<span>{{ item.value | escape }}</span>{% endif %}
+            </div>
+          </div>
+        {% endfor %}
+      </div>
+      <p class="note">{{ contact_data.direct_contact.note | escape }}</p>
+    </section>
+  {% when "contact_form" %}
+    {% assign contact_form_data = site.data.cms_pages.contact.message_form %}
+    <section id="{{ node_id }}" class="pd-node contact-form-panel card {{ variant }}" style="{{ node_style }}">
+      <p class="eyebrow">{{ contact_form_data.eyebrow | escape }}</p>
+      <h2>{{ contact_form_data.title | escape }}</h2>
+      <form data-contact-form>
+        <label for="{{ node_id }}-name">{{ contact_form_data.name_label | escape }}</label>
+        <input id="{{ node_id }}-name" type="text" name="name" autocomplete="name" required>
+        <label for="{{ node_id }}-email">{{ contact_form_data.email_label | escape }}</label>
+        <input id="{{ node_id }}-email" type="email" name="email" autocomplete="email" required>
+        <label for="{{ node_id }}-message">{{ contact_form_data.message_label | escape }}</label>
+        <textarea id="{{ node_id }}-message" name="message" placeholder="{{ contact_form_data.message_placeholder | escape }}" required></textarea>
+        <button class="btn btn-primary" type="submit">{{ contact_form_data.button_label | escape }}</button>
+      </form>
+      <p class="note">{{ contact_form_data.note | escape }}</p>
+    </section>
+  {% when "resume_content" %}
+    <div id="{{ node_id }}" class="pd-node resume-document-content {{ variant }}" style="{{ node_style }}">{% include resume-document-body.html %}</div>
+  {% when "component" %}
+    {% assign component_key = include.node.props.component_id | slugify %}
+    {% assign shared_component = site.data.page_builder.components[component_key] %}
+    {% if shared_component %}<section id="{{ node_id }}" class="pd-node pd-component {{ variant }}" style="{{ node_style }}">{% if shared_component.eyebrow %}<p class="eyebrow">{{ shared_component.eyebrow | escape }}</p>{% endif %}{% if shared_component.title %}<h2>{{ shared_component.title | escape }}</h2>{% endif %}{% if shared_component.description %}<p>{{ shared_component.description | escape }}</p>{% endif %}{% if shared_component.body %}<p>{{ shared_component.body | escape | newline_to_br }}</p>{% endif %}{% if shared_component.button_label and shared_component.button_url %}<a class="btn btn-primary" href="{{ shared_component.button_url | relative_url }}">{{ shared_component.button_label | escape }}</a>{% endif %}</section>{% endif %}
+{% endcase %}
+{% endunless %}

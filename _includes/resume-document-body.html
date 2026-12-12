@@ -1,0 +1,105 @@
+<section class="section">
+    <div class="container">
+      <div class="resume-container reveal">
+        <div class="resume-header">
+          <h1>{{ site.data.cms_pages.resume.profile.name | escape }}</h1>
+          <h2>{{ site.data.cms_pages.resume.profile.headline | escape }}</h2>
+          <div class="resume-contact">
+            {% for item in site.data.cms_pages.resume.profile.contacts %}
+              {% if item.url %}
+                {% assign resume_url_prefix = item.url | slice: 0, 8 %}
+                {% assign resume_url_mail = item.url | slice: 0, 7 %}
+                {% assign resume_url_tel = item.url | slice: 0, 4 %}
+                {% assign resume_url_first = item.url | slice: 0, 1 %}
+                {% if resume_url_prefix == "https://" or resume_url_mail == "mailto:" or resume_url_tel == "tel:" or resume_url_first == "/" %}
+                  <a href="{{ item.url | escape }}" {% if resume_url_prefix == "https://" %}target="_blank" rel="noopener noreferrer"{% endif %}>{{ item.value | escape }}</a>
+                {% else %}
+                  <span>{{ item.value | escape }}</span>
+                {% endif %}
+              {% else %}
+                <span>{{ item.value | escape }}</span>
+              {% endif %}
+            {% endfor %}
+          </div>
+        </div>
+
+        <div class="resume-section">
+          <h3>{{ site.data.cms_pages.resume.objective.heading | escape }}</h3>
+          <p style="color: var(--muted); font-size: 0.9rem;">{{ site.data.cms_pages.resume.objective.description | escape }}</p>
+        </div>
+
+        <div class="resume-section">
+          <h3>{{ site.data.cms_pages.resume.education.heading | escape }}</h3>
+          {% for item in site.data.cms_pages.resume.education.items %}
+            <div class="resume-item">
+              <h4>{{ item.title | escape }}</h4>
+              <span class="sub">{{ item.institution | escape }} · {{ item.period | escape }}</span>
+            </div>
+          {% endfor %}
+        </div>
+
+        <div class="resume-section">
+          <h3>{{ site.data.cms_pages.resume.technical_knowledge.heading | escape }}</h3>
+          <ul class="resume-list">
+            {% for item in site.data.cms_pages.resume.technical_knowledge.items %}
+              <li><strong>{{ item.category | escape }}:</strong> {{ item.description | escape }}</li>
+            {% endfor %}
+          </ul>
+        </div>
+
+        <div class="resume-section">
+          <h3>{{ site.data.cms_pages.resume.training.heading | escape }}</h3>
+          {% for item in site.data.cms_pages.resume.training.items %}
+            <div class="resume-item" style="margin-bottom: 24px;">
+              <h4>{{ item.title | escape }}</h4>
+              <span class="sub">{{ item.provider | escape }} · {{ item.period | escape }} | {{ item.duration | escape }}</span>
+              <ul class="resume-list">
+                {% for point in item.points %}
+                  <li>{{ point | escape }}</li>
+                {% endfor %}
+                {% if item.verification_url %}
+                  {% assign verification_prefix = item.verification_url | slice: 0, 8 %}
+                  {% if verification_prefix == "https://" %}
+                    <li>Verification: <a href="{{ item.verification_url | escape }}" target="_blank" rel="noopener noreferrer" style="color: var(--blue); text-decoration: underline;">{{ item.verification_url | remove: 'https://' | escape }}</a></li>
+                  {% endif %}
+                {% endif %}
+              </ul>
+            </div>
+          {% endfor %}
+        </div>
+
+        <div class="resume-section">
+          <h3>{{ site.data.cms_pages.resume.practical_learning.heading | escape }}</h3>
+          <ul class="resume-list">
+            {% for item in site.data.cms_pages.resume.practical_learning.items %}
+              <li>{{ item | escape }}</li>
+            {% endfor %}
+          </ul>
+        </div>
+
+        <div class="resume-section">
+          <h3>{{ site.data.cms_pages.resume.strengths.heading | escape }}</h3>
+          <p style="color: var(--muted); font-size: 0.9rem;">
+            {% for item in site.data.cms_pages.resume.strengths.items %}
+              {{ item | escape }}{% unless forloop.last %} · {% endunless %}
+            {% endfor %}
+          </p>
+        </div>
+
+        <div class="resume-section">
+          <h3>{{ site.data.cms_pages.resume.career_interests.heading | escape }}</h3>
+          <p style="color: var(--muted); font-size: 0.9rem;">
+            {% for item in site.data.cms_pages.resume.career_interests.items %}
+              {{ item | escape }}{% unless forloop.last %} · {% endunless %}
+            {% endfor %}
+          </p>
+        </div>
+
+        <div style="text-align: center; margin-top: 40px;">
+          <a href="{{ site.data.cms_pages.resume.download.file | relative_url }}" class="btn btn-primary" target="_blank" rel="noopener noreferrer">
+            {{ site.data.cms_pages.resume.download.label | escape }}
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>

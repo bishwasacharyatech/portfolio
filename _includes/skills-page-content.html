@@ -1,3 +1,7 @@
+{% assign skills_document = site.data.page_builder.pages.skills %}
+{% if skills_document.nodes %}
+  {% include page-document.html document=skills_document %}
+{% else %}
 ﻿<main id="main">
   <section class="page-hero">
     <div class="container">
@@ -40,3 +44,5 @@
     </div>
   </section>
 </main>
+
+{% endif %}

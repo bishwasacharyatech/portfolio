@@ -1,0 +1,73 @@
+version: 1
+page: contact
+title: "Contact | Bishwas Acharya - IT Support & Cybersecurity"
+description: "Contact Bishwas Acharya about IT Support, Help Desk, cybersecurity internships, technical collaboration, or learning opportunities."
+canonical: "https://bishwasacharya.com.np/contact.html"
+image: "/assets/social-preview.jpg"
+robots: "index-follow"
+design:
+  color: "var(--text)"
+  background: "var(--bg)"
+  accent: "var(--blue)"
+  surface: "var(--panel)"
+  fontFamily: "Manrope, system-ui, sans-serif"
+  maxWidth: "1160px"
+  borderRadius: "18px"
+nodes:
+  - id: contact-hero
+    type: section
+    props:
+      variant: page-hero
+    children:
+      - id: contact-hero-container
+        type: container
+        props:
+          variant: container
+        children:
+          - id: contact-hero-eyebrow
+            type: text
+            props:
+              text: "Get in touch"
+              variant: eyebrow
+          - id: contact-hero-heading
+            type: heading
+            props:
+              text: "Let's start a conversation."
+              level: 1
+          - id: contact-hero-description
+            type: text
+            props:
+              text: "Have an opportunity, question, or idea? Send me a message."
+              variant: lead
+  - id: contact-content-section
+    type: section
+    props:
+      variant: section
+    children:
+      - id: contact-content-container
+        type: container
+        props:
+          variant: container
+        children:
+          - id: contact-content-columns
+            type: columns
+            props:
+              columns: 2
+              variant: split
+            style:
+              gridTemplateColumns: "0.9fr 1.1fr"
+              gap: "28px"
+            responsive:
+              mobile:
+                gridTemplateColumns: "1fr"
+            children:
+              - id: contact-details-column
+                type: column
+                children:
+                  - id: contact-details-block
+                    type: contact_details
+              - id: contact-form-column
+                type: column
+                children:
+                  - id: contact-form-block
+                    type: contact_form
