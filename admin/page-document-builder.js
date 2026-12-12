@@ -116,7 +116,11 @@
         else if(n.type==='divider')tag='hr';
         else if(n.type==='list')tag='ul';
         else if(n.type==='card')tag='article';
-        var el=doc.createElement(tag);el.id=n.id;el.className='pd-node pde-unsaved-node';
+        var el=doc.createElement(tag);el.id=n.id;el.className='pd-node pde-unsaved-node '+(n.props&&n.props.variant||'');
+        if(n.type==='section')el.classList.add('pd-section');
+        if(n.type==='container')el.classList.add('pd-container');
+        if(n.type==='grid'||n.type==='columns'){el.classList.add('pd-grid');el.style.display='grid';if(n.type==='columns')el.style.gridTemplateColumns='repeat('+(n.props.columns||2)+',minmax(0,1fr))';}
+        if(n.type==='card')el.classList.add('pd-card','card');
         if(n.type==='image'){var img=doc.createElement('img');img.style.maxWidth='100%';img.style.height='auto';el.appendChild(img);var cap=doc.createElement('figcaption');el.appendChild(cap);}
         return el;
       }
