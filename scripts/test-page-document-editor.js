@@ -50,6 +50,7 @@ function render(nodes, onChange) {
 }
 function findNodeElement(tree, predicate) {
   if (!tree || typeof tree !== 'object') return null;
+  if (typeof tree.type === 'function') return findNodeElement(tree.type(tree.props), predicate);
   if (predicate(tree)) return tree;
   for (const child of tree.children || []) {
     if (Array.isArray(child)) {
