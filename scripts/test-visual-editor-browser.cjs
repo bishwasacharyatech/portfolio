@@ -7,7 +7,11 @@ const { chromium } = require("playwright");
   const pageErrors = [];
 
   // Keep the smoke test isolated from external CMS and authentication services.
-  await page.route(/^https?:\\/\\/(?!127\\.0\\.0\\.1)/, (route) => route.abort());
+  await page.route("**/*", (route) => {
+    const url = new URL(route.request().url());
+    if (url.hostname !== "127.0.0.1") return route.abort();
+    return route.continue();
+  });
   page.on("pageerror", (error) => pageErrors.push(error.message));
 
   try {
