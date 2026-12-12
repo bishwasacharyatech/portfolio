@@ -14,6 +14,7 @@
     if (value && typeof value.toJS === 'function') return value.toJS();
     return value || [];
   }
+
   function saveValue(value, onChange) {
     onChange(Immutable && Immutable.fromJS ? Immutable.fromJS(value) : value);
   }
@@ -66,6 +67,7 @@
 
   function defaults(type) {
     var base = { type: type, enabled: true, style: {} };
+
     if (type === 'hero') return Object.assign(base,{ greeting:"Hi, I'm",name:'Your name',tagline:'Your headline',description:'Write a short introduction.' });
     if (type === 'feature_cards') return Object.assign(base,{title:'What I do',items:[{title:'First feature',description:'Describe it.'}]});
     if (type === 'certificate_list') return Object.assign(base,{title:'Certificates'});
@@ -77,11 +79,13 @@
     if (type === 'testimonials') return Object.assign(base,{title:'What people say',items:[{quote:'Add a testimonial.',name:'Name',role:'Role'}]});
     if (type === 'faq') return Object.assign(base,{title:'Frequently asked questions',items:[{question:'Your question?',answer:'Your answer.'}]});
     if (type === 'logo_grid') return Object.assign(base,{title:'Tools and technologies',items:[{name:'Linux',detail:'Operating system',icon:'⌘'}]});
+
     return Object.assign(base,{title:'Gallery',items:[{image:'',alt:'',caption:''}]});
   }
 
   function injectStyles() {
     if (document.getElementById('visual-builder-styles')) return;
+
     var css = [
       '.vbe{display:grid;grid-template-columns:220px minmax(320px,1fr) 290px;min-height:760px;background:#0b1020;color:#e5e7eb;border:1px solid #263653;border-radius:14px;overflow:hidden;font:13px/1.5 Inter,system-ui,sans-serif}',
       '.vbe *{box-sizing:border-box}.vbe button,.vbe input,.vbe textarea,.vbe select{font:inherit}.vbe button{cursor:pointer}',
@@ -103,10 +107,13 @@
       '@media(max-width:1050px){.vbe{grid-template-columns:190px minmax(260px,1fr)}.vbe-inspector{grid-column:1/-1;border-left:0;border-top:1px solid #263653}}',
       '@media(max-width:650px){.vbe{display:block}.vbe-side,.vbe-inspector{border:0;border-bottom:1px solid #263653}.vbe-section-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.vbe-canvas-items{grid-template-columns:repeat(2,minmax(0,1fr))}.vbe-frame{min-height:450px}}'
     ].join('');
-    var style = document.createElement('style'); style.id = 'visual-builder-styles'; style.textContent = css; document.head.appendChild(style);
-  }
 
-  function VisualBuilderControl(props) {
+    var style = document.createElement('style');
+    style.id = 'visual-builder-styles';
+    style.textContent = css;
+    document.head.appendChild(style);
+  }
+    function VisualBuilderControl(props) {
     injectStyles();
     var sections = plain(props.value);
     if (!Array.isArray(sections)) sections = [];
@@ -127,6 +134,7 @@
       setRedoStack([]);
       saveValue(next, props.onChange);
     }
+
     function undo() {
       if (!undoStack.length) return;
       if (historyTimer.current) { clearTimeout(historyTimer.current); historyTimer.current = null; }
@@ -136,6 +144,7 @@
       setSelectedItem(null);
       saveValue(previous, props.onChange);
     }
+
     function redo() {
       if (!redoStack.length) return;
       if (historyTimer.current) { clearTimeout(historyTimer.current); historyTimer.current = null; }
@@ -145,26 +154,33 @@
       setSelectedItem(null);
       saveValue(next, props.onChange);
     }
+
     function patch(index, key, value) {
-      var next = sections.map(function (s,i) { return i === index ? Object.assign({},s,(function(){var o={};o[key]=value;return o;})()) : s; });
+      var next = sections.map(function (s,i) {
+        return i === index ? Object.assign({},s,(function(){var o={};o[key]=value;return o;})()) : s;
+      });
       commit(next);
     }
+
     function responsiveStyleKey(key) {
       var responsiveKeys = ['width','maxWidth','minHeight','padding','margin','fontSize','lineHeight','letterSpacing'];
       return view !== 'desktop' && responsiveKeys.indexOf(key) !== -1
         ? view + key.charAt(0).toUpperCase() + key.slice(1)
         : key;
     }
+
     function styleValue(key) {
       var style = active && active.style || {};
       var responsiveKey = responsiveStyleKey(key);
       return style[responsiveKey] !== undefined && style[responsiveKey] !== '' ? style[responsiveKey] : (style[key] || '');
     }
+
     function patchStyle(key,value) {
       if (!active) return;
       var targetKey = responsiveStyleKey(key);
       patch(selected,'style',Object.assign({},active.style || {},(function(){var o={};o[targetKey]=value;return o;})()));
     }
+
     function previewStyle(section) {
       var result = Object.assign({}, section.style || {});
       var keys = ['width','maxWidth','minHeight','padding','margin','fontSize','lineHeight','letterSpacing'];
@@ -180,38 +196,118 @@
       });
       return result;
     }
-    function add(type) { var next=sections.concat([defaults(type)]); commit(next); setSelected(next.length-1); setSelectedItem(null); }
-    function remove(index) { var next=sections.filter(function(_,i){return i!==index;});commit(next);setSelected(Math.max(0,Math.min(index,next.length-1)));setSelectedItem(null); }
-    function move(from,to) { if(to<0||to>=sections.length)return;var next=sections.slice();var item=next.splice(from,1)[0];next.splice(to,0,item);commit(next);setSelected(to);setSelectedItem(null); }
-    function duplicate(index) { var next=sections.slice();next.splice(index+1,0,JSON.parse(JSON.stringify(sections[index])));commit(next);setSelected(index+1);setSelectedItem(null); }
-    function itemPatch(index,itemIndex,key,value) { var items=(sections[index].items||[]).map(function(it,i){return i===itemIndex?Object.assign({},it,(function(){var o={};o[key]=value;return o;})()):it;});patch(index,'items',items); }
-    function itemAdd(index) { var type=sections[index].type;var schema=itemFields[type]||[];var item={};schema.forEach(function(f){item[f[0]]='';});var next=(sections[index].items||[]).concat([item]);patch(index,'items',next);setSelectedItem(next.length-1); }
-    function itemRemove(index,itemIndex) { patch(index,'items',(sections[index].items||[]).filter(function(_,i){return i!==itemIndex;}));setSelectedItem(null); }
-    function itemMove(index,from,to) { var items=(sections[index].items||[]).slice();if(to<0||to>=items.length)return;var item=items.splice(from,1)[0];items.splice(to,0,item);patch(index,'items',items);setSelectedItem(to); }
-    function itemDuplicate(index,itemIndex) { var items=(sections[index].items||[]).slice();items.splice(itemIndex+1,0,JSON.parse(JSON.stringify(items[itemIndex])));patch(index,'items',items);setSelectedItem(itemIndex+1); }
+
+    function add(type) {
+      var next=sections.concat([defaults(type)]);
+      commit(next);
+      setSelected(next.length-1);
+      setSelectedItem(null);
+    }
+
+    function remove(index) {
+      var next=sections.filter(function(_,i){return i!==index;});
+      commit(next);
+      setSelected(Math.max(0,Math.min(index,next.length-1)));
+      setSelectedItem(null);
+    }
+
+    function move(from,to) {
+      if(to<0||to>=sections.length)return;
+      var next=sections.slice();
+      var item=next.splice(from,1)[0];
+      next.splice(to,0,item);
+      commit(next);
+      setSelected(to);
+      setSelectedItem(null);
+    }
+
+    function duplicate(index) {
+      var next=sections.slice();
+      next.splice(index+1,0,JSON.parse(JSON.stringify(sections[index])));
+      commit(next);
+      setSelected(index+1);
+      setSelectedItem(null);
+    }
+
+    function itemPatch(index,itemIndex,key,value) {
+      var items=(sections[index].items||[]).map(function(it,i){
+        return i===itemIndex?Object.assign({},it,(function(){var o={};o[key]=value;return o;})()):it;
+      });
+      patch(index,'items',items);
+    }
+
+    function itemAdd(index) {
+      var type=sections[index].type;
+      var schema=itemFields[type]||[];
+      var item={};
+      schema.forEach(function(f){item[f[0]]='';});
+      var next=(sections[index].items||[]).concat([item]);
+      patch(index,'items',next);
+      setSelectedItem(next.length-1);
+    }
+
+    function itemRemove(index,itemIndex) {
+      patch(index,'items',(sections[index].items||[]).filter(function(_,i){return i!==itemIndex;}));
+      setSelectedItem(null);
+    }
+
+    function itemMove(index,from,to) {
+      var items=(sections[index].items||[]).slice();
+      if(to<0||to>=items.length)return;
+      var item=items.splice(from,1)[0];
+      items.splice(to,0,item);
+      patch(index,'items',items);
+      setSelectedItem(to);
+    }
+
+    function itemDuplicate(index,itemIndex) {
+      var items=(sections[index].items||[]).slice();
+      items.splice(itemIndex+1,0,JSON.parse(JSON.stringify(items[itemIndex])));
+      patch(index,'items',items);
+      setSelectedItem(itemIndex+1);
+    }
 
     function fieldControl(field, value, onValue) {
       var key=field[0], label=field[1], kind=field[2]||'text';
       var inputProps={value:value==null?'':value,onChange:function(e){onValue(e.target.value);}};
-      var control=kind==='textarea'?h('textarea',inputProps):h('input',Object.assign({type:kind==='url'?'url':kind==='image'?'text':'text',placeholder:kind==='image'?'Image path, e.g. /assets/photo.jpg':''},inputProps));
+      var control=kind==='textarea'
+        ? h('textarea',inputProps)
+        : h('input',Object.assign({
+            type:kind==='url'?'url':kind==='image'?'text':'text',
+            placeholder:kind==='image'?'Image path, e.g. /assets/photo.jpg':''
+          },inputProps));
       return h('label',{className:'vbe-field',key:key},h('span',null,label),control);
     }
 
     function renderItems(section,index) {
-      var schema=itemFields[section.type];if(!schema)return null;
+      var schema=itemFields[section.type];
+      if(!schema)return null;
       var items=section.items||[];
+
       return h('div',null,
         h('div',{className:'vbe-label'},'CONTENT ITEMS'),
         items.map(function(item,itemIndex){
           return h('div',{className:'vbe-item-edit',key:itemIndex},
             h('div',{style:{display:'flex',justifyContent:'space-between',alignItems:'center'}},
               h('strong',null,'Item '+(itemIndex+1)),
-              h('button',{type:'button',className:'vbe-action vbe-danger',onClick:function(){itemRemove(index,itemIndex);}},'Remove')
+              h('button',{
+                type:'button',
+                className:'vbe-action vbe-danger',
+                onClick:function(){itemRemove(index,itemIndex);}
+              },'Remove')
             ),
-            schema.map(function(field){return fieldControl(field,item[field[0]],function(v){itemPatch(index,itemIndex,field[0],v);});})
+            schema.map(function(field){
+              return fieldControl(field,item[field[0]],function(v){
+                itemPatch(index,itemIndex,field[0],v);
+              });
+            })
           );
         }),
-        h('button',{type:'button',className:'vbe-action',onClick:function(){itemAdd(index);}},'+ Add item')
+        h('button',{
+          type:'button',
+          className:'vbe-action',
+          onClick:function(){itemAdd(index);}
+        },'+ Add item')
       );
     }
 
@@ -219,16 +315,38 @@
       var title=section.title||section.name||section.greeting||section.tagline||section.eyebrow||section.type.replace(/_/g,' ');
       var description=section.description||section.tagline||section.caption||section.body||'';
       var items=section.items||[];
-      var itemNodes=items.slice(0,6).map(function(item,i){return h('div',{className:'vbe-canvas-item'+(selected===index && selectedItem===i?' selected':''),key:i,draggable:true,
-        onDragStart:function(e){e.stopPropagation();setItemDragIndex(i);},
-        onDragOver:function(e){e.preventDefault();e.stopPropagation();},
-        onDrop:function(e){e.preventDefault();e.stopPropagation();if(itemDragIndex!==null)itemMove(index,itemDragIndex,i);setItemDragIndex(null);},
-        onClick:function(e){e.stopPropagation();setSelected(index);setSelectedItem(i);}},
-        h('b',null,item.title||item.value||item.label||item.name||item.question||item.period||item.icon||'Item'),
-        h('span',null,item.description||item.detail||item.answer||item.role||item.caption||item.quote||''),
-        h('small',null,'Select item to edit')
-      );});
-      return h('section',{key:index,className:'vbe-canvas-section'+(selected===index?' selected':'')+(section.enabled===false?' disabled':''),onClick:function(){setSelected(index);setSelectedItem(null);},style:previewStyle(section)},
+
+      var itemNodes=items.slice(0,6).map(function(item,i){
+        return h('div',{
+          className:'vbe-canvas-item'+(selected===index && selectedItem===i?' selected':''),
+          key:i,
+          draggable:true,
+          onDragStart:function(e){e.stopPropagation();setItemDragIndex(i);},
+          onDragOver:function(e){e.preventDefault();e.stopPropagation();},
+          onDrop:function(e){
+            e.preventDefault();
+            e.stopPropagation();
+            if(itemDragIndex!==null)itemMove(index,itemDragIndex,i);
+            setItemDragIndex(null);
+          },
+          onClick:function(e){
+            e.stopPropagation();
+            setSelected(index);
+            setSelectedItem(i);
+          }
+        },
+          h('b',null,item.title||item.value||item.label||item.name||item.question||item.period||item.icon||'Item'),
+          h('span',null,item.description||item.detail||item.answer||item.role||item.caption||item.quote||''),
+          h('small',null,'Select item to edit')
+        );
+      });
+
+      return h('section',{
+        key:index,
+        className:'vbe-canvas-section'+(selected===index?' selected':'')+(section.enabled===false?' disabled':''),
+        onClick:function(){setSelected(index);setSelectedItem(null);},
+        style:previewStyle(section)
+      },
         h('div',{className:'vbe-canvas-tag'},(index+1)+' · '+section.type.replace(/_/g,' ')+(section.enabled===false?' · hidden':'')),
         h('h3',null,title),
         description?h('p',null,String(description).slice(0,220)):null,
@@ -236,23 +354,50 @@
         itemNodes.length?h('div',{className:'vbe-canvas-items'},itemNodes):null
       );
     }
-
-    var selectedFields=active?(fields[active.type]||[]):[];
+        var selectedFields=active?(fields[active.type]||[]):[];
     var width=view==='mobile'?'375px':view==='tablet'?'768px':'100%';
-    var typeButtons=sectionTypes.map(function(t){return h('button',{type:'button',className:'vbe-add',key:t[0],onClick:function(){add(t[0]);}},'+ '+t[1]);});
+    var typeButtons=sectionTypes.map(function(t){
+      return h('button',{
+        type:'button',
+        className:'vbe-add',
+        key:t[0],
+        onClick:function(){add(t[0]);}
+      },'+ '+t[1]);
+    });
+
     return h('div',{className:'vbe'},
       h('aside',{className:'vbe-side'},
         h('div',{className:'vbe-label'},'PAGE STRUCTURE'),
         h('div',{className:'vbe-section-list'},
           sections.map(function(section,index){
-            return h('div',{className:'vbe-section-row'+(selected===index?' active':''),key:index,draggable:true,
+            return h('div',{
+              className:'vbe-section-row'+(selected===index?' active':''),
+              key:index,
+              draggable:true,
               onDragStart:function(){setDragIndex(index);},
               onDragOver:function(e){e.preventDefault();},
-              onDrop:function(e){e.preventDefault();if(dragIndex!==null)move(dragIndex,index);setDragIndex(null);}},
-              h('button',{type:'button',className:'vbe-pick',onClick:function(){setSelected(index);setSelectedItem(null);}},(index+1)+'. '+(section.type||'section').replace(/_/g,' ')),
+              onDrop:function(e){
+                e.preventDefault();
+                if(dragIndex!==null)move(dragIndex,index);
+                setDragIndex(null);
+              }
+            },
+              h('button',{
+                type:'button',
+                className:'vbe-pick',
+                onClick:function(){setSelected(index);setSelectedItem(null);}
+              },(index+1)+'. '+(section.type||'section').replace(/_/g,' ')),
               h('div',{className:'vbe-row-actions'},
-                h('button',{type:'button',title:'Move up',onClick:function(){move(index,index-1);}},'↑'),
-                h('button',{type:'button',title:'Move down',onClick:function(){move(index,index+1);}},'↓')
+                h('button',{
+                  type:'button',
+                  title:'Move up',
+                  onClick:function(){move(index,index-1);}
+                },'↑'),
+                h('button',{
+                  type:'button',
+                  title:'Move down',
+                  onClick:function(){move(index,index+1);}
+                },'↓')
               )
             );
           })
@@ -260,71 +405,241 @@
         h('div',{style:{marginTop:18},className:'vbe-label'},'ADD SECTION'),
         typeButtons
       ),
+
       h('main',{className:'vbe-main'},
         h('div',{className:'vbe-toolbar'},
           h('strong',null,'Page layout preview'),
           h('div',{style:{display:'flex',gap:5,flexWrap:'wrap'}},
-            h('button',{type:'button',disabled:!undoStack.length,onClick:undo,title:'Undo last change'},'↶ Undo'),
-            h('button',{type:'button',disabled:!redoStack.length,onClick:redo,title:'Redo change'},'↷ Redo'),
-            ['desktop','tablet','mobile'].map(function(v){return h('button',{type:'button',key:v,className:view===v?'active':'',onClick:function(){setView(v);}},v[0].toUpperCase()+v.slice(1));})
+            h('button',{
+              type:'button',
+              disabled:!undoStack.length,
+              onClick:undo,
+              title:'Undo last change'
+            },'↶ Undo'),
+            h('button',{
+              type:'button',
+              disabled:!redoStack.length,
+              onClick:redo,
+              title:'Redo change'
+            },'↷ Redo'),
+            ['desktop','tablet','mobile'].map(function(v){
+              return h('button',{
+                type:'button',
+                key:v,
+                className:view===v?'active':'',
+                onClick:function(){setView(v);}
+              },v[0].toUpperCase()+v.slice(1));
+            })
           )
         ),
+
         h('div',{className:'vbe-frame',style:{width:width}},
           h('header',{className:'vbe-canvas-head'},
             h('small',null,'Simplified editor preview'),
             h('h2',null,'Bishwas Acharya'),
             h('p',null,'Select a section or card to edit it. This is a structural preview, not an exact live-site render.')
           ),
-          sections.length?sections.map(renderPreview):h('div',{className:'vbe-empty',style:{margin:16},},'Your page is empty. Add a section from the left panel.')
+          sections.length
+            ? sections.map(renderPreview)
+            : h('div',{className:'vbe-empty',style:{margin:16}},'Your page is empty. Add a section from the left panel.')
         )
       ),
+
       h('aside',{className:'vbe-inspector'},
         h('div',{className:'vbe-label'},'PROPERTIES'),
-        active?h(React.Fragment,null,
-          selectedItem!==null && itemFields[active.type] && active.items && active.items[selectedItem]
-            ? h(React.Fragment,null,
-                h('h3',null,'Edit '+(active.type||'section').replace(/_/g,' ')+' item '+(selectedItem+1)),
-                itemFields[active.type].map(function(field){return fieldControl(field,active.items[selectedItem][field[0]],function(v){itemPatch(selected,selectedItem,field[0],v);});}),
-                h('div',{style:{display:'flex',gap:6,flexWrap:'wrap',marginTop:14}},
-                  h('button',{type:'button',className:'vbe-action',disabled:selectedItem===0,onClick:function(){itemMove(selected,selectedItem,selectedItem-1);}},'Move up'),
-                  h('button',{type:'button',className:'vbe-action',disabled:selectedItem===active.items.length-1,onClick:function(){itemMove(selected,selectedItem,selectedItem+1);}},'Move down'),
-                  h('button',{type:'button',className:'vbe-action',onClick:function(){itemDuplicate(selected,selectedItem);}},'Duplicate item'),
-                  h('button',{type:'button',className:'vbe-action vbe-danger',onClick:function(){itemRemove(selected,selectedItem);}},'Delete item')
-                ),
-                h('button',{type:'button',className:'vbe-action',style:{marginTop:12},onClick:function(){setSelectedItem(null);}},'Back to section settings')
-              )
-            : h(React.Fragment,null,
-                h('h3',null,(active.type||'Section').replace(/_/g,' ').replace(/\\b\\w/g,function(c){return c.toUpperCase();})),
-                h('label',{className:'vbe-check'},h('input',{type:'checkbox',checked:active.enabled!==false,onChange:function(e){patch(selected,'enabled',e.target.checked);}}),'Show this section'),
-                selectedFields.map(function(field){return fieldControl(field,active[field[0]],function(v){patch(selected,field[0],v);});}),
-                renderItems(active,selected),
-                h('div',{className:'vbe-label',style:{marginTop:20}},'SECTION DESIGN'),
-                fieldControl(['background','Background color','text'],(active.style||{}).background,function(v){patchStyle('background',v);}),
-                fieldControl(['color','Text color','text'],(active.style||{}).color,function(v){patchStyle('color',v);}),
-                h('label',{className:'vbe-field'},h('span',null,'Text alignment'),h('select',{value:(active.style||{}).textAlign||'left',onChange:function(e){patchStyle('textAlign',e.target.value);}},['left','center','right'].map(function(v){return h('option',{key:v,value:v},v);}))),
-                h('label',{className:'vbe-field'},h('span',null,'Corner radius'),h('select',{value:(active.style||{}).borderRadius||'12px',onChange:function(e){patchStyle('borderRadius',e.target.value);}},['0px','8px','12px','20px','28px'].map(function(v){return h('option',{key:v,value:v},v);}))),
-                h('div',{className:'vbe-label',style:{marginTop:18}},'ADVANCED LAYOUT · '+view.toUpperCase()),
-                fieldControl(['width','Width (e.g. 100%)','text'],styleValue('width'),function(v){patchStyle('width',v);}),
-                fieldControl(['maxWidth','Maximum width (e.g. 1200px)','text'],styleValue('maxWidth'),function(v){patchStyle('maxWidth',v);}),
-                fieldControl(['minHeight','Minimum height (e.g. 320px)','text'],styleValue('minHeight'),function(v){patchStyle('minHeight',v);}),
-                fieldControl(['padding','Padding (e.g. 24px 5%)','text'],styleValue('padding'),function(v){patchStyle('padding',v);}),
-                fieldControl(['margin','Margin (e.g. 0 auto 32px)','text'],styleValue('margin'),function(v){patchStyle('margin',v);}),
-                h('label',{className:'vbe-field'},h('span',null,'Position'),h('select',{value:(active.style||{}).position||'static',onChange:function(e){patchStyle('position',e.target.value);}},['static','relative','absolute','sticky'].map(function(v){return h('option',{key:v,value:v},v);}))),
-                fieldControl(['top','Top offset','text'],(active.style||{}).top,function(v){patchStyle('top',v);}),
-                fieldControl(['zIndex','Stack order (-1 to 10)','text'],(active.style||{}).zIndex,function(v){patchStyle('zIndex',v);}),
-                h('div',{className:'vbe-label',style:{marginTop:18}},'TYPOGRAPHY & EFFECTS'),
-                fieldControl(['fontSize','Font size (e.g. 18px)','text'],styleValue('fontSize'),function(v){patchStyle('fontSize',v);}),
-                fieldControl(['fontWeight','Font weight (400–900)','text'],(active.style||{}).fontWeight,function(v){patchStyle('fontWeight',v);}),
-                fieldControl(['lineHeight','Line height (e.g. 1.6)','text'],styleValue('lineHeight'),function(v){patchStyle('lineHeight',v);}),
-                fieldControl(['letterSpacing','Letter spacing (e.g. 0.02em)','text'],styleValue('letterSpacing'),function(v){patchStyle('letterSpacing',v);}),
-                fieldControl(['boxShadow','Box shadow (e.g. 0 8px 24px #0002)','text'],(active.style||{}).boxShadow,function(v){patchStyle('boxShadow',v);}),
-                fieldControl(['opacity','Opacity (0–1)','text'],(active.style||{}).opacity,function(v){patchStyle('opacity',v);}),
-                h('div',{style:{display:'flex',gap:6,flexWrap:'wrap',marginTop:14}},
-                  h('button',{type:'button',className:'vbe-action',onClick:function(){duplicate(selected);}},'Duplicate'),
-                  h('button',{type:'button',className:'vbe-action vbe-danger',onClick:function(){remove(selected);}},'Delete')
-                )
-              )
-):h('div',{className:'vbe-empty'},'Select a section to edit its content and design.')
+
+        active
+          ? h(React.Fragment,null,
+              selectedItem!==null && itemFields[active.type] && active.items && active.items[selectedItem]
+                ? h(React.Fragment,null,
+                    h('h3',null,'Edit '+(active.type||'section').replace(/_/g,' ')+' item '+(selectedItem+1)),
+
+                    itemFields[active.type].map(function(field){
+                      return fieldControl(field,active.items[selectedItem][field[0]],function(v){
+                        itemPatch(selected,selectedItem,field[0],v);
+                      });
+                    }),
+
+                    h('div',{style:{display:'flex',gap:6,flexWrap:'wrap',marginTop:14}},
+                      h('button',{
+                        type:'button',
+                        className:'vbe-action',
+                        disabled:selectedItem===0,
+                        onClick:function(){itemMove(selected,selectedItem,selectedItem-1);}
+                      },'Move up'),
+
+                      h('button',{
+                        type:'button',
+                        className:'vbe-action',
+                        disabled:selectedItem===active.items.length-1,
+                        onClick:function(){itemMove(selected,selectedItem,selectedItem+1);}
+                      },'Move down'),
+
+                      h('button',{
+                        type:'button',
+                        className:'vbe-action',
+                        onClick:function(){itemDuplicate(selected,selectedItem);}
+                      },'Duplicate item'),
+
+                      h('button',{
+                        type:'button',
+                        className:'vbe-action vbe-danger',
+                        onClick:function(){itemRemove(selected,selectedItem);}
+                      },'Delete item')
+                    ),
+
+                    h('button',{
+                      type:'button',
+                      className:'vbe-action',
+                      style:{marginTop:12},
+                      onClick:function(){setSelectedItem(null);}
+                    },'Back to section settings')
+                  )
+
+                : h(React.Fragment,null,
+                    h('h3',null,(active.type||'Section').replace(/_/g,' ').replace(/\\b\\w/g,function(c){
+                      return c.toUpperCase();
+                    })),
+
+                    h('label',{className:'vbe-check'},
+                      h('input',{
+                        type:'checkbox',
+                        checked:active.enabled!==false,
+                        onChange:function(e){patch(selected,'enabled',e.target.checked);}
+                      }),
+                      'Show this section'
+                    ),
+
+                    selectedFields.map(function(field){
+                      return fieldControl(field,active[field[0]],function(v){
+                        patch(selected,field[0],v);
+                      });
+                    }),
+
+                    renderItems(active,selected),
+
+                    h('div',{className:'vbe-label',style:{marginTop:20}},'SECTION DESIGN'),
+
+                    fieldControl(
+                      ['background','Background color','text'],
+                      (active.style||{}).background,
+                      function(v){patchStyle('background',v);}
+                    ),
+
+                    fieldControl(
+                      ['color','Text color','text'],
+                      (active.style||{}).color,
+                      function(v){patchStyle('color',v);}
+                    ),
+
+                    h('label',{className:'vbe-field'},
+                      h('span',null,'Text alignment'),
+                      h('select',{
+                        value:(active.style||{}).textAlign||'left',
+                        onChange:function(e){patchStyle('textAlign',e.target.value);}
+                      },
+                        ['left','center','right'].map(function(v){
+                          return h('option',{key:v,value:v},v);
+                        })
+                      )
+                    ),
+
+                    h('label',{className:'vbe-field'},
+                      h('span',null,'Corner radius'),
+                      h('select',{
+                        value:(active.style||{}).borderRadius||'12px',
+                        onChange:function(e){patchStyle('borderRadius',e.target.value);}
+                      },
+                        ['0px','8px','12px','20px','28px'].map(function(v){
+                          return h('option',{key:v,value:v},v);
+                        })
+                      )
+                    ),
+
+                    h('div',{className:'vbe-label',style:{marginTop:18}},'ADVANCED LAYOUT · '+view.toUpperCase()),
+
+                    fieldControl(['width','Width (e.g. 100%)','text'],styleValue('width'),function(v){
+                      patchStyle('width',v);
+                    }),
+
+                    fieldControl(['maxWidth','Maximum width (e.g. 1200px)','text'],styleValue('maxWidth'),function(v){
+                      patchStyle('maxWidth',v);
+                    }),
+
+                    fieldControl(['minHeight','Minimum height (e.g. 320px)','text'],styleValue('minHeight'),function(v){
+                      patchStyle('minHeight',v);
+                    }),
+
+                    fieldControl(['padding','Padding (e.g. 24px 5%)','text'],styleValue('padding'),function(v){
+                      patchStyle('padding',v);
+                    }),
+
+                    fieldControl(['margin','Margin (e.g. 0 auto 32px)','text'],styleValue('margin'),function(v){
+                      patchStyle('margin',v);
+                    }),
+
+                    h('label',{className:'vbe-field'},
+                      h('span',null,'Position'),
+                      h('select',{
+                        value:(active.style||{}).position||'static',
+                        onChange:function(e){patchStyle('position',e.target.value);}
+                      },
+                        ['static','relative','absolute','sticky'].map(function(v){
+                          return h('option',{key:v,value:v},v);
+                        })
+                      )
+                    ),
+
+                    fieldControl(['top','Top offset','text'],(active.style||{}).top,function(v){
+                      patchStyle('top',v);
+                    }),
+
+                    fieldControl(['zIndex','Stack order (-1 to 10)','text'],(active.style||{}).zIndex,function(v){
+                      patchStyle('zIndex',v);
+                    }),
+
+                    h('div',{className:'vbe-label',style:{marginTop:18}},'TYPOGRAPHY & EFFECTS'),
+
+                    fieldControl(['fontSize','Font size (e.g. 18px)','text'],styleValue('fontSize'),function(v){
+                      patchStyle('fontSize',v);
+                    }),
+
+                    fieldControl(['fontWeight','Font weight (400–900)','text'],(active.style||{}).fontWeight,function(v){
+                      patchStyle('fontWeight',v);
+                    }),
+
+                    fieldControl(['lineHeight','Line height (e.g. 1.6)','text'],styleValue('lineHeight'),function(v){
+                      patchStyle('lineHeight',v);
+                    }),
+
+                    fieldControl(['letterSpacing','Letter spacing (e.g. 0.02em)','text'],styleValue('letterSpacing'),function(v){
+                      patchStyle('letterSpacing',v);
+                    }),
+
+                    fieldControl(['boxShadow','Box shadow (e.g. 0 8px 24px #0002)','text'],(active.style||{}).boxShadow,function(v){
+                      patchStyle('boxShadow',v);
+                    }),
+
+                    fieldControl(['opacity','Opacity (0–1)','text'],(active.style||{}).opacity,function(v){
+                      patchStyle('opacity',v);
+                    }),
+
+                    h('div',{style:{display:'flex',gap:6,flexWrap:'wrap',marginTop:14}},
+                      h('button',{
+                        type:'button',
+                        className:'vbe-action',
+                        onClick:function(){duplicate(selected);}
+                      },'Duplicate'),
+
+                      h('button',{
+                        type:'button',
+                        className:'vbe-action vbe-danger',
+                        onClick:function(){remove(selected);}
+                      },'Delete')
+                    )
+                  )
+            )
+          : h('div',{className:'vbe-empty'},'Select a section to edit its content and design.')
       )
     );
   }
@@ -332,21 +647,38 @@
   function VisualDesignControl(props) {
     injectStyles();
     var data=plain(props.value)||{};
-    function update(key,value){var next=Object.assign({},data);next[key]=value;saveValue(next,props.onChange);}
+
+    function update(key,value) {
+      var next=Object.assign({},data);
+      next[key]=value;
+      saveValue(next,props.onChange);
+    }
+
     var designFields=[
-      ['accent','Accent color','#60a5fa'],['surface','Card / surface color','#111a2d'],
-      ['pageBackground','Page background','#0b1020'],['text','Main text color','#e5e7eb'],
-      ['muted','Muted text color','#94a3b8'],['radius','Card corner radius','16px'],
+      ['accent','Accent color','#60a5fa'],
+      ['surface','Card / surface color','#111a2d'],
+      ['pageBackground','Page background','#0b1020'],
+      ['text','Main text color','#e5e7eb'],
+      ['muted','Muted text color','#94a3b8'],
+      ['radius','Card corner radius','16px'],
       ['sectionSpacing','Section spacing','72px']
     ];
+
     return h('div',{className:'vbe',style:{display:'block',minHeight:0,padding:18}},
       h('div',{className:'vbe-label'},'GLOBAL DESIGN TOKENS'),
       h('p',{className:'vbe-muted'},'These values are shared by the page builder. Leave a value unchanged to keep the current site theme.'),
+
       h('div',{style:{display:'grid',gridTemplateColumns:'repeat(auto-fit,minmax(190px,1fr))',gap:12}},
-        designFields.map(function(f){return h('label',{className:'vbe-field',key:f[0]},
-          h('span',null,f[1]),
-          h('input',{type:f[0]==='radius'||f[0]==='sectionSpacing'?'text':'color',value:data[f[0]]||f[2],onChange:function(e){update(f[0],e.target.value);}})
-        );})
+        designFields.map(function(f){
+          return h('label',{className:'vbe-field',key:f[0]},
+            h('span',null,f[1]),
+            h('input',{
+              type:f[0]==='radius'||f[0]==='sectionSpacing'?'text':'color',
+              value:data[f[0]]||f[2],
+              onChange:function(e){update(f[0],e.target.value);}
+            })
+          );
+        })
       )
     );
   }
