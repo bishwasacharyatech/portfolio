@@ -117,6 +117,18 @@
     function pathFromHash(){var m=(window.location.hash||'').match(/entries\/([^/?#]+)/);var slug=m&&m[1];var found=pathOptions.filter(function(p){return p[1].toLowerCase()===String(slug||'').toLowerCase()||p[0].replace(/^\//,'').replace('.html','')===slug;})[0];return found?found[0]:'/';}
     var ps=useState(pathFromHash()),previewPath=ps[0],setPreviewPath=ps[1];
     var iframeRef=useRef(null),[previewError,setPreviewError]=useState('');
+    // Decap can replace a field value when switching entries or restoring a draft.
+    // Keep the widget state aligned without overwriting in-progress local edits.
+    useEffect(function(){
+      var incoming=plain(props.value);
+      if(!Array.isArray(incoming))incoming=[];
+      if(JSON.stringify(incoming)!==JSON.stringify(nodes)){
+        setNodes(incoming);
+        if(selected&&!findNode(incoming,selected))setSelected(incoming[0]&&incoming[0].id||null);
+        setHistory([]);
+        setRedoStack([]);
+      }
+    },[props.value]);
     var active=findNode(nodes,selected);
     function applyLivePreview(){
       var frame=iframeRef.current,doc;
