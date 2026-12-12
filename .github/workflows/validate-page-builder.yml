@@ -17,7 +17,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: validate-page-builder-\${{ github.ref }}
+  group: validate-page-builder-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
