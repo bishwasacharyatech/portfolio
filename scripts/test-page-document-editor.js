@@ -36,7 +36,8 @@ const document = {
 const window = {
   React,
   CMS: { registerWidget(name, label, component) { registeredBuilder = component; } },
-  Immutable: null
+  Immutable: null,
+  location: { hash: '' }
 };
 vm.runInNewContext(source, { window, document, CMS: window.CMS, URL, Math, JSON, Object, Array, String, Number, Boolean });
 
