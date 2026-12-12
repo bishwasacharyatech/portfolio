@@ -8,6 +8,8 @@ description: "Technical Articles and learning notes by Bishwas Acharya."
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="{{ site.data.page_builder.pages.blog.description | default: site.data.cms_pages.blog.description | escape }}">
+<meta name="robots" content="{{ site.data.page_builder.pages.blog.robots | default: 'index-follow' | replace: '-', ', ' | escape }}">
+<link rel="canonical" href="{{ site.data.page_builder.pages.blog.canonical | default: 'https://bishwasacharya.com.np/blog.html' | escape }}">
 <meta name="theme-color" content="#0d1117" id="theme-color-meta">
 <title>{{ site.data.page_builder.pages.blog.title | default: site.data.cms_pages.blog.title | escape }}</title>
 
