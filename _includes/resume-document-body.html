@@ -7,7 +7,15 @@
           <div class="resume-contact">
             {% for item in site.data.cms_pages.resume.profile.contacts %}
               {% if item.url %}
-                <a href="{{ item.url | escape }}" {% if item.url contains 'http' %}target="_blank" rel="noopener noreferrer"{% endif %}>{{ item.value | escape }}</a>
+                {% assign resume_url_prefix = item.url | slice: 0, 8 %}
+                {% assign resume_url_mail = item.url | slice: 0, 7 %}
+                {% assign resume_url_tel = item.url | slice: 0, 4 %}
+                {% assign resume_url_first = item.url | slice: 0, 1 %}
+                {% if resume_url_prefix == "https://" or resume_url_mail == "mailto:" or resume_url_tel == "tel:" or resume_url_first == "/" %}
+                  <a href="{{ item.url | escape }}" {% if resume_url_prefix == "https://" %}target="_blank" rel="noopener noreferrer"{% endif %}>{{ item.value | escape }}</a>
+                {% else %}
+                  <span>{{ item.value | escape }}</span>
+                {% endif %}
               {% else %}
                 <span>{{ item.value | escape }}</span>
               {% endif %}
@@ -50,7 +58,10 @@
                   <li>{{ point | escape }}</li>
                 {% endfor %}
                 {% if item.verification_url %}
-                  <li>Verification: <a href="{{ item.verification_url | escape }}" target="_blank" rel="noopener noreferrer" style="color: var(--blue); text-decoration: underline;">{{ item.verification_url | remove: 'https://' | escape }}</a></li>
+                  {% assign verification_prefix = item.verification_url | slice: 0, 8 %}
+                  {% if verification_prefix == "https://" %}
+                    <li>Verification: <a href="{{ item.verification_url | escape }}" target="_blank" rel="noopener noreferrer" style="color: var(--blue); text-decoration: underline;">{{ item.verification_url | remove: 'https://' | escape }}</a></li>
+                  {% endif %}
                 {% endif %}
               </ul>
             </div>
