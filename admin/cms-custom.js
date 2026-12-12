@@ -163,3 +163,94 @@
 
   window.CMS.registerPreviewTemplate('home', PageBuilderPreview);
 })();
+
+
+// Draft preview for the remaining Website Pages entries.
+// These pages have different YAML schemas, so render their actual draft fields
+// as page-specific content blocks instead of forcing them into the homepage schema.
+(function () {
+  if (!window.CMS || !window.h || !window.createClass) return;
+  var h = window.h;
+  var createClass = window.createClass;
+  var css = [
+    '.vbe-site-preview{padding:18px;background:#0b1020;color:#e5e7eb;min-height:100%;font-family:Inter,system-ui,sans-serif}',
+    '.vbe-site-preview-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px}',
+    '.vbe-site-preview-head strong{font-size:11px;letter-spacing:1.3px;color:#93c5fd}',
+    '.vbe-site-preview-page{max-width:1100px;margin:0 auto;background:#f8fafc;color:#172033;min-height:65vh;border-radius:12px;overflow:hidden;box-shadow:0 12px 35px #0005}',
+    '.vbe-site-preview-hero{padding:38px 7%;background:#111827;color:#f8fafc}',
+    '.vbe-site-preview-hero small,.vbe-site-preview-kicker{color:#60a5fa;text-transform:uppercase;letter-spacing:1.2px;font-size:10px;font-weight:800}',
+    '.vbe-site-preview-hero h1{font-size:clamp(25px,4vw,42px);margin:10px 0}',
+    '.vbe-site-preview-hero p{color:#cbd5e1;max-width:760px;line-height:1.6}',
+    '.vbe-site-preview-section{padding:24px 7%;border-bottom:1px solid #e2e8f0}',
+    '.vbe-site-preview-section h2{font-size:21px;margin:5px 0 12px}',
+    '.vbe-site-preview-section p{line-height:1.6;color:#475569;white-space:pre-wrap}',
+    '.vbe-site-preview-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin-top:12px}',
+    '.vbe-site-preview-item{padding:13px;border:1px solid #dbe3ef;border-radius:9px;background:white}',
+    '.vbe-site-preview-item b{display:block;margin-bottom:5px}.vbe-site-preview-item span{font-size:12px;color:#64748b;white-space:pre-wrap}',
+    '.vbe-site-preview-empty{padding:30px;color:#64748b;text-align:center}',
+    '@media(max-width:650px){.vbe-site-preview{padding:8px}.vbe-site-preview-hero,.vbe-site-preview-section{padding:22px 18px}}'
+  ].join('');
+  window.CMS.registerPreviewStyle(css, { raw: true });
+
+  function toPlain(value) {
+    if (value && typeof value.toJS === 'function') return value.toJS();
+    return value;
+  }
+  function text(value) {
+    if (value == null || typeof value === 'boolean') return '';
+    if (Array.isArray(value)) return value.map(text).filter(Boolean).join(' · ');
+    if (typeof value === 'object') return '';
+    return String(value);
+  }
+  function titleCase(value) {
+    return String(value || '').replace(/_/g, ' ').replace(/\b\w/g, function (c) { return c.toUpperCase(); });
+  }
+  function itemCard(item, index) {
+    if (item == null) return null;
+    if (typeof item !== 'object') return h('div', { className: 'vbe-site-preview-item', key: index }, h('span', null, text(item)));
+    var entries = Object.keys(item).filter(function (key) { return text(item[key]) !== ''; });
+    var heading = item.title || item.name || item.label || item.question || item.category || item.period || item.number || ('Item ' + (index + 1));
+    var body = entries.filter(function (key) { return key !== 'title' && key !== 'name' && key !== 'label' && key !== 'question' && key !== 'category' && key !== 'period' && key !== 'number'; })
+      .map(function (key) { return titleCase(key) + ': ' + text(item[key]); }).join(' · ');
+    return h('div', { className: 'vbe-site-preview-item', key: index },
+      h('b', null, text(heading)),
+      body ? h('span', null, body) : null);
+  }
+  function PageDraftPreview(props) {
+    var data = toPlain(props.entry && props.entry.get('data')) || {};
+    var pageName = (props.entry && props.entry.get('slug')) || 'Website page';
+    var hero = data.hero || {};
+    var heroTitle = [hero.title || hero.greeting, hero.highlight || hero.name, hero.tagline].filter(Boolean).join(' ');
+    var heroDescription = hero.lead || hero.description || '';
+    var blocks = Object.keys(data).filter(function (key) {
+      return key !== 'title' && key !== 'description' && key !== 'hero' && data[key] != null;
+    });
+    return h('div', { className: 'vbe-site-preview' },
+      h('div', { className: 'vbe-site-preview-head' },
+        h('strong', null, 'WEBSITE PAGE · LIVE DRAFT CONTENT'),
+        h('span', { style: { color: '#94a3b8', fontSize: '11px' } }, titleCase(pageName))),
+      h('div', { className: 'vbe-site-preview-page' },
+        h('header', { className: 'vbe-site-preview-hero' },
+          h('small', null, text(hero.eyebrow) || titleCase(pageName)),
+          h('h1', null, heroTitle || text(data.title) || titleCase(pageName)),
+          heroDescription ? h('p', null, text(heroDescription)) : null),
+        blocks.length ? blocks.map(function (key) {
+          var value = data[key];
+          var object = value && typeof value === 'object' && !Array.isArray(value);
+          var heading = object ? (value.title || value.heading || value.eyebrow || titleCase(key)) : titleCase(key);
+          var description = object ? (value.description || value.lead || value.note || '') : '';
+          var list = Array.isArray(value) ? value : object ? (value.items || value.steps || value.paragraphs || value.groups || []) : [];
+          var scalarLines = object ? Object.keys(value).filter(function (field) {
+            return !['title','heading','eyebrow','description','lead','note','items','steps','paragraphs','groups','buttons','button'].includes(field) && text(value[field]);
+          }).map(function (field) { return titleCase(field) + ': ' + text(value[field]); }) : [];
+          return h('section', { className: 'vbe-site-preview-section', key: key },
+            h('div', { className: 'vbe-site-preview-kicker' }, titleCase(key)),
+            h('h2', null, text(heading)),
+            description ? h('p', null, text(description)) : null,
+            scalarLines.length ? h('p', null, scalarLines.join(' · ')) : null,
+            list.length ? h('div', { className: 'vbe-site-preview-grid' }, list.map(itemCard)) : null,
+            !list.length && !scalarLines.length && !description && !object ? h('p', null, text(value)) : null);
+        }) : h('div', { className: 'vbe-site-preview-empty' }, 'Add page content in the editor to see it here.'))));
+  }
+  window.CMS.registerPreviewTemplate('site_pages', PageDraftPreview);
+})();
