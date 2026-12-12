@@ -4,11 +4,11 @@
 
 ### Implemented
 - Canonical version-1 nested page-document schema and strict Ruby validator with node/depth limits, unique IDs, allowlisted node/property types, safe URLs/CSS, variants, SEO metadata, and constrained layout dimensions.
-- Recursive Jekyll renderer for sections, containers, grids, columns, cards, headings, text, images, buttons, spacers, dividers, lists, shared components, and dynamic posts/projects/labs collection blocks.
+- Recursive Jekyll renderer for sections, containers, grids, columns, cards, headings, text, images, buttons, spacers, dividers, lists, shared components, and dynamic posts/projects/labs/certificates collection blocks.
 - Responsive per-node tablet/mobile overrides, hidden nodes, global design tokens, and SEO title/description/canonical/social-image/robots metadata.
 - Decap CMS collection for multiple page documents.
 - Custom visual editor widget with navigator, selectable canvas, inspector, block library, drag/drop nesting/reordering, duplicate/delete, undo/redo, hide/lock, style variants, spacing/effects controls, collection settings, and viewport switching.
-- About, Skills, Learning, and Blog pages migrated to canonical documents; Blog content continues to pull live posts from the Jekyll collection.
+- About, Skills, Learning, Blog, and Certifications pages migrated to canonical documents; Blog posts and certificate entries continue to pull from their Jekyll collections.
 - Latest validated CI run passes schema/security tests, CMS YAML, JavaScript syntax checks, and Jekyll build.
 
 ### Remaining
