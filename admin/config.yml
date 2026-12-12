@@ -865,6 +865,11 @@ collections:
         fields:
           - { label: "Text Color", name: "color", widget: "string", required: false }
           - { label: "Page Background", name: "background", widget: "string", required: false }
+          - { label: "Accent Color", name: "accent", widget: "string", required: false }
+          - { label: "Card Surface", name: "surface", widget: "string", required: false }
+          - { label: "Font Family", name: "fontFamily", widget: "string", required: false }
+          - { label: "Content Max Width", name: "maxWidth", widget: "string", required: false }
+          - { label: "Card Radius", name: "borderRadius", widget: "string", required: false }
       - label: "Visual Page Canvas"
         name: "nodes"
         widget: "page_document_builder"
