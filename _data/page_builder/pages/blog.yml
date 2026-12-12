@@ -60,6 +60,11 @@ nodes:
               showStatus: false
             style:
               gridTemplateColumns: "repeat(2, minmax(0, 1fr))"
+            responsive:
+              tablet:
+                gridTemplateColumns: "repeat(2, minmax(0, 1fr))"
+              mobile:
+                gridTemplateColumns: "1fr"
   - id: blog-cta-section
     type: section
     props:
