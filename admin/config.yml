@@ -810,3 +810,126 @@ collections:
               - { label: "Message Placeholder", name: "message_placeholder", widget: "string" }
               - { label: "Submit Button Text", name: "button_label", widget: "string" }
               - { label: "Form Note", name: "note", widget: "text" }
+
+  # 6. VISUAL PAGE BUILDER
+  # Sections can be added, removed and reordered in the Decap editor.
+  - name: "page_builder"
+    label: "Page Builder"
+    description: "Build the homepage from reusable sections. Add sections, choose their type and reorder them."
+    files:
+      - label: "Home Page Layout"
+        name: "home"
+        file: "_data/page_builder/home.yml"
+        fields:
+          - label: "Page Sections"
+            name: "sections"
+            widget: "list"
+            summary: "{{fields.type}}"
+            types:
+              - label: "Hero"
+                name: "hero"
+                widget: "object"
+                fields:
+                  - { label: "Enabled", name: "enabled", widget: "boolean", default: true, required: false }
+                  - { label: "Small Heading", name: "eyebrow", widget: "string", required: false }
+                  - { label: "Greeting", name: "greeting", widget: "string" }
+                  - { label: "Name", name: "name", widget: "string" }
+                  - { label: "Tagline", name: "tagline", widget: "string" }
+                  - { label: "Introduction", name: "description", widget: "text" }
+                  - { label: "Primary Button Text", name: "primary_label", widget: "string", required: false }
+                  - { label: "Primary Button URL", name: "primary_url", widget: "string", required: false }
+                  - { label: "Secondary Button Text", name: "secondary_label", widget: "string", required: false }
+                  - { label: "Secondary Button URL", name: "secondary_url", widget: "string", required: false }
+                  - { label: "Availability", name: "status", widget: "string", required: false }
+                  - { label: "Location", name: "location", widget: "string", required: false }
+                  - { label: "Education", name: "education", widget: "string", required: false }
+                  - { label: "Profile Photo", name: "photo", widget: "image", required: false }
+                  - { label: "Photo Alt Text", name: "photo_alt", widget: "string", required: false }
+                  - { label: "Photo Caption", name: "photo_caption", widget: "string", required: false }
+
+              - label: "Feature Cards"
+                name: "feature_cards"
+                widget: "object"
+                fields:
+                  - { label: "Enabled", name: "enabled", widget: "boolean", default: true, required: false }
+                  - { label: "Small Heading", name: "eyebrow", widget: "string", required: false }
+                  - { label: "Heading", name: "title", widget: "string" }
+                  - { label: "Highlighted Heading", name: "highlight", widget: "string", required: false }
+                  - { label: "Description", name: "description", widget: "text", required: false }
+                  - label: "Cards"
+                    name: "items"
+                    widget: "list"
+                    fields:
+                      - { label: "Icon", name: "icon", widget: "string", required: false }
+                      - { label: "Small Heading", name: "kicker", widget: "string", required: false }
+                      - { label: "Card Title", name: "title", widget: "string" }
+                      - { label: "Description", name: "description", widget: "text" }
+
+              - label: "Certificate List"
+                name: "certificate_list"
+                widget: "object"
+                fields:
+                  - { label: "Enabled", name: "enabled", widget: "boolean", default: true, required: false }
+                  - { label: "Small Heading", name: "eyebrow", widget: "string", required: false }
+                  - { label: "Heading", name: "title", widget: "string" }
+                  - { label: "Highlighted Heading", name: "highlight", widget: "string", required: false }
+                  - { label: "Button Text", name: "button_label", widget: "string", required: false }
+                  - { label: "Button URL", name: "button_url", widget: "string", required: false }
+
+              - label: "Call to Action"
+                name: "cta"
+                widget: "object"
+                fields:
+                  - { label: "Enabled", name: "enabled", widget: "boolean", default: true, required: false }
+                  - { label: "Small Heading", name: "eyebrow", widget: "string", required: false }
+                  - { label: "Heading", name: "title", widget: "string" }
+                  - { label: "Description", name: "description", widget: "text", required: false }
+                  - { label: "Button Text", name: "button_label", widget: "string", required: false }
+                  - { label: "Button URL", name: "button_url", widget: "string", required: false }
+
+              - label: "Text Content"
+                name: "text"
+                widget: "object"
+                fields:
+                  - { label: "Enabled", name: "enabled", widget: "boolean", default: true, required: false }
+                  - { label: "Small Heading", name: "eyebrow", widget: "string", required: false }
+                  - { label: "Heading", name: "title", widget: "string", required: false }
+                  - { label: "Body", name: "body", widget: "markdown" }
+
+              - label: "Image Banner"
+                name: "image_banner"
+                widget: "object"
+                fields:
+                  - { label: "Enabled", name: "enabled", widget: "boolean", default: true, required: false }
+                  - { label: "Image", name: "image", widget: "image" }
+                  - { label: "Alt Text", name: "alt", widget: "string" }
+                  - { label: "Caption", name: "caption", widget: "string", required: false }
+
+              - label: "Statistics"
+                name: "stats"
+                widget: "object"
+                fields:
+                  - { label: "Enabled", name: "enabled", widget: "boolean", default: true, required: false }
+                  - { label: "Heading", name: "title", widget: "string", required: false }
+                  - label: "Statistics"
+                    name: "items"
+                    widget: "list"
+                    fields:
+                      - { label: "Label", name: "label", widget: "string" }
+                      - { label: "Value", name: "value", widget: "string" }
+                      - { label: "Description", name: "description", widget: "string", required: false }
+
+              - label: "Timeline"
+                name: "timeline"
+                widget: "object"
+                fields:
+                  - { label: "Enabled", name: "enabled", widget: "boolean", default: true, required: false }
+                  - { label: "Small Heading", name: "eyebrow", widget: "string", required: false }
+                  - { label: "Heading", name: "title", widget: "string" }
+                  - label: "Timeline Items"
+                    name: "items"
+                    widget: "list"
+                    fields:
+                      - { label: "Period", name: "period", widget: "string" }
+                      - { label: "Title", name: "title", widget: "string" }
+                      - { label: "Description", name: "description", widget: "text" }
