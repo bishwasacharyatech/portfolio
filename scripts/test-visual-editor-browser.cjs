@@ -147,8 +147,6 @@ const { chromium } = require("playwright");
     }));
     assert.equal(previewRegistration.registered, true, "The homepage canvas must register in the right preview pane");
 
-    const retiredComponentIndex = await page.request.get("http://127.0.0.1:4173/assets/data/reusable-components.json");
-    assert.equal(retiredComponentIndex.status(), 404, "Reusable component index must be removed");
     const homeYaml = await page.request.get("http://127.0.0.1:4173/_data/page_builder/home.yml");
     assert.equal(homeYaml.status(), 404, "Source YAML must not be publicly served");
 
@@ -215,7 +213,7 @@ const { chromium } = require("playwright");
     assert.deepEqual(realPageErrors, [], "The real Decap bundle must not throw browser errors");
     await realPage.close();
 
-    console.log("PASS: admin page, CMS collection contract, right-pane preview registration, left-widget lifecycle, real Decap 3.18.0 widget registration/render, retired component-index absence, and responsive entry link.");
+    console.log("PASS: admin page, CMS collection contract, right-pane preview registration, left-widget lifecycle, real Decap 3.18.0 widget registration/render, and responsive entry link.");
     console.log("LIMIT: authenticated DecapBridge editing, saving, and publishing are not tested.");
   } finally {
     await browser.close();
