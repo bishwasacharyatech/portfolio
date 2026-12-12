@@ -858,6 +858,17 @@ collections:
       - { label: "Page Slug", name: "page", widget: "string" }
       - { label: "Page Title", name: "title", widget: "string" }
       - { label: "Description", name: "description", widget: "text", required: false }
+      - { label: "Canonical URL", name: "canonical", widget: "string", required: false }
+      - { label: "Social Preview Image", name: "image", widget: "string", required: false }
+      - label: "Search Engine Visibility"
+        name: "robots"
+        widget: "select"
+        required: false
+        options:
+          - { label: "Index and follow links", value: "index-follow" }
+          - { label: "No index or follow", value: "noindex-nofollow" }
+          - { label: "Index, do not follow", value: "index-nofollow" }
+          - { label: "No index, follow links", value: "noindex-follow" }
       - label: "Global Design"
         name: "design"
         widget: "object"
