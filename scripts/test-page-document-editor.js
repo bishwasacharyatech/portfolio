@@ -38,7 +38,7 @@ const window = {
   CMS: { registerWidget(name, label, component) { registeredBuilder = component; } },
   Immutable: null
 };
-vm.runInNewContext(source, { window, document, URL, Math, JSON, Object, Array, String, Number, Boolean });
+vm.runInNewContext(source, { window, document, CMS: window.CMS, URL, Math, JSON, Object, Array, String, Number, Boolean });
 
 assert.strictEqual(typeof registeredBuilder, 'function', 'editor widget must register');
 
