@@ -14,14 +14,21 @@
   function plain(v) { return v && typeof v.toJS === 'function' ? v.toJS() : (v || []); }
   function id() { return 'node-' + Math.random().toString(36).slice(2,10); }
   function safePreviewUrl(value) {
-    if (typeof value !== 'string' || !value || /[\\s\\\\\\x00-\\x1f]/.test(value)) return false;
+    if (typeof value !== 'string' || !value) return false;
+    for (var i=0;i<value.length;i++) {
+      var code=value.charCodeAt(i);
+      if (code<=32 || code===127 || value.charAt(i)==='\\') return false;
+    }
     if (value.charAt(0)==='/') return value.indexOf('//')!==0 && value.split('/').indexOf('..')===-1;
     if (value.indexOf('./')===0) return value.split('/').indexOf('..')===-1;
     if (value.charAt(0)==='#') return true;
-    if (/^https:\\/\\//i.test(value)) { try { var u=new URL(value); return u.protocol==='https:' && !!u.hostname && !u.username && !u.password; } catch(e) { return false; } }
-    if (/^mailto:/i.test(value)) return /^mailto:[^@\\s]+@[^@\\s]+$/i.test(value);
-    if (/^tel:/i.test(value)) return /^tel:\\+?[0-9().-]{3,32}$/i.test(value);
-    return /^[A-Za-z0-9][A-Za-z0-9._\\/-]*$/.test(value) && value.split('/').indexOf('..')===-1;
+    if (value.slice(0,8).toLowerCase()==='https://') {
+      try { var u=new URL(value); return u.protocol==='https:' && !!u.hostname && !u.username && !u.password; }
+      catch(e) { return false; }
+    }
+    if (value.slice(0,7).toLowerCase()==='mailto:') return /^[^@]+@[^@]+$/.test(value.slice(7));
+    if (value.slice(0,4).toLowerCase()==='tel:') return /^\+?[0-9().-]{3,32}$/.test(value.slice(4));
+    return /^[A-Za-z0-9][A-Za-z0-9._/-]*$/.test(value) && value.split('/').indexOf('..')===-1;
   }
   function defaults(type) {
     var n = {id:id(),type:type,props:{},style:{},children:[]};
