@@ -57,6 +57,36 @@ jobs:
           ruby-version: "3.3"
       - name: Validate structured homepage data
         run: ruby scripts/validate-page-builder.rb
+      - name: Create temporary builder render fixture
+        run: |
+          mkdir -p _builder_pages
+          cat > _builder_pages/builder-smoke-test.md <<'YAML'
+          ---
+          title: Builder render smoke test
+          description: Temporary CI-only fixture
+          builder_content:
+            version: 1
+            nodes:
+              - tag: main
+                attributes:
+                  class: builder-smoke
+                style:
+                  padding: 24px
+                children:
+                  - tag: h1
+                    children:
+                      - type: text
+                        text: Builder renderer works
+                  - tag: a
+                    attributes:
+                      href: /contact.html
+                      target: _blank
+                      rel: noopener noreferrer
+                    children:
+                      - type: text
+                        text: Open contact
+          ---
+          YAML
       - name: Validate custom builder pages
         run: ruby scripts/validate-builder-pages.rb
       - name: Test custom builder page validation
@@ -77,3 +107,8 @@ jobs:
         with:
           source: ./
           destination: ./_site
+      - name: Verify custom page output
+        run: |
+          test -f _site/builder-smoke-test.html
+          grep -q "Builder renderer works" _site/builder-smoke-test.html
+          grep -q 'href="/contact.html"' _site/builder-smoke-test.html
