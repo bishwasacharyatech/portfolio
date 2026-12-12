@@ -1,6 +1,8 @@
 name: Visual editor browser smoke test
 
 on:
+  push:
+    branches: [test/pr9-browser-smoke]
   pull_request:
     branches: [feature/global-reusable-components]
     paths:
