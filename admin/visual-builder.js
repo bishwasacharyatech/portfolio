@@ -226,7 +226,7 @@
       ),
       h('main',{className:'vbe-main'},
         h('div',{className:'vbe-toolbar'},
-          h('strong',null,'Live page canvas'),
+          h('strong',null,'Page layout preview'),
           h('div',{style:{display:'flex',gap:5}},
             ['desktop','tablet','mobile'].map(function(v){return h('button',{type:'button',key:v,className:view===v?'active':'',onClick:function(){setView(v);}},v[0].toUpperCase()+v.slice(1));})
           )
