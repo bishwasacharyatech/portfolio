@@ -1,0 +1,52 @@
+name: Validate visual editor content
+
+on:
+  pull_request:
+    paths:
+      - "_data/page_builder/**"
+      - "_includes/page-builder.html"
+      - "admin/config.yml"
+      - "admin/index.html"
+      - "admin/visual-builder.js"
+      - "SECURITY-VISUAL-EDITOR.md"
+      - "scripts/**"
+      - ".github/workflows/validate-page-builder.yml"
+  push:
+    branches: [main, feature/advanced-visual-editor-security]
+    paths:
+      - "_data/page_builder/**"
+      - "scripts/**"
+      - ".github/workflows/validate-page-builder.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: validate-page-builder-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Ruby
+        uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: "3.3"
+      - name: Validate structured page data
+        run: ruby scripts/validate-page-builder.rb
+      - name: Run page-builder security tests
+        run: ruby scripts/test-page-builder-validator.rb
+      - name: Validate Decap CMS configuration YAML
+        run: |
+          ruby -e 'require "yaml"; YAML.safe_load_file("admin/config.yml", aliases: true)'
+      - name: Check visual editor JavaScript syntax
+        run: node --check admin/visual-builder.js
+      - name: Build Jekyll site without deploying
+        uses: actions/jekyll-build-pages@v1
+        with:
+          source: ./
+          destination: ./_site
