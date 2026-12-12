@@ -76,4 +76,34 @@ class PageDocumentValidatorTest < Minitest::Test
     refute status.success?
     assert_match(/maximum nesting depth/, err)
   end
+  def test_accepts_global_design_tokens
+    document = valid_document.merge("design" => { "accent" => "#60a5fa", "surface" => "#111a2d", "maxWidth" => "1120px" })
+    _out, _err, status = validate(document)
+    assert status.success?
+  end
+
+  def test_rejects_invalid_heading_level
+    document = valid_document
+    document["nodes"][0]["children"][0]["props"]["level"] = 7
+    _out, err, status = validate(document)
+    refute status.success?
+    assert_match(/level must be an integer/, err)
+  end
+
+  def test_rejects_excessive_column_count
+    document = valid_document
+    document["nodes"][0]["children"] = [{ "id" => "layout-columns", "type" => "columns", "props" => { "columns" => 12 }, "children" => [] }]
+    _out, err, status = validate(document)
+    refute status.success?
+    assert_match(/columns must be an integer/, err)
+  end
+
+  def test_rejects_unsafe_spacer_height
+    document = valid_document
+    document["nodes"][0]["children"] = [{ "id" => "unsafe-spacer", "type" => "spacer", "props" => { "height" => "10px;color:red" } }]
+    _out, err, status = validate(document)
+    refute status.success?
+    assert_match(/safe CSS length/, err)
+  end
+
 end
