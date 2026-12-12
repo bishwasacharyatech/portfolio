@@ -54,4 +54,26 @@ class PageBuilderValidatorTest < Minitest::Test
     _out, _err, status = validate(data)
     refute status.success?
   end
+
+  def test_accepts_advanced_layout_properties
+    data = Marshal.load(Marshal.dump(VALID_BASE))
+    data["sections"][0]["style"] = {
+      "width" => "100%", "maxWidth" => "1200px", "padding" => "32px 5%",
+      "position" => "relative", "zIndex" => 2, "opacity" => "0.9",
+      "boxShadow" => "0 8px 24px #0002"
+    }
+    _out, _err, status = validate(data)
+    assert status.success?
+  end
+
+  def test_rejects_style_injection_and_unknown_properties
+    data = Marshal.load(Marshal.dump(VALID_BASE))
+    data["sections"][0]["style"] = { "padding" => "12px; background:url(https://evil.example/x)" }
+    _out, _err, status = validate(data)
+    refute status.success?
+
+    data["sections"][0]["style"] = { "onmouseover" => "alert(1)" }
+    _out, _err, status = validate(data)
+    refute status.success?
+  end
 end
