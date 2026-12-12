@@ -1,7 +1,23 @@
 {% comment %}Section renderer for pages managed by the Decap CMS page builder.{% endcomment %}
+<style>
+  .page-builder {
+    --pb-accent: {{ site.data.page_builder.home.design.accent | default: '#60a5fa' | escape }};
+    --pb-surface: {{ site.data.page_builder.home.design.surface | default: '#111a2d' | escape }};
+    --pb-page-bg: {{ site.data.page_builder.home.design.pageBackground | default: 'transparent' | escape }};
+    --pb-text: {{ site.data.page_builder.home.design.text | default: 'inherit' | escape }};
+    --pb-muted: {{ site.data.page_builder.home.design.muted | default: 'inherit' | escape }};
+    --accent: var(--pb-accent);
+    color: var(--pb-text);
+    background: var(--pb-page-bg);
+  }
+  .page-builder .card { background-color: var(--pb-surface); border-radius: {{ site.data.page_builder.home.design.radius | default: '16px' | escape }}; }
+  .page-builder .muted, .page-builder .lead { color: var(--pb-muted); }
+  .page-builder-section + .page-builder-section { margin-top: {{ site.data.page_builder.home.design.sectionSpacing | default: '72px' | escape }}; }
+</style>
 <main id="main" class="page-builder">
   {% for section in site.data.page_builder.home.sections %}
     {% if section.enabled != false %}
+      <div class="page-builder-section" style="background: {{ section.style.background | default: 'transparent' | escape }}; color: {{ section.style.color | default: 'inherit' | escape }}; text-align: {{ section.style.textAlign | default: 'left' | escape }}; border-radius: {{ section.style.borderRadius | default: '0px' | escape }};">
       {% case section.type %}
         {% when "hero" %}
           <section class="container hero">
@@ -149,7 +165,66 @@
               </div>
             </div>
           </section>
+
+        {% when "testimonials" %}
+          <section class="section">
+            <div class="container">
+              {% if section.eyebrow != blank %}<div class="eyebrow">{{ section.eyebrow | escape }}</div>{% endif %}
+              {% if section.title != blank %}<h2>{{ section.title | escape }}</h2>{% endif %}
+              <div class="grid grid-3">
+                {% for item in section.items %}
+                  <article class="card"><p>“{{ item.quote | escape }}”</p><h3>{{ item.name | escape }}</h3><span class="card-kicker">{{ item.role | escape }}</span></article>
+                {% endfor %}
+              </div>
+            </div>
+          </section>
+
+        {% when "faq" %}
+          <section class="section">
+            <div class="container">
+              {% if section.eyebrow != blank %}<div class="eyebrow">{{ section.eyebrow | escape }}</div>{% endif %}
+              {% if section.title != blank %}<h2>{{ section.title | escape }}</h2>{% endif %}
+              {% for item in section.items %}
+                <details class="card" style="margin:12px 0;padding:18px;">
+                  <summary><strong>{{ item.question | escape }}</strong></summary>
+                  <p>{{ item.answer | escape | newline_to_br }}</p>
+                </details>
+              {% endfor %}
+            </div>
+          </section>
+
+        {% when "logo_grid" %}
+          <section class="section section-tight">
+            <div class="container">
+              {% if section.eyebrow != blank %}<div class="eyebrow">{{ section.eyebrow | escape }}</div>{% endif %}
+              {% if section.title != blank %}<h2>{{ section.title | escape }}</h2>{% endif %}
+              {% if section.description != blank %}<p>{{ section.description | escape }}</p>{% endif %}
+              <div class="grid grid-3">
+                {% for item in section.items %}
+                  <article class="card"><div class="card-icon" aria-hidden="true">{{ item.icon | escape }}</div><h3>{{ item.name | escape }}</h3><p>{{ item.detail | escape }}</p></article>
+                {% endfor %}
+              </div>
+            </div>
+          </section>
+
+        {% when "gallery" %}
+          <section class="section">
+            <div class="container">
+              {% if section.eyebrow != blank %}<div class="eyebrow">{{ section.eyebrow | escape }}</div>{% endif %}
+              {% if section.title != blank %}<h2>{{ section.title | escape }}</h2>{% endif %}
+              {% if section.description != blank %}<p>{{ section.description | escape }}</p>{% endif %}
+              <div class="grid grid-3">
+                {% for item in section.items %}
+                  <figure class="card" style="padding:0;overflow:hidden;">
+                    {% if item.image != blank %}<img src="{{ item.image | relative_url }}" alt="{{ item.alt | escape }}" loading="lazy" style="display:block;width:100%;height:auto;">{% endif %}
+                    {% if item.caption != blank %}<figcaption style="padding:12px;">{{ item.caption | escape }}</figcaption>{% endif %}
+                  </figure>
+                {% endfor %}
+              </div>
+            </div>
+          </section>
       {% endcase %}
+      </div>
     {% endif %}
   {% endfor %}
 </main>
