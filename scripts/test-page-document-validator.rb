@@ -155,4 +155,39 @@ class PageDocumentValidatorTest < Minitest::Test
     assert_match(/robots contains unsupported directives/, err)
   end
 
+  def test_accepts_dynamic_collection_node
+    document = valid_document
+    document["nodes"][0]["children"] = [{
+      "id" => "posts-grid",
+      "type" => "collection",
+      "props" => { "collection" => "posts", "limit" => 6, "showDescription" => true }
+    }]
+    _out, _err, status = validate(document)
+    assert status.success?
+  end
+
+  def test_rejects_unknown_collection_source
+    document = valid_document
+    document["nodes"][0]["children"] = [{
+      "id" => "unsafe-collection",
+      "type" => "collection",
+      "props" => { "collection" => "users" }
+    }]
+    _out, err, status = validate(document)
+    refute status.success?
+    assert_match(/collection must be posts, projects, or labs/, err)
+  end
+
+  def test_rejects_excessive_collection_limit
+    document = valid_document
+    document["nodes"][0]["children"] = [{
+      "id" => "oversized-collection",
+      "type" => "collection",
+      "props" => { "collection" => "projects", "limit" => 1000 }
+    }]
+    _out, err, status = validate(document)
+    refute status.success?
+    assert_match(/limit must be an integer from 1 to 50/, err)
+  end
+
 end
