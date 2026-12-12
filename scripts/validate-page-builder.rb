@@ -13,7 +13,7 @@ end
 
 def safe_css_value?(value)
   value.is_a?(String) && value.length <= 160 &&
-    !value.match?(/url\s*\(|expression\s*\(|javascript:|@import|[{};<>]/i)
+    !value.match?(/url\\s*\\(|expression\\s*\\(|javascript:|@import|[{};<>:()\\\\\"']/i)
 end
 
 def validate_url(value, path)
