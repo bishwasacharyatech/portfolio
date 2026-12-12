@@ -1,19 +1,99 @@
-{% comment %}Recursive renderer for validated canonical page documents. Only allow-listed node types are rendered.{% endcomment %}
+{% comment %}Recursive renderer for validated canonical page documents. Only allow-listed node types and CSS properties are rendered.{% endcomment %}
 {% assign node = include.node %}
 {% assign node_type = node.type %}
+{% assign node_id = node.id | escape %}
+{% assign node_style = "" %}
+{% for pair in node.style %}
+  {% assign css_key = "" %}
+  {% case pair[0] %}
+    {% when "display" %}{% assign css_key = "display" %}
+    {% when "position" %}{% assign css_key = "position" %}
+    {% when "width" %}{% assign css_key = "width" %}
+    {% when "height" %}{% assign css_key = "height" %}
+    {% when "minWidth" %}{% assign css_key = "min-width" %}
+    {% when "maxWidth" %}{% assign css_key = "max-width" %}
+    {% when "minHeight" %}{% assign css_key = "min-height" %}
+    {% when "maxHeight" %}{% assign css_key = "max-height" %}
+    {% when "margin" %}{% assign css_key = "margin" %}
+    {% when "padding" %}{% assign css_key = "padding" %}
+    {% when "gap" %}{% assign css_key = "gap" %}
+    {% when "rowGap" %}{% assign css_key = "row-gap" %}
+    {% when "columnGap" %}{% assign css_key = "column-gap" %}
+    {% when "gridTemplateColumns" %}{% assign css_key = "grid-template-columns" %}
+    {% when "flexDirection" %}{% assign css_key = "flex-direction" %}
+    {% when "justifyContent" %}{% assign css_key = "justify-content" %}
+    {% when "alignItems" %}{% assign css_key = "align-items" %}
+    {% when "alignSelf" %}{% assign css_key = "align-self" %}
+    {% when "color" %}{% assign css_key = "color" %}
+    {% when "background" %}{% assign css_key = "background" %}
+    {% when "backgroundColor" %}{% assign css_key = "background-color" %}
+    {% when "fontFamily" %}{% assign css_key = "font-family" %}
+    {% when "fontSize" %}{% assign css_key = "font-size" %}
+    {% when "fontWeight" %}{% assign css_key = "font-weight" %}
+    {% when "lineHeight" %}{% assign css_key = "line-height" %}
+    {% when "letterSpacing" %}{% assign css_key = "letter-spacing" %}
+    {% when "textAlign" %}{% assign css_key = "text-align" %}
+    {% when "textTransform" %}{% assign css_key = "text-transform" %}
+    {% when "border" %}{% assign css_key = "border" %}
+    {% when "borderWidth" %}{% assign css_key = "border-width" %}
+    {% when "borderStyle" %}{% assign css_key = "border-style" %}
+    {% when "borderColor" %}{% assign css_key = "border-color" %}
+    {% when "borderRadius" %}{% assign css_key = "border-radius" %}
+    {% when "boxShadow" %}{% assign css_key = "box-shadow" %}
+    {% when "opacity" %}{% assign css_key = "opacity" %}
+    {% when "overflow" %}{% assign css_key = "overflow" %}
+    {% when "objectFit" %}{% assign css_key = "object-fit" %}
+  {% endcase %}
+  {% if css_key != blank %}{% capture node_style %}{{ node_style }}{{ css_key }}:{{ pair[1] | escape }};{% endcapture %}{% endif %}
+{% endfor %}
 {% if node.responsive.tablet or node.responsive.mobile %}
 <style>
-{% assign responsive_style_map = "display:display|position:position|width:width|height:height|minWidth:min-width|maxWidth:max-width|minHeight:min-height|maxHeight:max-height|margin:margin|padding:padding|gap:gap|rowGap:row-gap|columnGap:column-gap|gridTemplateColumns:grid-template-columns|flexDirection:flex-direction|justifyContent:justify-content|alignItems:align-items|alignSelf:align-self|color:color|background:background|backgroundColor:background-color|fontFamily:font-family|fontSize:font-size|fontWeight:font-weight|lineHeight:line-height|letterSpacing:letter-spacing|textAlign:text-align|textTransform:text-transform|border:border|borderWidth:border-width|borderStyle:border-style|borderColor:border-color|borderRadius:border-radius|boxShadow:box-shadow|opacity:opacity|overflow:overflow|objectFit:object-fit" | split: "|" %}
 {% for breakpoint in node.responsive %}
   {% if breakpoint[0] == "tablet" or breakpoint[0] == "mobile" %}
     {% if breakpoint[0] == "tablet" %}@media (max-width: 992px) {% else %}@media (max-width: 600px) {% endif %}{
-      #{{ node.id | escape }} {
-        {% for entry in responsive_style_map %}
-          {% assign pair = entry | split: ":" %}
-          {% assign key = pair[0] %}
-          {% assign css_key = pair[1] %}
-          {% assign css_value = breakpoint[1][key] %}
-          {% if css_value != blank %}{{ css_key }}:{{ css_value | escape }};{% endif %}
+      #{{ node_id }} {
+        {% for pair in breakpoint[1] %}
+          {% assign css_key = "" %}
+          {% case pair[0] %}
+            {% when "display" %}{% assign css_key = "display" %}
+            {% when "position" %}{% assign css_key = "position" %}
+            {% when "width" %}{% assign css_key = "width" %}
+            {% when "height" %}{% assign css_key = "height" %}
+            {% when "minWidth" %}{% assign css_key = "min-width" %}
+            {% when "maxWidth" %}{% assign css_key = "max-width" %}
+            {% when "minHeight" %}{% assign css_key = "min-height" %}
+            {% when "maxHeight" %}{% assign css_key = "max-height" %}
+            {% when "margin" %}{% assign css_key = "margin" %}
+            {% when "padding" %}{% assign css_key = "padding" %}
+            {% when "gap" %}{% assign css_key = "gap" %}
+            {% when "rowGap" %}{% assign css_key = "row-gap" %}
+            {% when "columnGap" %}{% assign css_key = "column-gap" %}
+            {% when "gridTemplateColumns" %}{% assign css_key = "grid-template-columns" %}
+            {% when "flexDirection" %}{% assign css_key = "flex-direction" %}
+            {% when "justifyContent" %}{% assign css_key = "justify-content" %}
+            {% when "alignItems" %}{% assign css_key = "align-items" %}
+            {% when "alignSelf" %}{% assign css_key = "align-self" %}
+            {% when "color" %}{% assign css_key = "color" %}
+            {% when "background" %}{% assign css_key = "background" %}
+            {% when "backgroundColor" %}{% assign css_key = "background-color" %}
+            {% when "fontFamily" %}{% assign css_key = "font-family" %}
+            {% when "fontSize" %}{% assign css_key = "font-size" %}
+            {% when "fontWeight" %}{% assign css_key = "font-weight" %}
+            {% when "lineHeight" %}{% assign css_key = "line-height" %}
+            {% when "letterSpacing" %}{% assign css_key = "letter-spacing" %}
+            {% when "textAlign" %}{% assign css_key = "text-align" %}
+            {% when "textTransform" %}{% assign css_key = "text-transform" %}
+            {% when "border" %}{% assign css_key = "border" %}
+            {% when "borderWidth" %}{% assign css_key = "border-width" %}
+            {% when "borderStyle" %}{% assign css_key = "border-style" %}
+            {% when "borderColor" %}{% assign css_key = "border-color" %}
+            {% when "borderRadius" %}{% assign css_key = "border-radius" %}
+            {% when "boxShadow" %}{% assign css_key = "box-shadow" %}
+            {% when "opacity" %}{% assign css_key = "opacity" %}
+            {% when "overflow" %}{% assign css_key = "overflow" %}
+            {% when "objectFit" %}{% assign css_key = "object-fit" %}
+          {% endcase %}
+          {% if css_key != blank %}{{ css_key }}:{{ pair[1] | escape }};{% endif %}
         {% endfor %}
       }
     }
@@ -21,63 +101,42 @@
 {% endfor %}
 </style>
 {% endif %}
-{% assign node_style = "" %}
-{% assign style_map = "display:display|position:position|width:width|height:height|minWidth:min-width|maxWidth:max-width|minHeight:min-height|maxHeight:max-height|margin:margin|padding:padding|gap:gap|rowGap:row-gap|columnGap:column-gap|gridTemplateColumns:grid-template-columns|flexDirection:flex-direction|justifyContent:justify-content|alignItems:align-items|alignSelf:align-self|color:color|background:background|backgroundColor:background-color|fontFamily:font-family|fontSize:font-size|fontWeight:font-weight|lineHeight:line-height|letterSpacing:letter-spacing|textAlign:text-align|textTransform:text-transform|border:border|borderWidth:border-width|borderStyle:border-style|borderColor:border-color|borderRadius:border-radius|boxShadow:box-shadow|opacity:opacity|overflow:overflow|objectFit:object-fit" | split: "|" %}
-{% for entry in style_map %}
-  {% assign pair = entry | split: ":" %}
-  {% assign key = pair[0] %}
-  {% assign css_key = pair[1] %}
-  {% assign css_value = node.style[key] %}
-  {% if css_value != blank %}
-    {% capture node_style %}{{ node_style }}{{ css_key }}:{{ css_value | escape }};{% endcapture %}
-  {% endif %}
-{% endfor %}
-{% assign node_id = node.id | escape %}
+{% assign variant = node.props.variant | escape %}
 {% case node_type %}
   {% when "section" %}
-    <section id="{{ node_id }}" class="pd-node pd-section {{ node.props.variant | escape }}" style="{{ node_style }}">
-      {% for child in node.children %}{% include page-document-node.html node=child %}{% endfor %}
-    </section>
+    <section id="{{ node_id }}" class="pd-node pd-section {{ variant }}" style="{{ node_style }}">{% for child in node.children %}{% include page-document-node.html node=child %}{% endfor %}</section>
   {% when "container" %}
-    <div id="{{ node_id }}" class="pd-node pd-container {{ node.props.variant | escape }}" style="{{ node_style }}">
-      {% for child in node.children %}{% include page-document-node.html node=child %}{% endfor %}
-    </div>
+    <div id="{{ node_id }}" class="pd-node pd-container {{ variant }}" style="{{ node_style }}">{% for child in node.children %}{% include page-document-node.html node=child %}{% endfor %}</div>
   {% when "grid" %}
-    <div id="{{ node_id }}" class="pd-node pd-grid {{ node.props.variant | escape }}" style="display:grid;{{ node_style }}">
-      {% for child in node.children %}{% include page-document-node.html node=child %}{% endfor %}
-    </div>
+    <div id="{{ node_id }}" class="pd-node pd-grid {{ variant }}" style="display:grid;{{ node_style }}">{% for child in node.children %}{% include page-document-node.html node=child %}{% endfor %}</div>
   {% when "columns" %}
-    <div id="{{ node_id }}" class="pd-node pd-columns {{ node.props.variant | escape }}" style="display:grid;grid-template-columns:repeat({{ node.props.columns | default: 2 | at_least: 1 }},minmax(0,1fr));{{ node_style }}">
-      {% for child in node.children %}{% include page-document-node.html node=child %}{% endfor %}
-    </div>
+    <div id="{{ node_id }}" class="pd-node pd-columns {{ variant }}" style="display:grid;grid-template-columns:repeat({{ node.props.columns | default: 2 | at_least: 1 }},minmax(0,1fr));{{ node_style }}">{% for child in node.children %}{% include page-document-node.html node=child %}{% endfor %}</div>
   {% when "column" %}
-    <div id="{{ node_id }}" class="pd-node pd-column {{ node.props.variant | escape }}" style="{{ node_style }}">
-      {% for child in node.children %}{% include page-document-node.html node=child %}{% endfor %}
-    </div>
+    <div id="{{ node_id }}" class="pd-node pd-column {{ variant }}" style="{{ node_style }}">{% for child in node.children %}{% include page-document-node.html node=child %}{% endfor %}</div>
   {% when "heading" %}
     {% assign heading_level = node.props.level | default: 2 %}
-    {% if heading_level == 1 %}<h1 id="{{ node_id }}" class="pd-node {{ node.props.variant | escape }}" style="{{ node_style }}">{{ node.props.text | escape }}</h1>
-    {% elsif heading_level == 3 %}<h3 id="{{ node_id }}" class="pd-node {{ node.props.variant | escape }}" style="{{ node_style }}">{{ node.props.text | escape }}</h3>
-    {% elsif heading_level == 4 %}<h4 id="{{ node_id }}" class="pd-node {{ node.props.variant | escape }}" style="{{ node_style }}">{{ node.props.text | escape }}</h4>
-    {% elsif heading_level == 5 %}<h5 id="{{ node_id }}" class="pd-node {{ node.props.variant | escape }}" style="{{ node_style }}">{{ node.props.text | escape }}</h5>
-    {% elsif heading_level == 6 %}<h6 id="{{ node_id }}" class="pd-node {{ node.props.variant | escape }}" style="{{ node_style }}">{{ node.props.text | escape }}</h6>
-    {% else %}<h2 id="{{ node_id }}" class="pd-node {{ node.props.variant | escape }}" style="{{ node_style }}">{{ node.props.text | escape }}</h2>{% endif %}
+    {% if heading_level == 1 %}<h1 id="{{ node_id }}" class="pd-node {{ variant }}" style="{{ node_style }}">{{ node.props.text | escape }}</h1>
+    {% elsif heading_level == 3 %}<h3 id="{{ node_id }}" class="pd-node {{ variant }}" style="{{ node_style }}">{{ node.props.text | escape }}</h3>
+    {% elsif heading_level == 4 %}<h4 id="{{ node_id }}" class="pd-node {{ variant }}" style="{{ node_style }}">{{ node.props.text | escape }}</h4>
+    {% elsif heading_level == 5 %}<h5 id="{{ node_id }}" class="pd-node {{ variant }}" style="{{ node_style }}">{{ node.props.text | escape }}</h5>
+    {% elsif heading_level == 6 %}<h6 id="{{ node_id }}" class="pd-node {{ variant }}" style="{{ node_style }}">{{ node.props.text | escape }}</h6>
+    {% else %}<h2 id="{{ node_id }}" class="pd-node {{ variant }}" style="{{ node_style }}">{{ node.props.text | escape }}</h2>{% endif %}
   {% when "text" %}
-    <p id="{{ node_id }}" class="pd-node {{ node.props.variant | escape }}" style="{{ node_style }}">{{ node.props.text | escape | newline_to_br }}</p>
+    <p id="{{ node_id }}" class="pd-node {{ variant }}" style="{{ node_style }}">{{ node.props.text | escape | newline_to_br }}</p>
   {% when "image" %}
-    {% if node.props.src != blank %}<figure id="{{ node_id }}" class="pd-node pd-image {{ node.props.variant | escape }}" style="{{ node_style }}"><img src="{{ node.props.src | relative_url }}" alt="{{ node.props.alt | escape }}" loading="lazy" style="max-width:100%;height:auto;"><figcaption>{{ node.props.caption | escape }}</figcaption></figure>{% endif %}
+    {% if node.props.src != blank %}<figure id="{{ node_id }}" class="pd-node pd-image {{ variant }}" style="{{ node_style }}"><img src="{{ node.props.src | relative_url }}" alt="{{ node.props.alt | escape }}" loading="lazy" style="max-width:100%;height:auto;"><figcaption>{{ node.props.caption | escape }}</figcaption></figure>{% endif %}
   {% when "button" %}
     <a id="{{ node_id }}" class="pd-node btn btn-{{ node.props.variant | default: 'primary' | escape }}" href="{{ node.props.href | relative_url }}" {% if node.props.target == "_blank" %}target="_blank" rel="noopener noreferrer"{% endif %} style="{{ node_style }}">{{ node.props.label | escape }}</a>
   {% when "spacer" %}
-    <div id="{{ node_id }}" class="pd-node {{ node.props.variant | escape }}" aria-hidden="true" style="height:{{ node.props.height | default: '24px' | escape }};{{ node_style }}"></div>
+    <div id="{{ node_id }}" class="pd-node {{ variant }}" aria-hidden="true" style="height:{{ node.props.height | default: '24px' | escape }};{{ node_style }}"></div>
   {% when "divider" %}
-    <hr id="{{ node_id }}" class="pd-node {{ node.props.variant | escape }}" style="{{ node_style }}">
+    <hr id="{{ node_id }}" class="pd-node {{ variant }}" style="{{ node_style }}">
   {% when "list" %}
-    <ul id="{{ node_id }}" class="pd-node {{ node.props.variant | escape }}" style="{{ node_style }}">{% for item in node.props.items %}<li>{{ item | escape }}</li>{% endfor %}</ul>
+    <ul id="{{ node_id }}" class="pd-node {{ variant }}" style="{{ node_style }}">{% for item in node.props.items %}<li>{{ item | escape }}</li>{% endfor %}</ul>
   {% when "card" %}
-    <article id="{{ node_id }}" class="pd-node pd-card card {{ node.props.variant | escape }}" style="{{ node_style }}">{% for child in node.children %}{% include page-document-node.html node=child %}{% endfor %}</article>
+    <article id="{{ node_id }}" class="pd-node pd-card card {{ variant }}" style="{{ node_style }}">{% for child in node.children %}{% include page-document-node.html node=child %}{% endfor %}</article>
   {% when "component" %}
     {% assign component_key = node.props.component_id | slugify %}
     {% assign shared_component = site.data.page_builder.components[component_key] %}
-    {% if shared_component %}<section id="{{ node_id }}" class="pd-node pd-component {{ node.props.variant | escape }}" style="{{ node_style }}">{% if shared_component.eyebrow %}<p class="eyebrow">{{ shared_component.eyebrow | escape }}</p>{% endif %}{% if shared_component.title %}<h2>{{ shared_component.title | escape }}</h2>{% endif %}{% if shared_component.description %}<p>{{ shared_component.description | escape }}</p>{% endif %}{% if shared_component.body %}<p>{{ shared_component.body | escape | newline_to_br }}</p>{% endif %}{% if shared_component.button_label and shared_component.button_url %}<a class="btn btn-primary" href="{{ shared_component.button_url | relative_url }}">{{ shared_component.button_label | escape }}</a>{% endif %}</section>{% endif %}
+    {% if shared_component %}<section id="{{ node_id }}" class="pd-node pd-component {{ variant }}" style="{{ node_style }}">{% if shared_component.eyebrow %}<p class="eyebrow">{{ shared_component.eyebrow | escape }}</p>{% endif %}{% if shared_component.title %}<h2>{{ shared_component.title | escape }}</h2>{% endif %}{% if shared_component.description %}<p>{{ shared_component.description | escape }}</p>{% endif %}{% if shared_component.body %}<p>{{ shared_component.body | escape | newline_to_br }}</p>{% endif %}{% if shared_component.button_label and shared_component.button_url %}<a class="btn btn-primary" href="{{ shared_component.button_url | relative_url }}">{{ shared_component.button_label | escape }}</a>{% endif %}</section>{% endif %}
 {% endcase %}
