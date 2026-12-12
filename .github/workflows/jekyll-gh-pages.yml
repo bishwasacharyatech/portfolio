@@ -20,7 +20,77 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  validate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - name: Check out production source
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          persist-credentials: false
+      - name: Set up Ruby
+        uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: "3.3"
+      - name: Validate structured homepage data
+        run: ruby scripts/validate-page-builder.rb
+      - name: Create temporary builder render fixture
+        run: |
+          mkdir -p _builder_pages
+          cat > _builder_pages/builder-smoke-test.md <<'YAML'
+          ---
+          title: Builder render smoke test
+          description: Temporary CI-only fixture
+          builder_content:
+            version: 1
+            nodes:
+              - tag: main
+                attributes:
+                  class: builder-smoke
+                style:
+                  padding: 24px
+                children:
+                  - tag: h1
+                    children:
+                      - type: text
+                        text: Builder renderer works
+                  - tag: a
+                    attributes:
+                      href: /contact.html
+                      target: _blank
+                      rel: noopener noreferrer
+                    children:
+                      - type: text
+                        text: Open contact
+          ---
+          YAML
+      - name: Validate custom builder pages
+        run: ruby scripts/validate-builder-pages.rb
+      - name: Test custom builder page validation
+        run: ruby scripts/test-builder-pages.rb
+      - name: Run page-builder security tests
+        run: ruby scripts/test-page-builder-validator.rb
+      - name: Validate Decap CMS configuration
+        run: ruby -e 'require "yaml"; YAML.safe_load_file("admin/config.yml", aliases: true)'
+      - name: Check builder JavaScript syntax
+        run: |
+          node --check admin/visual-builder.js
+          node --check admin/grapes-page-builder.js
+          node --check admin/cms-custom.js
+      - name: Build and verify production pages
+        uses: actions/jekyll-build-pages@v1
+        with:
+          source: ./
+          destination: ./_site
+      - name: Verify builder page output
+        run: |
+          test -f _site/builder-smoke-test.html
+          grep -q "Builder renderer works" _site/builder-smoke-test.html
+          grep -q 'href="/contact.html"' _site/builder-smoke-test.html
+
   build:
+    needs: validate
     runs-on: ubuntu-latest
     steps:
       - name: Checkout production source
