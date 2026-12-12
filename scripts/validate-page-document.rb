@@ -7,7 +7,8 @@ NODE_TYPES = %w[section container grid columns column heading text image button 
 NODE_KEYS = %w[id type name props style responsive children].freeze
 ROOT_KEYS = %w[version page title description design nodes].freeze
 PROP_KEYS = %w[text markdown src alt href target label items level columns gap component_id caption height].freeze
-STYLE_KEYS = %w[display position width height minWidth maxWidth minHeight maxHeight margin padding gap rowGap columnGap gridTemplateColumns flexDirection justifyContent alignItems alignSelf color background backgroundColor fontFamily fontSize fontWeight lineHeight letterSpacing textAlign textTransform border borderWidth borderStyle borderColor borderRadius boxShadow opacity overflow objectFit].freeze\nDESIGN_KEYS = (STYLE_KEYS + %w[accent surface]).freeze
+STYLE_KEYS = %w[display position width height minWidth maxWidth minHeight maxHeight margin padding gap rowGap columnGap gridTemplateColumns flexDirection justifyContent alignItems alignSelf color background backgroundColor fontFamily fontSize fontWeight lineHeight letterSpacing textAlign textTransform border borderWidth borderStyle borderColor borderRadius boxShadow opacity overflow objectFit].freeze
+DESIGN_KEYS = (STYLE_KEYS + %w[accent surface]).freeze
 MAX_NODES = 300
 MAX_DEPTH = 12
 
