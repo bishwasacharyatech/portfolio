@@ -57,12 +57,12 @@
     return out;
   }
   function NodeEditor(props) {
-    var n=props.node, selected=props.selected, select=props.select, drop=props.drop, drag=props.drag;
+    var n=props.node, selected=props.selected, select=props.select, drop=props.drop, drag=props.drag;\n    var previewStyle=Object.assign({},n.style||{},(n.responsive&&n.responsive[props.view])||{});\n    if(n.type==='grid'||n.type==='columns'){previewStyle.display='grid';if(n.type==='columns')previewStyle.gridTemplateColumns='repeat('+(n.props.columns||2)+',minmax(0,1fr))';}
     return h('div',{className:'pde-node-wrap'},
       h('div',{className:'pde-canvas-node'+(selected?' is-selected':''),draggable:true,
         onClick:function(e){e.stopPropagation();select(n.id);},
         onDragStart:function(e){e.dataTransfer.setData('text/plain',n.id);drag(n.id);},
-        onDragOver:function(e){if(CONTAINERS.indexOf(n.type)!==-1){e.preventDefault();}},
+        style:previewStyle,\n        onDragOver:function(e){if(CONTAINERS.indexOf(n.type)!==-1){e.preventDefault();}},
         onDrop:function(e){if(CONTAINERS.indexOf(n.type)!==-1){e.preventDefault();e.stopPropagation();drop(e.dataTransfer.getData('text/plain'),n.id);}},
         title:'Select '+n.type},
         h('div',{className:'pde-node-label'},(n.name||n.type)+' · '+n.type),
@@ -73,7 +73,7 @@
         n.type==='spacer'?h('div',{style:{height:'18px'}}):
         n.type==='divider'?h('hr'):
         n.type==='list'?h('ul',null,(n.props.items||[]).map(function(x,i){return h('li',{key:i},x);})):
-        h('div',{className:'pde-children'},(n.children||[]).map(function(c){return h(NodeEditor,{key:c.id,node:c,selected:selected,select:select,drop:drop,drag:drag});}))
+        h('div',{className:'pde-children'},(n.children||[]).map(function(c){return h(NodeEditor,{key:c.id,node:c,selected:selected,select:select,drop:drop,drag:drag,view:props.view});}))
       )
     );
   }
@@ -166,7 +166,7 @@
         h('aside',{className:'pde-panel'},h('h3',null,'Navigator'),renderTree(nodes,0),h('h3',null,'Add element'),h('div',{className:'pde-add-grid'},TYPES.map(function(t){return h('button',{key:t[0],type:'button',onClick:function(){add(t[0],selected);}},'+ '+t[1]);}))),
         h('section',{className:'pde-workspace'},h('div',{className:'pde-canvas '+view,onDragOver:function(e){e.preventDefault();},onDrop:function(e){e.preventDefault();var target=e.target.closest('[data-node-id]');if(target)reorder(e.dataTransfer.getData('text/plain'),target.getAttribute('data-node-id'));}},
           h('div',{className:'pde-canvas-banner'},h('small',null,'PAGE PREVIEW'),h('h2',null,'Your page'),h('p',null,'Select an element to edit it. Drag a node onto a container to nest it.')),
-          nodes.map(function(n){return h('div',{key:n.id,'data-node-id':n.id},h(NodeEditor,{node:n,selected:selected,select:setSelected,drop:function(d,t){reorder(d,t);},drag:setDragging}));})
+          nodes.map(function(n){return h('div',{key:n.id,'data-node-id':n.id},h(NodeEditor,{node:n,selected:selected,select:setSelected,drop:function(d,t){reorder(d,t);},drag:setDragging,view:view}));})
         )),
         h('aside',{className:'pde-panel pde-inspector'},h('h3',null,'Inspector'),
           active?h(React.Fragment,null,h('p',{className:'pde-selected'},active.type+' · '+active.id),
