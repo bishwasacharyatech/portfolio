@@ -172,33 +172,36 @@
       {% assign collection_count = 0 %}
       {% for item in collection_items limit: collection_limit %}
         {% assign collection_count = collection_count | plus: 1 %}
-        <article class="pd-card card">
-          {% if item.category %}<div class="card-kicker">{{ item.category | escape }}</div>{% endif %}
-          <h3><a href="{{ item.url | relative_url }}">{{ item.title | escape }}</a></h3>
-          {% if include.node.props.showDescription != false %}
-            <p>{{ item.description | default: item.excerpt | strip_html | truncate: 180 | escape }}</p>
-          {% endif %}
-          {% if include.node.props.showDate and item.date %}<span class="project-status">{{ item.date | date: "%b %d, %Y" }}{% if item.read_time %} · {{ item.read_time | escape }}{% endif %}</span>{% endif %}
-          {% if include.node.props.showTags and item.tags %}
-            <div class="tag-row">{% for tag in item.tags limit: 5 %}<span class="tag">{{ tag | escape }}</span>{% endfor %}</div>
-          {% elsif include.node.props.showTags and item.tools %}
-            <div class="tag-row">{% for tag in item.tools limit: 5 %}<span class="tag">{{ tag | escape }}</span>{% endfor %}</div>
-          {% endif %}
-          {% if include.node.props.collection == "certificates" %}
+        {% if include.node.props.collection == "certificates" %}
+          <article class="certificate-card card reveal">
+            {% if item.thumbnail %}<div class="cert-thumb"><img src="{{ item.thumbnail | relative_url }}" alt="Certificate: {{ item.title | escape }}" loading="lazy"></div>{% else %}<div class="certificate-icon" aria-hidden="true">{{ item.icon | default: "🏅" }}</div>{% endif %}
             <div class="certificate-info">
-              {% if item.thumbnail %}<div class="cert-thumb"><img src="{{ item.thumbnail | relative_url }}" alt="Certificate: {{ item.title | escape }}" loading="lazy"></div>{% else %}<div class="certificate-icon" aria-hidden="true">{{ item.icon | default: "🏅" }}</div>{% endif %}
-              {% if item.type %}<span class="card-kicker">{{ item.type | escape }}</span>{% endif %}
-              {% if item.issuer %}<p>{{ item.issuer | newline_to_br }}</p>{% endif %}
+              <span class="card-kicker">{{ item.type | default: "CERTIFICATE" | escape }}</span>
+              <h3>{{ item.title | escape }}</h3>
+              <p>{{ item.issuer | newline_to_br }}</p>
               {% if item.details %}<div class="certificate-details">{% for detail in item.details %}<span>{{ detail | escape }}</span>{% endfor %}</div>{% endif %}
               <div class="certificate-actions">
                 {% if item.file %}<a class="btn btn-primary" href="{{ item.file | relative_url }}" target="_blank" rel="noopener noreferrer">View Certificate ↗</a>{% endif %}
                 {% if item.verify_url %}<a class="btn btn-secondary" href="{{ item.verify_url | escape }}" target="_blank" rel="noopener noreferrer">{{ item.verify_label | default: "Verify Online ↗" | escape }}</a>{% endif %}
               </div>
             </div>
-          {% else %}
+          </article>
+        {% else %}
+          <article class="pd-card card">
+            {% if item.category %}<div class="card-kicker">{{ item.category | escape }}</div>{% endif %}
+            <h3><a href="{{ item.url | relative_url }}">{{ item.title | escape }}</a></h3>
+            {% if include.node.props.showDescription != false %}
+              <p>{{ item.description | default: item.excerpt | strip_html | truncate: 180 | escape }}</p>
+            {% endif %}
+            {% if include.node.props.showDate and item.date %}<span class="project-status">{{ item.date | date: "%b %d, %Y" }}{% if item.read_time %} · {{ item.read_time | escape }}{% endif %}</span>{% endif %}
+            {% if include.node.props.showTags and item.tags %}
+              <div class="tag-row">{% for tag in item.tags limit: 5 %}<span class="tag">{{ tag | escape }}</span>{% endfor %}</div>
+            {% elsif include.node.props.showTags and item.tools %}
+              <div class="tag-row">{% for tag in item.tools limit: 5 %}<span class="tag">{{ tag | escape }}</span>{% endfor %}</div>
+            {% endif %}
             {% if include.node.props.showStatus and item.status %}<span class="project-status">{{ item.status | escape }}</span>{% endif %}
-          {% endif %}
-        </article>
+          </article>
+        {% endif %}
       {% endfor %}
       {% if collection_count == 0 %}<p class="note">{{ include.node.props.emptyMessage | default: "No items have been published yet." | escape }}</p>{% endif %}
     </div>
