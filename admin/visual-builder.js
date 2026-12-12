@@ -31,7 +31,8 @@
     ['testimonials', 'Testimonials', 'Quotes and attribution'],
     ['faq', 'FAQ', 'Questions and answers'],
     ['logo_grid', 'Logo / tool grid', 'A grid of tools, platforms or technologies'],
-    ['gallery', 'Image gallery', 'A responsive image collection']
+    ['gallery', 'Image gallery', 'A responsive image collection'],
+    ['component', 'Reusable component', 'Place a shared component from the global library']
   ];
 
   var fields = {
@@ -52,7 +53,8 @@
     testimonials: [['eyebrow','Small heading'],['title','Heading'],['description','Description','textarea']],
     faq: [['eyebrow','Small heading'],['title','Heading'],['description','Description','textarea']],
     logo_grid: [['eyebrow','Small heading'],['title','Heading'],['description','Description','textarea']],
-    gallery: [['eyebrow','Small heading'],['title','Heading'],['description','Description','textarea']]
+    gallery: [['eyebrow','Small heading'],['title','Heading'],['description','Description','textarea']],
+    component: [['component_id','Component ID (file slug)','text']]
   };
 
   var itemFields = {
@@ -74,6 +76,7 @@
     if (type === 'cta') return Object.assign(base,{title:'Let’s work together',description:'Add a short message.',button_label:'Contact me',button_url:'contact.html'});
     if (type === 'text') return Object.assign(base,{title:'Section heading',body:'Write your content here.'});
     if (type === 'image_banner') return Object.assign(base,{image:'',alt:'',caption:''});
+    if (type === 'component') return Object.assign(base,{component_id:'example-component'});
     if (type === 'stats') return Object.assign(base,{title:'By the numbers',items:[{label:'Projects',value:'0',description:'Add a description'}]});
     if (type === 'timeline') return Object.assign(base,{title:'My journey',items:[{period:'2026',title:'Milestone',description:'Describe this milestone.'}]});
     if (type === 'testimonials') return Object.assign(base,{title:'What people say',items:[{quote:'Add a testimonial.',name:'Name',role:'Role'}]});
@@ -312,8 +315,8 @@
     }
 
     function renderPreview(section,index) {
-      var title=section.title||section.name||section.greeting||section.tagline||section.eyebrow||section.type.replace(/_/g,' ');
-      var description=section.description||section.tagline||section.caption||section.body||'';
+      var title=section.title||section.name||section.greeting||section.tagline||section.eyebrow||section.component_id||section.type.replace(/_/g,' ');
+      var description=section.type==='component'?'Shared component reference: '+(section.component_id||'Add a component ID in the inspector.'):section.description||section.tagline||section.caption||section.body||'';
       var items=section.items||[];
 
       var itemNodes=items.slice(0,6).map(function(item,i){
