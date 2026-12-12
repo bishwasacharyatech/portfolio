@@ -25,10 +25,32 @@ const { chromium } = require("playwright");
     await builderLink.waitFor({ state: "visible" });
     assert.match(await builderLink.innerText(), /Open Visual Page Builder/i);
 
+    const configResponse = await page.request.get(
+      "http://127.0.0.1:4173/admin/config.yml"
+    );
+    assert.equal(configResponse.status(), 200, "The Decap CMS configuration must be served");
+    const config = await configResponse.text();
+    assert.match(config, /backend:\\s*\\n\\s+name:\\s*["']?git-gateway/i);
+    assert.match(config, /publish_mode:\\s*editorial_workflow/);
+    assert.match(config, /name:\\s*["']reusable_components["']/);
+    assert.match(config, /folder:\\s*["']_data\\/page_builder\\/components["']/);
+    assert.match(config, /name:\\s*["']page_builder["']/);
+    assert.match(config, /file:\\s*["']_data\\/page_builder\\/home\\.yml["']/);
+    assert.match(config, /widget:\\s*["']visual_page_builder["']/);
+    assert.match(config, /widget:\\s*["']visual_design_tokens["']/);
+
     const builderScript = await page.request.get(
       "http://127.0.0.1:4173/admin/visual-builder.js"
     );
     assert.equal(builderScript.status(), 200, "The visual builder script must be served");
+    const builderSource = await builderScript.text();
+    assert.match(builderSource, /registerWidget\\(['"]visual_page_builder['"]/);
+    assert.match(builderSource, /registerWidget\\(['"]visual_design_tokens['"]/);
+
+    const cmsCustomScript = await page.request.get(
+      "http://127.0.0.1:4173/admin/cms-custom.js"
+    );
+    assert.equal(cmsCustomScript.status(), 200, "The CMS custom script must be served");
 
     const indexResponse = await page.request.get(
       "http://127.0.0.1:4173/assets/data/reusable-components.json"
