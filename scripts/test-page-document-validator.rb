@@ -203,4 +203,11 @@ class PageDocumentValidatorTest < Minitest::Test
     assert_match(/\(collection\) cannot contain child nodes/, err)
   end
 
+  def test_accepts_resume_content_node
+    document = valid_document
+    document["nodes"] = [{ "id" => "resume-content", "type" => "resume_content" }]
+    _out, _err, status = validate(document)
+    assert status.success?
+  end
+
 end
