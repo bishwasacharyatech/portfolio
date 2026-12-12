@@ -204,6 +204,9 @@
     </p>
   </noscript>
 
+  <!-- Immutable is used by the custom Decap CMS visual-builder widget. -->
+  <script src="https://unpkg.com/immutable@4.3.7/dist/immutable.min.js"></script>
+
   <!-- Decap CMS: exact version + integrity hash, so a changed file on the CDN will not run -->
   <script
     src="https://unpkg.com/decap-cms@3.18.0/dist/decap-cms.js"
@@ -213,7 +216,8 @@
     onerror="document.querySelector('#cms-loading .connection-text').textContent='Unable to load the dashboard. Check your internet connection and refresh the page.'"
   ></script>
 
-  <!-- Live preview for the Certificates form -->
+  <!-- Custom visual page-builder controls and live content previews -->
+  <script src="visual-builder.js"></script>
   <script src="cms-custom.js"></script>
 
   <script>
