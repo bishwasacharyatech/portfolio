@@ -3,7 +3,7 @@ require "yaml"
 require "uri"
 
 PATH_TO_DATA = ARGV[0] || "_data/page_builder/home.yml"
-ALLOWED_TYPES = %w[hero feature_cards certificate_list cta text image_banner stats timeline testimonials faq logo_grid gallery component].freeze
+ALLOWED_TYPES = %w[hero feature_cards certificate_list cta text image_banner stats timeline testimonials faq logo_grid gallery].freeze
 URL_KEYS = %w[url photo image].freeze
 
 def fail_with(message)
@@ -82,10 +82,6 @@ data.fetch("sections").each_with_index do |section, index|
   path = "sections[#{index}]"
   fail_with("#{path} must be a mapping") unless section.is_a?(Hash)
   fail_with("#{path}.type is unsupported") unless ALLOWED_TYPES.include?(section["type"])
-  if section["type"] == "component"
-    component_id = section["component_id"]
-    fail_with("#{path}.component_id must be a lowercase slug") unless component_id.is_a?(String) && component_id.match?(/\A[a-z0-9]+(?:-[a-z0-9]+)*\z/)
-  end
 
   if section["style"]
     fail_with("#{path}.style must be a mapping") unless section["style"].is_a?(Hash)
