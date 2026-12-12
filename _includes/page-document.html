@@ -1,0 +1,23 @@
+{% comment %}Renders a validated canonical page document from site.data.page_builder.pages.{% endcomment %}
+{% assign page_doc = include.document %}
+<style>
+  .page-document { color: var(--pd-text, inherit); background: var(--pd-background, transparent); }
+  .page-document .pd-container { width: min(100% - 40px, 1120px); margin-inline: auto; }
+  .page-document .pd-grid { gap: 20px; }
+  .page-document .pd-columns { gap: 24px; }
+  .page-document .pd-card { min-width: 0; }
+  @media (max-width: 900px) {
+    .page-document .pd-columns { grid-template-columns: 1fr !important; }
+  }
+  {% for node in page_doc.nodes %}
+    {% if node.responsive.tablet %}
+      @media (max-width: 992px) { #{{ node.id | escape }} { {% for pair in node.responsive.tablet %}{{ pair[0] | replace: "Width", "-width" | replace: "Height", "-height" | replace: "fontSize", "font-size" | replace: "fontWeight", "font-weight" | replace: "lineHeight", "line-height" | replace: "letterSpacing", "letter-spacing" }}:{{ pair[1] | escape }};{% endfor %} } }
+    {% endif %}
+    {% if node.responsive.mobile %}
+      @media (max-width: 600px) { #{{ node.id | escape }} { {% for pair in node.responsive.mobile %}{{ pair[0] | replace: "Width", "-width" | replace: "Height", "-height" | replace: "fontSize", "font-size" | replace: "fontWeight", "font-weight" | replace: "lineHeight", "line-height" | replace: "letterSpacing", "letter-spacing" }}:{{ pair[1] | escape }};{% endfor %} } }
+    {% endif %}
+  {% endfor %}
+</style>
+<main id="main" class="page-document">
+  {% for node in page_doc.nodes %}{% include page-document-node.html node=node %}{% endfor %}
+</main>
