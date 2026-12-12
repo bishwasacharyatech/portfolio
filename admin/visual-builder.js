@@ -207,7 +207,7 @@
         h('div',{className:'vbe-frame',style:{width:width}},
           h('header',{className:'vbe-canvas-head'},
             h('small',null,'Website preview'),
-            h('h2',null('Bishwas Acharya')),
+            h('h2',null,'Bishwas Acharya'),
             h('p',null,'Select a section to edit its content and layout.')
           ),
           sections.length?sections.map(renderPreview):h('div',{className:'vbe-empty',style:{margin:16},},'Your page is empty. Add a section from the left panel.')
