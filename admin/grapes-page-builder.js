@@ -201,6 +201,40 @@
     ] });
     addBlock('pb-section', 'Section', 'Layout', { tagName: 'section', style: { padding: '48px 6%', 'max-width': '1200px', margin: '0 auto' }, components: [{ tagName: 'h2', components: [{ type: 'text', content: 'Section heading' }] }, { tagName: 'p', components: [{ type: 'text', content: 'Section content' }] }] });
     addBlock('pb-container', 'Container', 'Layout', { tagName: 'div', style: { width: '100%', 'max-width': '1100px', padding: '24px', margin: '0 auto' }, components: [{ type: 'text', content: 'Container content' }] });
+    addBlock('pb-hero', 'Hero section', 'Sections', {
+      tagName: 'section', style: { padding: '76px 7%', 'max-width': '1200px', margin: '0 auto', 'text-align': 'center', background: '#f1f5f9', color: '#0f172a', 'border-radius': '18px' },
+      components: [
+        { tagName: 'p', style: { 'font-size': '13px', 'font-weight': '700', 'text-transform': 'uppercase', 'letter-spacing': '2px' }, components: [{ type: 'text', content: 'A short introduction' }] },
+        { tagName: 'h1', style: { 'font-size': 'clamp(36px, 6vw, 64px)', 'font-weight': '800', 'line-height': '1.08', margin: '12px 0' }, components: [{ type: 'text', content: 'Your main headline' }] },
+        { tagName: 'p', style: { 'font-size': '18px', 'line-height': '1.7', 'max-width': '680px', margin: '0 auto 24px' }, components: [{ type: 'text', content: 'Explain what this page is about in one or two sentences.' }] },
+        { tagName: 'a', attributes: { href: '/contact.html', class: 'btn btn-primary' }, style: { display: 'inline-block', padding: '13px 22px', 'border-radius': '8px' }, components: [{ type: 'text', content: 'Get in touch' }] }
+      ]
+    });
+    addBlock('pb-columns', 'Two columns', 'Sections', {
+      tagName: 'section', style: { display: 'flex', 'flex-wrap': 'wrap', gap: '24px', padding: '32px 6%', 'max-width': '1200px', margin: '0 auto' },
+      components: [
+        { tagName: 'div', style: { flex: '1 1 280px', padding: '20px' }, components: [{ tagName: 'h2', components: [{ type: 'text', content: 'Left column' }] }, { tagName: 'p', components: [{ type: 'text', content: 'Add text, images, or links here.' }] }] },
+        { tagName: 'div', style: { flex: '1 1 280px', padding: '20px' }, components: [{ tagName: 'h2', components: [{ type: 'text', content: 'Right column' }] }, { tagName: 'p', components: [{ type: 'text', content: 'Add another piece of content here.' }] }] }
+      ]
+    });
+    addBlock('pb-card', 'Content card', 'Sections', {
+      tagName: 'div', style: { padding: '24px', background: '#ffffff', color: '#172033', border: '1px solid #dbe3ee', 'border-radius': '14px', 'box-shadow': '0 8px 24px rgba(15,23,42,0.08)', 'max-width': '360px' },
+      components: [{ tagName: 'h3', components: [{ type: 'text', content: 'Card heading' }] }, { tagName: 'p', style: { 'line-height': '1.65' }, components: [{ type: 'text', content: 'A short description for this card.' }] }, { tagName: 'a', attributes: { href: '/projects.html' }, components: [{ type: 'text', content: 'Learn more' }] }]
+    });
+    addBlock('pb-cta', 'Call to action', 'Sections', {
+      tagName: 'section', style: { padding: '36px', background: '#172554', color: '#ffffff', 'border-radius': '14px', 'text-align': 'center' },
+      components: [{ tagName: 'h2', style: { 'font-size': '30px' }, components: [{ type: 'text', content: 'Ready to take the next step?' }] }, { tagName: 'p', components: [{ type: 'text', content: 'Add a short sentence that explains what visitors should do next.' }] }, { tagName: 'a', attributes: { href: '/contact.html', class: 'btn btn-primary' }, style: { display: 'inline-block', padding: '12px 20px', background: '#60a5fa', color: '#0b1020', 'border-radius': '8px' }, components: [{ type: 'text', content: 'Contact me' }] }]
+    });
+    addBlock('pb-figure', 'Image with caption', 'Media', {
+      tagName: 'figure', style: { margin: '20px 0', 'max-width': '760px' },
+      components: [{ tagName: 'img', attributes: { src: 'https://placehold.co/1200x700/e8eef7/24344d?text=Choose+an+image', alt: 'Describe the image' }, style: { display: 'block', width: '100%', 'border-radius': '12px' } }, { tagName: 'figcaption', style: { 'font-size': '13px', color: '#64748b', 'margin-top': '8px' }, components: [{ type: 'text', content: 'Write an image caption.' }] }]
+    });
+    addBlock('pb-list', 'Bullet list', 'Basic elements', {
+      tagName: 'ul', style: { padding: '0 0 0 24px', 'line-height': '1.8' },
+      components: [{ tagName: 'li', components: [{ type: 'text', content: 'First item' }] }, { tagName: 'li', components: [{ type: 'text', content: 'Second item' }] }, { tagName: 'li', components: [{ type: 'text', content: 'Third item' }] }]
+    });
+    addBlock('pb-divider', 'Divider', 'Basic elements', { tagName: 'hr', style: { border: '0', 'border-top': '1px solid #cbd5e1', margin: '28px 0' } });
+    addBlock('pb-link', 'Text link', 'Basic elements', { tagName: 'a', attributes: { href: '/about.html' }, style: { color: '#2563eb', 'text-decoration': 'underline' }, components: [{ type: 'text', content: 'Edit this link' }] });
 
     editor.on('component:add', function (component) {
       if (component && component.get && component.get('tagName')) component.set('resizable', true);
@@ -262,6 +296,21 @@
         if (command === 'desktop') editor.setDevice('Desktop');
         if (command === 'tablet') editor.setDevice('Tablet');
         if (command === 'mobile') editor.setDevice('Mobile');
+        if (command === 'duplicate') {
+          var selected = editor.getSelected();
+          if (selected && selected.collection) {
+            var copy = selected.clone();
+            selected.collection.add(copy, { at: selected.index() + 1 });
+            editor.select(copy);
+          }
+        }
+        if (command === 'delete') {
+          var active = editor.getSelected();
+          if (active && active.parent && active.parent()) {
+            active.remove();
+            editor.select(null);
+          }
+        }
       });
     });
 
@@ -285,7 +334,9 @@
             h('button', { type: 'button', 'data-gpb-command': 'redo' }, 'Redo'),
             h('button', { type: 'button', 'data-gpb-command': 'desktop' }, 'Desktop'),
             h('button', { type: 'button', 'data-gpb-command': 'tablet' }, 'Tablet'),
-            h('button', { type: 'button', 'data-gpb-command': 'mobile' }, 'Mobile')
+            h('button', { type: 'button', 'data-gpb-command': 'mobile' }, 'Mobile'),
+            h('button', { type: 'button', 'data-gpb-command': 'duplicate' }, 'Duplicate'),
+            h('button', { type: 'button', 'data-gpb-command': 'delete' }, 'Delete selected')
           )
         ),
         h('div', { className: 'gpb-workspace' },
