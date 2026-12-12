@@ -3,11 +3,62 @@
  */
 (function () {
   'use strict';
-  if (!window.CMS || !window.React) return;
+  if (!window.CMS || !window.h || !window.createClass) {
+    console.error('Visual Website Editor: Decap CMS widget APIs are unavailable.');
+    return;
+  }
 
-  var React = window.React;
-  var h = React.createElement;
+  // Decap CMS exposes h/createClass, but does not expose its React runtime.
+  // Run the existing hook-style renderer inside a Decap-compatible class
+  // component so state/effects use the CMS's own React renderer.
+  var h = window.h;
+  var createClass = window.createClass;
   var Immutable = window.Immutable;
+  var currentInstance = null;
+  var hookCursor = 0;
+  var React = {
+    createElement: h,
+    Fragment: 'div',
+    useState: function(initialValue) {
+      var instance = currentInstance;
+      var index = hookCursor++;
+      var hooks = instance.__hookState || (instance.__hookState = []);
+      if (!(index in hooks)) hooks[index] = typeof initialValue === 'function' ? initialValue() : initialValue;
+      var setValue = function(nextValue) {
+        instance.setState(function() {
+          var nextHooks = (instance.__hookState || []).slice();
+          nextHooks[index] = typeof nextValue === 'function' ? nextValue(nextHooks[index]) : nextValue;
+          instance.__hookState = nextHooks;
+          return { __hookRevision: (instance.state.__hookRevision || 0) + 1 };
+        });
+      };
+      return [hooks[index], setValue];
+    },
+    useRef: function(initialValue) {
+      var instance = currentInstance;
+      var index = hookCursor++;
+      var hooks = instance.__hookState || (instance.__hookState = []);
+      if (!(index in hooks)) hooks[index] = { current: initialValue };
+      return hooks[index];
+    },
+    useEffect: function(effect, dependencies) {
+      var instance = currentInstance;
+      var index = hookCursor++;
+      var hooks = instance.__hookState || (instance.__hookState = []);
+      var previous = hooks[index];
+      var changed = !previous || !dependencies || dependencies.some(function(value, i) {
+        return !previous.dependencies || previous.dependencies[i] !== value;
+      }) || (previous && previous.dependencies && previous.dependencies.length !== dependencies.length);
+      if (changed) {
+        var record = { dependencies: dependencies ? dependencies.slice() : null, cleanup: previous && previous.cleanup };
+        hooks[index] = record;
+        instance.__pendingEffects.push(function() {
+          if (typeof record.cleanup === 'function') record.cleanup();
+          record.cleanup = effect();
+        });
+      }
+    }
+  };
   var useState = React.useState;
 
   function plain(value) {
@@ -86,6 +137,7 @@
   function injectStyles() {
     if (document.getElementById('visual-builder-styles')) return;
     var css = [
+      '.vbe-fragment{display:contents}',
       '.vbe{display:grid;grid-template-columns:220px minmax(320px,1fr) 290px;min-height:760px;background:#0b1020;color:#e5e7eb;border:1px solid #263653;border-radius:14px;overflow:hidden;font:13px/1.5 Inter,system-ui,sans-serif}',
       '.vbe *{box-sizing:border-box}.vbe button,.vbe input,.vbe textarea,.vbe select{font:inherit}.vbe button{cursor:pointer}',
       '.vbe-side,.vbe-inspector{padding:16px;background:#101a2d;min-width:0}.vbe-side{border-right:1px solid #263653}.vbe-inspector{border-left:1px solid #263653}',
@@ -330,7 +382,7 @@
       ),
       h('aside',{className:'vbe-inspector'},
         h('div',{className:'vbe-label'},'PROPERTIES'),
-        active?h(React.Fragment,null,
+        active?h(React.Fragment,{className:'vbe-fragment'},
           selectedItem!==null && itemFields[active.type] && active.items && active.items[selectedItem]
             ? h(React.Fragment,null,
                 h('h3',null,'Edit '+(active.type||'section').replace(/_/g,' ')+' item '+(selectedItem+1)),
@@ -401,6 +453,35 @@
     );
   }
 
-  window.CMS.registerWidget('visual_page_builder', VisualBuilderControl);
+  var VisualBuilderWidget = createClass({
+    getInitialState: function() {
+      this.__hookState = [];
+      this.__pendingEffects = [];
+      return { __hookRevision: 0 };
+    },
+    render: function() {
+      this.__pendingEffects = [];
+      currentInstance = this;
+      hookCursor = 0;
+      try {
+        return VisualBuilderControl(this.props);
+      } finally {
+        currentInstance = null;
+      }
+    },
+    componentDidMount: function() { this.runPendingEffects(); },
+    componentDidUpdate: function() { this.runPendingEffects(); },
+    runPendingEffects: function() {
+      var effects = this.__pendingEffects.splice(0);
+      effects.forEach(function(run) { run(); });
+    },
+    componentWillUnmount: function() {
+      (this.__hookState || []).forEach(function(hook) {
+        if (hook && typeof hook.cleanup === 'function') hook.cleanup();
+      });
+    }
+  });
+
+  window.CMS.registerWidget('visual_page_builder', VisualBuilderWidget);
   window.CMS.registerWidget('visual_design_tokens', VisualDesignControl);
 })();
