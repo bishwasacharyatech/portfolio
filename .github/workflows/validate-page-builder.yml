@@ -45,6 +45,10 @@ jobs:
         run: ruby scripts/validate-page-builder.rb
       - name: Run page-builder security tests
         run: ruby scripts/test-page-builder-validator.rb
+      - name: Validate global reusable components
+        run: ruby scripts/validate-reusable-components.rb
+      - name: Test global reusable component validation
+        run: ruby scripts/test-reusable-components-validator.rb
       - name: Validate Decap CMS configuration YAML
         run: |
           ruby -e 'require "yaml"; YAML.safe_load_file("admin/config.yml", aliases: true)'
