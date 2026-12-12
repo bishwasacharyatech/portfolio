@@ -138,13 +138,13 @@
     if (document.getElementById('visual-builder-styles')) return;
     var css = [
       '.vbe-fragment{display:contents}',
-      '.vbe{display:grid;grid-template-columns:minmax(0,1fr) 420px;min-height:760px;background:#0b1020;color:#e5e7eb;border:1px solid #263653;border-radius:14px;overflow:visible;font:13px/1.5 Inter,system-ui,sans-serif}',
-      '.vbe-inspector{grid-column:2;border-left:1px solid #263653;max-height:calc(100vh - 150px);overflow:auto}',
+      '.vbe{display:grid;grid-template-columns:minmax(0,1fr);min-height:0;background:#0b1020;color:#e5e7eb;border:1px solid #263653;border-radius:14px;overflow:visible;font:13px/1.5 Inter,system-ui,sans-serif}',
+      '.vbe-inspector{grid-column:1;border-top:1px solid #263653;max-height:none;overflow:visible}',
       '.vbe-main{position:relative;grid-column:1;grid-row:1;z-index:1;width:auto;min-width:0;overflow:auto;border:0;box-shadow:none}',
       '.vbe-frame{width:100%!important;min-height:0!important;height:calc(100vh - 190px);overflow:auto}',
       '.vbe-frame iframe{height:calc(100vh - 235px)!important}',
       '.vbe *{box-sizing:border-box}.vbe button,.vbe input,.vbe textarea,.vbe select{font:inherit}.vbe button{cursor:pointer}',
-      '.vbe-side,.vbe-inspector{grid-column:2;padding:16px;background:#101a2d;min-width:0}.vbe-side{border-left:1px solid #263653}.vbe-inspector{border-left:1px solid #263653}',
+      '.vbe-side,.vbe-inspector{grid-column:1;padding:16px;background:#101a2d;min-width:0}.vbe-side{border:0}.vbe-inspector{border-top:1px solid #263653}',
       '.vbe-label{font-size:10px;letter-spacing:1.4px;color:#8ea6c6;font-weight:800;text-transform:uppercase;margin:0 0 12px}',
       '.vbe-section-list{display:flex;flex-direction:column;gap:7px}.vbe-section-row{display:flex;gap:5px;align-items:center;padding:8px;border:1px solid #293b59;border-radius:9px;background:#14213a}',
       '.vbe-section-row.active{border-color:#60a5fa;background:#172d50}.vbe-pick{flex:1;text-align:left;background:none;border:0;color:#e5e7eb;padding:3px}.vbe-row-actions{display:flex;gap:2px}.vbe-row-actions button{border:0;background:transparent;color:#9fb2cc;padding:4px}',
@@ -159,8 +159,8 @@
       '.vbe-field{display:block;margin:0 0 12px}.vbe-field span{display:block;font-size:11px;color:#b8c8df;margin-bottom:5px}.vbe-field input,.vbe-field textarea,.vbe-field select{width:100%;padding:8px 9px;border:1px solid #354967;border-radius:7px;background:#0b1425;color:#f1f5f9;outline:none}.vbe-field textarea{min-height:76px;resize:vertical}.vbe-field input:focus,.vbe-field textarea:focus{border-color:#60a5fa}',
       '.vbe-inspector h3{font-size:14px;margin:0 0 14px}.vbe-muted{font-size:11px;color:#8ea3bf}.vbe-item-edit{border:1px solid #293b59;border-radius:8px;padding:10px;margin:10px 0}.vbe-danger{color:#fecaca!important;border-color:#7f1d1d!important}.vbe-empty{padding:28px;text-align:center;color:#94a3b8;border:1px dashed #3a4d6c;border-radius:9px}',
       '.vbe-check{display:flex;align-items:center;gap:8px;margin:10px 0;color:#cbd5e1}.vbe-check input{accent-color:#3b82f6}',
-      '@media(max-width:1050px){.vbe{grid-template-columns:minmax(0,1fr) 360px}.vbe-main{grid-column:1;grid-row:1;position:relative;width:auto;min-width:0;max-height:none}.vbe-side,.vbe-inspector{grid-column:2}.vbe-frame{height:650px}.vbe-frame iframe{height:600px!important}}',
-      '@media(max-width:650px){.vbe{display:flex;flex-direction:column}.vbe-main{order:1}.vbe-side{order:2}.vbe-inspector{order:3}.vbe-side,.vbe-inspector{border:0;border-bottom:1px solid #263653;grid-column:auto}.vbe-section-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.vbe-canvas-items{grid-template-columns:repeat(2,minmax(0,1fr))}.vbe-frame{min-height:450px;height:450px}.vbe-frame iframe{height:400px!important}}'
+      '@media(max-width:1050px){.vbe{grid-template-columns:minmax(0,1fr)}.vbe-side,.vbe-inspector{grid-column:1}}',
+      '@media(max-width:650px){.vbe{display:flex;flex-direction:column}.vbe-side,.vbe-inspector{border:0;border-bottom:1px solid #263653;grid-column:auto}.vbe-section-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.vbe-canvas-items{grid-template-columns:repeat(2,minmax(0,1fr))}}'
     ].join('');
     var style = document.createElement('style'); style.id = 'visual-builder-styles'; style.textContent = css; document.head.appendChild(style);
   }
@@ -222,6 +222,9 @@
     return '<div class="page-builder-section page-builder-section-'+index+'" data-vbe-section="'+index+'" style="'+inline+'">'+out+'</div>';
   }
 
+  window.VBEPreview = window.VBEPreview || {};
+  window.VBEPreview.renderDraftSection = renderDraftSection;
+
   function VisualBuilderControl(props) {
     injectStyles();
     var sections = plain(props.value);
@@ -260,44 +263,6 @@
     var undoState = useState([]), undoStack = undoState[0], setUndoStack = undoState[1];
     var redoState = useState([]), redoStack = redoState[0], setRedoStack = redoState[1];
     var active = sections[selected] || null;
-    var previewFrame = React.useRef(null);
-    var previewReadyState = useState(false), previewReady = previewReadyState[0], setPreviewReady = previewReadyState[1];
-    function updateLivePreview() {
-      var frame = previewFrame.current;
-      if (!frame || !previewReady) return;
-      try {
-        var doc = frame.contentDocument;
-        var main = doc && doc.querySelector('#main');
-        if (!main) return;
-        main.className = 'page-builder';
-        main.innerHTML = sections.map(function(section,index){return renderDraftSection(section,index,view);}).join('') || '<div class="container section"><p>Your page is empty. Add a section from the left panel.</p></div>';
-        var oldStyle = doc.getElementById('vbe-draft-preview-style');
-        if (oldStyle) oldStyle.remove();
-        var style = doc.createElement('style');
-        style.id = 'vbe-draft-preview-style';
-        style.textContent = '.page-builder-section{cursor:pointer;transition:outline .12s}.page-builder-section.vbe-selected{outline:3px solid #2563eb;outline-offset:-3px}.page-builder-section:hover{outline:2px dashed #60a5fa;outline-offset:-2px}';
-        doc.head.appendChild(style);
-        var selectedNode = main.querySelector('[data-vbe-section="'+selected+'"]');
-        if (selectedNode) selectedNode.classList.add('vbe-selected');
-        if (!main.__vbeClickBound) {
-          main.addEventListener('click', function(event) {
-            var node = event.target.closest('[data-vbe-section]');
-            if (!node) return;
-            event.preventDefault();
-            event.stopPropagation();
-            var index = Number(node.getAttribute('data-vbe-section'));
-            if (isFinite(index)) {
-              var event = new CustomEvent('vbe-draft-select-section', {detail:{index:index}});
-              window.dispatchEvent(event);
-            }
-          }, true);
-          main.__vbeClickBound = true;
-        }
-        main.querySelectorAll('a').forEach(function(link){link.addEventListener('click',function(event){event.preventDefault();});});
-      } catch (error) {
-        console.warn('Visual page preview could not be updated:', error);
-      }
-    }
     React.useEffect(function(){
       function selectDraftSection(event) {
         if (event.detail && typeof event.detail.index === 'number') { setSelected(event.detail.index); setSelectedItem(null); }
@@ -305,7 +270,9 @@
       window.addEventListener('vbe-draft-select-section', selectDraftSection);
       return function(){ window.removeEventListener('vbe-draft-select-section', selectDraftSection); };
     }, []);
-    React.useEffect(function(){ updateLivePreview(); }, [sections, selected, previewReady, view]);
+    React.useEffect(function(){
+      window.dispatchEvent(new CustomEvent('vbe-selected-section', { detail: { index: selected } }));
+    }, [selected]);
 
 
     var historySections = React.useRef(sections), historyUndo = React.useRef(undoStack), historyRedo = React.useRef(redoStack);
@@ -451,6 +418,15 @@
     return h('div',{className:'vbe'},
       h('aside',{className:'vbe-side'},
         h('div',{className:'vbe-label'},'PAGE STRUCTURE'),
+      h('div',{className:'vbe-toolbar'},
+        h('strong',null,'Canvas controls'),
+        h('div',{style:{display:'flex',gap:5,flexWrap:'wrap'}},
+          h('button',{type:'button',disabled:!undoStack.length,onClick:undo,title:'Undo last change'},'↶ Undo'),
+          h('button',{type:'button',disabled:!redoStack.length,onClick:redo,title:'Redo change'},'↷ Redo'),
+          ['desktop','tablet','mobile'].map(function(v){return h('button',{type:'button',key:v,className:view===v?'active':'',onClick:function(){setView(v);window.dispatchEvent(new CustomEvent('vbe-preview-view',{detail:{view:v}}));}},v[0].toUpperCase()+v.slice(1));})
+        )
+      ),
+
         h('div',{className:'vbe-section-list'},
           sections.map(function(section,index){
             return h('div',{className:'vbe-section-row'+(selected===index?' active':''),key:index,draggable:true,
@@ -467,20 +443,6 @@
         ),
         h('div',{style:{marginTop:18},className:'vbe-label'},'ADD SECTION'),
         typeButtons
-      ),
-      h('main',{className:'vbe-main'},
-        h('div',{className:'vbe-toolbar'},
-          h('strong',null,'Page layout preview'),
-          h('div',{style:{display:'flex',gap:5,flexWrap:'wrap'}},
-            h('button',{type:'button',disabled:!undoStack.length,onClick:undo,title:'Undo last change'},'↶ Undo'),
-            h('button',{type:'button',disabled:!redoStack.length,onClick:redo,title:'Redo change'},'↷ Redo'),
-            ['desktop','tablet','mobile'].map(function(v){return h('button',{type:'button',key:v,className:view===v?'active':'',onClick:function(){setView(v);}},v[0].toUpperCase()+v.slice(1));})
-          )
-        ),
-        h('div',{className:'vbe-frame',style:{width:width,overflow:'hidden',minHeight:680}},
-          h('div',{style:{padding:'7px 10px',background:'#111a2d',color:'#a9bdd8',fontSize:11}},'Live site preview · draft changes update here · not published'),
-          h('iframe',{ref:previewFrame,title:'Live website draft preview',src:'/',onLoad:function(){setPreviewReady(false);setTimeout(function(){setPreviewReady(true);},0);},style:{display:'block',width:'100%',height:760,border:0,background:'#0d1117'},sandbox:'allow-same-origin'})
-        )
       ),
       h('aside',{className:'vbe-inspector'},
         h('div',{className:'vbe-label'},'PROPERTIES'),

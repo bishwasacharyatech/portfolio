@@ -53,71 +53,113 @@
 })();
 
 
-// Section-based homepage preview.
+// Homepage visual canvas. The editable canvas lives in Decap's right preview pane;
+// the left editor pane keeps the section list and property controls.
 (function () {
-  if (!window.CMS) return;
-  var h = window.h || (window.React && window.React.createElement);
-  if (!h) return;
-
-  var style = [
-    '.pb-preview{padding:28px;background:#0b1020;color:#e5e7eb;font-family:Inter,system-ui,sans-serif;min-height:100vh}',
-    '.pb-top{max-width:900px;margin:0 auto 22px;display:flex;justify-content:space-between;align-items:center;gap:12px}',
-    '.pb-top small{color:#94a3b8;letter-spacing:1.5px;font-size:10px;font-weight:700}',
-    '.pb-section{max-width:900px;margin:0 auto 14px;padding:22px;border:1px solid #263653;border-radius:14px;background:#111a2d}',
-    '.pb-section h2{margin:6px 0 9px;color:#f8fafc;font-size:20px}',
-    '.pb-section p{margin:5px 0;color:#a8b6ca;font-size:13px;line-height:1.6}',
-    '.pb-type{font-size:10px;color:#60a5fa;letter-spacing:1.4px;font-weight:800;text-transform:uppercase}',
-    '.pb-items{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:9px;margin-top:14px}',
-    '.pb-item{padding:12px;border:1px solid #263653;border-radius:10px;background:#0d1628}',
-    '.pb-item strong{display:block;color:#e5e7eb;font-size:13px}',
-    '.pb-item span{display:block;color:#94a3b8;font-size:11px;margin-top:4px}',
-    '.pb-empty{padding:32px;text-align:center;border:1px dashed #42516b;border-radius:12px;color:#94a3b8}'
+  if (!window.CMS || !window.h || !window.createClass) return;
+  var h = window.h;
+  var createClass = window.createClass;
+  var previewCss = [
+    '.vbe-preview-shell{padding:14px;background:#0b1020;color:#e5e7eb;font-family:Inter,system-ui,sans-serif;min-height:100%}',
+    '.vbe-preview-top{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:0 0 12px}',
+    '.vbe-preview-top strong{font-size:11px;letter-spacing:1.4px;color:#93c5fd}',
+    '.vbe-preview-actions{display:flex;gap:5px;flex-wrap:wrap}',
+    '.vbe-preview-actions button{border:1px solid #344967;background:#15233b;color:#dbeafe;border-radius:7px;padding:7px 10px;cursor:pointer;font:12px system-ui,sans-serif}',
+    '.vbe-preview-actions button.active{background:#1d4ed8;border-color:#3b82f6;color:#fff}',
+    '.vbe-preview-viewport{margin:0 auto;max-width:100%;border:1px solid #263653;border-radius:10px;overflow:hidden;background:#0b1020;box-shadow:0 12px 35px #0005;transition:width .2s}',
+    '.vbe-preview-viewport iframe{display:block;width:100%;height:calc(100vh - 245px);min-height:560px;border:0;background:#0b1020}',
+    '@media(max-width:700px){.vbe-preview-shell{padding:8px}.vbe-preview-viewport iframe{height:620px;min-height:450px}}'
   ].join('');
-  window.CMS.registerPreviewStyle(style, { raw: true });
+  window.CMS.registerPreviewStyle(previewCss, { raw: true });
 
-  function PageBuilderPreview(props) {
-    var raw = props.entry.getIn(['data', 'sections']);
-    var sections = raw && raw.toJS ? raw.toJS() : [];
-    var nodes = [
-      h('div', { className: 'pb-top', key: 'top' },
-        h('div', null,
-          h('small', null, 'WEBSITE STUDIO'),
-          h('h2', { style: { margin: '5px 0 0', color: '#f8fafc' } }, 'Homepage structure')
-        ),
-        h('span', { className: 'pb-type' }, sections.length + ' SECTIONS')
-      )
-    ];
-
-    sections.forEach(function (section, index) {
-      var type = section.type || 'section';
-      var label = type.replace(/_/g, ' ');
-      var title = section.title || section.name || section.greeting || section.eyebrow || 'Untitled section';
-      var description = section.description || section.tagline || section.caption || '';
-      var children = [
-        h('div', { className: 'pb-type', key: 'type' }, (index + 1) + ' / ' + label),
-        h('h2', { key: 'title' }, title),
-        description ? h('p', { key: 'description' }, description) : null
-      ];
-      var items = section.items || [];
-      if (items.length) {
-        children.push(h('div', { className: 'pb-items', key: 'items' },
-          items.map(function (item, itemIndex) {
-            return h('div', { className: 'pb-item', key: itemIndex },
-              h('strong', null, item.title || item.value || item.label || 'Item'),
-              h('span', null, item.description || item.detail || item.kicker || '')
-            );
-          })
-        ));
+  var PageBuilderPreview = createClass({
+    getInitialState: function () { return { view: 'desktop', selectedIndex: 0 }; },
+    componentDidMount: function () {
+      var self = this;
+      this._host = window.parent && window.parent !== window ? window.parent : window;
+      this._viewListener = function (event) {
+        var next = event && event.detail && event.detail.view;
+        if (['desktop', 'tablet', 'mobile'].indexOf(next) !== -1) self.setState({ view: next });
+      };
+      this._selectedListener = function (event) {
+        var index = event && event.detail && event.detail.index;
+        if (typeof index === 'number') self.setState({ selectedIndex: index });
+      };
+      this._host.addEventListener('vbe-preview-view', this._viewListener);
+      this._host.addEventListener('vbe-selected-section', this._selectedListener);
+      this.updateCanvas();
+    },
+    componentDidUpdate: function () { this.updateCanvas(); },
+    componentWillUnmount: function () {
+      if (this._viewListener && this._host) this._host.removeEventListener('vbe-preview-view', this._viewListener);
+      if (this._selectedListener && this._host) this._host.removeEventListener('vbe-selected-section', this._selectedListener);
+    },
+    getSections: function () {
+      var raw = this.props.entry && this.props.entry.getIn(['data', 'sections']);
+      return raw && raw.toJS ? raw.toJS() : [];
+    },
+    updateCanvas: function () {
+      var frame = this._frame;
+      if (!frame || !frame.contentDocument) return;
+      try {
+        var doc = frame.contentDocument;
+        var main = doc.querySelector('#main');
+        if (!main) return;
+        var host = this._host || (window.parent && window.parent !== window ? window.parent : window);
+        var renderer = host.VBEPreview && host.VBEPreview.renderDraftSection;
+        if (typeof renderer !== 'function') return;
+        var sections = this.getSections();
+        main.className = 'page-builder';
+        main.innerHTML = sections.map(function (section, index) {
+          return renderer(section, index, this.state.view);
+        }, this).join('') || '<div class="container section"><p>Your page is empty. Add a section from the editor panel.</p></div>';
+        var oldStyle = doc.getElementById('vbe-draft-preview-style');
+        if (oldStyle) oldStyle.remove();
+        var style = doc.createElement('style');
+        style.id = 'vbe-draft-preview-style';
+        style.textContent = '.page-builder-section{cursor:pointer;transition:outline .12s}.page-builder-section.vbe-selected{outline:3px solid #2563eb;outline-offset:-3px}.page-builder-section:hover{outline:2px dashed #60a5fa;outline-offset:-2px}';
+        doc.head.appendChild(style);
+        var selectedNode = main.querySelector('[data-vbe-section="' + this.state.selectedIndex + '"]');
+        if (selectedNode) selectedNode.classList.add('vbe-selected');
+        if (!main.__vbeClickBound) {
+          main.addEventListener('click', function (event) {
+            var node = event.target.closest('[data-vbe-section]');
+            if (!node) return;
+            event.preventDefault();
+            event.stopPropagation();
+            var index = Number(node.getAttribute('data-vbe-section'));
+            if (isFinite(index) && host) {
+              host.dispatchEvent(new host.CustomEvent('vbe-draft-select-section', { detail: { index: index } }));
+            }
+          }, true);
+          main.__vbeClickBound = true;
+        }
+        main.querySelectorAll('a').forEach(function (link) {
+          link.addEventListener('click', function (event) { event.preventDefault(); });
+        });
+      } catch (error) {
+        console.warn('Visual page canvas could not be updated:', error);
       }
-      nodes.push(h('section', { className: 'pb-section', key: index }, children));
-    });
-
-    if (!sections.length) {
-      nodes.push(h('div', { className: 'pb-empty', key: 'empty' }, 'Add a section in the editor to begin building this page.'));
+    },
+    render: function () {
+      var self = this;
+      var sections = this.getSections();
+      var width = this.state.view === 'mobile' ? '375px' : this.state.view === 'tablet' ? '768px' : '100%';
+      return h('div', { className: 'vbe-preview-shell' },
+        h('div', { className: 'vbe-preview-top' },
+          h('strong', null, 'EDITABLE VISUAL CANVAS · ' + sections.length + ' SECTIONS'),
+          h('div', { className: 'vbe-preview-actions' },
+            ['desktop', 'tablet', 'mobile'].map(function (view) {
+              return h('button', { type: 'button', key: view, className: self.state.view === view ? 'active' : '', onClick: function () { self.setState({ view: view }); var host = self._host || (window.parent && window.parent !== window ? window.parent : window); host.dispatchEvent(new host.CustomEvent('vbe-preview-view', { detail: { view: view } })); } }, view[0].toUpperCase() + view.slice(1));
+            })
+          )
+        ),
+        h('div', { className: 'vbe-preview-viewport', style: { width: width } },
+          h('iframe', { ref: function (node) { self._frame = node; }, title: 'Editable homepage visual canvas', src: '/', onLoad: function () { self.updateCanvas(); }, sandbox: 'allow-same-origin' })
+        )
+      );
     }
-    return h('div', { className: 'pb-preview' }, nodes);
-  }
+  });
 
-  // FIXED: The registration ID must match the file name defined in config.yml (home), not the collection name
   window.CMS.registerPreviewTemplate('home', PageBuilderPreview);
 })();
