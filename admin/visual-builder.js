@@ -18,7 +18,7 @@
   var hookCursor = 0;
   var React = {
     createElement: h,
-    Fragment: 'div',
+    Fragment: function VBEFragment(props) { return h('div', {style:{display:'contents'}}, props.children); },
     useState: function(initialValue) {
       var instance = currentInstance;
       var index = hookCursor++;
@@ -140,7 +140,7 @@
       '.vbe-fragment{display:contents}',
       '.vbe{display:grid;grid-template-columns:minmax(0,1fr) 420px;min-height:760px;background:#0b1020;color:#e5e7eb;border:1px solid #263653;border-radius:14px;overflow:visible;font:13px/1.5 Inter,system-ui,sans-serif}',
       '.vbe-inspector{grid-column:2;border-left:1px solid #263653;max-height:calc(100vh - 150px);overflow:auto}',
-      '.vbe-main{position:fixed;z-index:1000;top:132px;left:0;right:420px;bottom:0;width:auto;min-width:0;overflow:auto;border-left:1px solid #263653;box-shadow:-12px 0 32px #0004}',
+      '.vbe-main{position:relative;grid-column:1;grid-row:1;z-index:1;width:auto;min-width:0;overflow:auto;border:0;box-shadow:none}',
       '.vbe-frame{width:100%!important;min-height:0!important;height:calc(100vh - 190px);overflow:auto}',
       '.vbe-frame iframe{height:calc(100vh - 235px)!important}',
       '.vbe *{box-sizing:border-box}.vbe button,.vbe input,.vbe textarea,.vbe select{font:inherit}.vbe button{cursor:pointer}',
@@ -159,8 +159,8 @@
       '.vbe-field{display:block;margin:0 0 12px}.vbe-field span{display:block;font-size:11px;color:#b8c8df;margin-bottom:5px}.vbe-field input,.vbe-field textarea,.vbe-field select{width:100%;padding:8px 9px;border:1px solid #354967;border-radius:7px;background:#0b1425;color:#f1f5f9;outline:none}.vbe-field textarea{min-height:76px;resize:vertical}.vbe-field input:focus,.vbe-field textarea:focus{border-color:#60a5fa}',
       '.vbe-inspector h3{font-size:14px;margin:0 0 14px}.vbe-muted{font-size:11px;color:#8ea3bf}.vbe-item-edit{border:1px solid #293b59;border-radius:8px;padding:10px;margin:10px 0}.vbe-danger{color:#fecaca!important;border-color:#7f1d1d!important}.vbe-empty{padding:28px;text-align:center;color:#94a3b8;border:1px dashed #3a4d6c;border-radius:9px}',
       '.vbe-check{display:flex;align-items:center;gap:8px;margin:10px 0;color:#cbd5e1}.vbe-check input{accent-color:#3b82f6}',
-      '@media(max-width:1050px){.vbe{grid-template-columns:190px minmax(0,1fr)}.vbe-main{position:relative;top:auto;right:auto;bottom:auto;grid-column:1/-1;width:auto;min-width:0;max-height:none}.vbe-inspector{grid-column:1/-1;border-left:0;border-top:1px solid #263653;max-height:none}.vbe-frame{height:650px}.vbe-frame iframe{height:600px!important}}',
-      '@media(max-width:650px){.vbe{display:block}.vbe-side,.vbe-inspector{border:0;border-bottom:1px solid #263653}.vbe-section-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.vbe-canvas-items{grid-template-columns:repeat(2,minmax(0,1fr))}.vbe-frame{min-height:450px;height:450px}.vbe-frame iframe{height:400px!important}}'
+      '@media(max-width:1050px){.vbe{grid-template-columns:minmax(0,1fr) 360px}.vbe-main{grid-column:1;grid-row:1;position:relative;width:auto;min-width:0;max-height:none}.vbe-side,.vbe-inspector{grid-column:2}.vbe-frame{height:650px}.vbe-frame iframe{height:600px!important}}',
+      '@media(max-width:650px){.vbe{display:flex;flex-direction:column}.vbe-main{order:1}.vbe-side{order:2}.vbe-inspector{order:3}.vbe-side,.vbe-inspector{border:0;border-bottom:1px solid #263653;grid-column:auto}.vbe-section-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.vbe-canvas-items{grid-template-columns:repeat(2,minmax(0,1fr))}.vbe-frame{min-height:450px;height:450px}.vbe-frame iframe{height:400px!important}}'
     ].join('');
     var style = document.createElement('style'); style.id = 'visual-builder-styles'; style.textContent = css; document.head.appendChild(style);
   }
@@ -180,9 +180,14 @@
         if (style[responsiveKey] !== undefined && style[responsiveKey] !== '') style[key] = style[responsiveKey];
       });
     }
+    function safeCssValue(value) {
+      var text = String(value == null ? '' : value).trim();
+      if (!text || /[;{}<>\"'()\\\\\\r\\n]/.test(text) || /(?:url|expression|javascript|@import)/i.test(text)) return null;
+      return text;
+    }
     var inline = ['background','color','textAlign','borderRadius','width','maxWidth','minHeight','padding','margin','position','top','zIndex','fontSize','fontWeight','lineHeight','letterSpacing','boxShadow','opacity']
-      .filter(function(k){return style[k] !== undefined && style[k] !== '';})
-      .map(function(k){return (k === 'textAlign' ? 'text-align' : k === 'borderRadius' ? 'border-radius' : k === 'maxWidth' ? 'max-width' : k === 'minHeight' ? 'min-height' : k === 'zIndex' ? 'z-index' : k.replace(/[A-Z]/g,function(c){return '-'+c.toLowerCase();}))+':'+e(style[k]);}).join(';');
+      .filter(function(k){return safeCssValue(style[k]) !== null;})
+      .map(function(k){return (k === 'textAlign' ? 'text-align' : k === 'borderRadius' ? 'border-radius' : k === 'maxWidth' ? 'max-width' : k === 'minHeight' ? 'min-height' : k === 'zIndex' ? 'z-index' : k.replace(/[A-Z]/g,function(c){return '-'+c.toLowerCase();}))+':'+e(safeCssValue(style[k]));}).join(';');
     var out = '', cards = function(list, fn){return '<div class="grid grid-3">'+list.map(fn).join('')+'</div>';};
     var heading = function(){return '<div class="section-head reveal"><div>'+(s.eyebrow?'<div class="eyebrow">'+e(s.eyebrow)+'</div>':'')+(s.title?'<h2>'+e(s.title)+' '+(s.highlight?'<span class="accent">'+e(s.highlight)+'</span>':'')+'</h2>':'')+'</div>'+(s.description?'<p>'+e(s.description)+'</p>':'')+'</div>';};
     if (s.enabled === false) return '';
@@ -303,30 +308,29 @@
     React.useEffect(function(){ updateLivePreview(); }, [sections, selected, previewReady, view]);
 
 
+    var historySections = React.useRef(sections), historyUndo = React.useRef(undoStack), historyRedo = React.useRef(redoStack);
+    historySections.current = sections; historyUndo.current = undoStack; historyRedo.current = redoStack;
     function commit(next) {
-      if (!historyTimer.current) setUndoStack(undoStack.concat([sections]).slice(-50));
+      if (!historyTimer.current) { var nextUndo = historyUndo.current.concat([historySections.current]).slice(-50); historyUndo.current = nextUndo; setUndoStack(nextUndo); }
       if (historyTimer.current) clearTimeout(historyTimer.current);
       historyTimer.current = setTimeout(function(){ historyTimer.current = null; }, 650);
-      setRedoStack([]);
-      saveValue(next, props.onChange);
+      historyRedo.current = []; setRedoStack([]); historySections.current = next; saveValue(next, props.onChange);
     }
     function undo() {
-      if (!undoStack.length) return;
+      var stack = historyUndo.current; if (!stack.length) return;
       if (historyTimer.current) { clearTimeout(historyTimer.current); historyTimer.current = null; }
-      var previous = undoStack[undoStack.length - 1];
-      setUndoStack(undoStack.slice(0, -1));
-      setRedoStack(redoStack.concat([sections]).slice(-50));
-      setSelectedItem(null);
-      saveValue(previous, props.onChange);
+      var previous = stack[stack.length - 1], current = historySections.current;
+      historyUndo.current = stack.slice(0, -1); setUndoStack(historyUndo.current);
+      historyRedo.current = historyRedo.current.concat([current]).slice(-50); setRedoStack(historyRedo.current);
+      historySections.current = previous; setSelectedItem(null); saveValue(previous, props.onChange);
     }
     function redo() {
-      if (!redoStack.length) return;
+      var stack = historyRedo.current; if (!stack.length) return;
       if (historyTimer.current) { clearTimeout(historyTimer.current); historyTimer.current = null; }
-      var next = redoStack[redoStack.length - 1];
-      setRedoStack(redoStack.slice(0, -1));
-      setUndoStack(undoStack.concat([sections]).slice(-50));
-      setSelectedItem(null);
-      saveValue(next, props.onChange);
+      var next = stack[stack.length - 1], current = historySections.current;
+      historyRedo.current = stack.slice(0, -1); setRedoStack(historyRedo.current);
+      historyUndo.current = historyUndo.current.concat([current]).slice(-50); setUndoStack(historyUndo.current);
+      historySections.current = next; setSelectedItem(null); saveValue(next, props.onChange);
     }
     function patch(index, key, value) {
       var next = sections.map(function (s,i) { return i === index ? Object.assign({},s,(function(){var o={};o[key]=value;return o;})()) : s; });
@@ -475,7 +479,7 @@
         ),
         h('div',{className:'vbe-frame',style:{width:width,overflow:'hidden',minHeight:680}},
           h('div',{style:{padding:'7px 10px',background:'#111a2d',color:'#a9bdd8',fontSize:11}},'Live site preview · draft changes update here · not published'),
-          h('iframe',{ref:previewFrame,title:'Live website draft preview',src:'/',onLoad:function(){setPreviewReady(true);},style:{display:'block',width:'100%',height:760,border:0,background:'#0d1117'},sandbox:'allow-same-origin'})
+          h('iframe',{ref:previewFrame,title:'Live website draft preview',src:'/',onLoad:function(){setPreviewReady(false);setTimeout(function(){setPreviewReady(true);},0);},style:{display:'block',width:'100%',height:760,border:0,background:'#0d1117'},sandbox:'allow-same-origin'})
         )
       ),
       h('aside',{className:'vbe-inspector'},
@@ -581,5 +585,6 @@
   });
 
   window.CMS.registerWidget('visual_page_builder', VisualBuilderWidget);
-  window.CMS.registerWidget('visual_design_tokens', VisualDesignControl);
+  var VisualDesignWidget = createClass({ render: function() { return VisualDesignControl(this.props); } });
+  window.CMS.registerWidget('visual_design_tokens', VisualDesignWidget);
 })();
