@@ -76,16 +76,17 @@
     getInitialState: function () { return { view: 'desktop' }; },
     componentDidMount: function () {
       var self = this;
+      this._host = window.parent && window.parent !== window ? window.parent : window;
       this._viewListener = function (event) {
         var next = event && event.detail && event.detail.view;
         if (['desktop', 'tablet', 'mobile'].indexOf(next) !== -1) self.setState({ view: next });
       };
-      window.addEventListener('vbe-preview-view', this._viewListener);
+      this._host.addEventListener('vbe-preview-view', this._viewListener);
       this.updateCanvas();
     },
     componentDidUpdate: function () { this.updateCanvas(); },
     componentWillUnmount: function () {
-      if (this._viewListener) window.removeEventListener('vbe-preview-view', this._viewListener);
+      if (this._viewListener && this._host) this._host.removeEventListener('vbe-preview-view', this._viewListener);
     },
     getSections: function () {
       var raw = this.props.entry && this.props.entry.getIn(['data', 'sections']);
@@ -98,7 +99,8 @@
         var doc = frame.contentDocument;
         var main = doc.querySelector('#main');
         if (!main) return;
-        var renderer = window.VBEPreview && window.VBEPreview.renderDraftSection;
+        var host = this._host || (window.parent && window.parent !== window ? window.parent : window);
+        var renderer = host.VBEPreview && host.VBEPreview.renderDraftSection;
         if (typeof renderer !== 'function') return;
         var sections = this.getSections();
         main.className = 'page-builder';
@@ -118,8 +120,8 @@
             event.preventDefault();
             event.stopPropagation();
             var index = Number(node.getAttribute('data-vbe-section'));
-            if (isFinite(index) && window.parent) {
-              window.parent.dispatchEvent(new window.parent.CustomEvent('vbe-draft-select-section', { detail: { index: index } }));
+            if (isFinite(index) && host) {
+              host.dispatchEvent(new host.CustomEvent('vbe-draft-select-section', { detail: { index: index } }));
             }
           }, true);
           main.__vbeClickBound = true;
@@ -140,7 +142,7 @@
           h('strong', null, 'EDITABLE VISUAL CANVAS · ' + sections.length + ' SECTIONS'),
           h('div', { className: 'vbe-preview-actions' },
             ['desktop', 'tablet', 'mobile'].map(function (view) {
-              return h('button', { type: 'button', key: view, className: self.state.view === view ? 'active' : '', onClick: function () { self.setState({ view: view }); window.dispatchEvent(new CustomEvent('vbe-preview-view', { detail: { view: view } })); } }, view[0].toUpperCase() + view.slice(1));
+              return h('button', { type: 'button', key: view, className: self.state.view === view ? 'active' : '', onClick: function () { self.setState({ view: view }); var host = self._host || (window.parent && window.parent !== window ? window.parent : window); host.dispatchEvent(new host.CustomEvent('vbe-preview-view', { detail: { view: view } })); } }, view[0].toUpperCase() + view.slice(1));
             })
           )
         ),
