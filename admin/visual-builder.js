@@ -74,7 +74,7 @@
     if (type === 'cta') return Object.assign(base,{title:'Let’s work together',description:'Add a short message.',button_label:'Contact me',button_url:'contact.html'});
     if (type === 'text') return Object.assign(base,{title:'Section heading',body:'Write your content here.'});
     if (type === 'image_banner') return Object.assign(base,{image:'',alt:'',caption:''});
-    if (type === 'component') return Object.assign(base,{component_id:'example-component'});
+    if (type === 'component') return Object.assign(base,{component_id:''});
     if (type === 'stats') return Object.assign(base,{title:'By the numbers',items:[{label:'Projects',value:'0',description:'Add a description'}]});
     if (type === 'timeline') return Object.assign(base,{title:'My journey',items:[{period:'2026',title:'Milestone',description:'Describe this milestone.'}]});
     if (type === 'testimonials') return Object.assign(base,{title:'What people say',items:[{quote:'Add a testimonial.',name:'Name',role:'Role'}]});
