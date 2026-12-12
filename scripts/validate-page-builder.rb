@@ -24,7 +24,7 @@ end
 def validate_url(value, path)
   return if value.nil? || value == ""
   return if value.is_a?(String) &&
-    (value.start_with?("/", "#", "./", "../") ||
+    (value.start_with?("/", "#", "./", "../") || value.match?(%r{\A(?!//)(?!.*\.\.)[A-Za-z0-9._/-]+\z}) ||
      value.match?(%r{\Ahttps://}i) ||
      value.match?(%r{\Amailto:}i) ||
      value.match?(%r{\Atel:}i))
