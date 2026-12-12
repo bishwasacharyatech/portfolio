@@ -107,6 +107,7 @@ jobs:
 
       - name: Verify builder renderer and remove CI fixture
         run: |
+          sudo chown -R "$(id -u):$(id -g)" ./_site
           test -f ./_site/builder-smoke-test.html
           grep -q "Builder renderer works" ./_site/builder-smoke-test.html
           grep -q 'href="/contact.html"' ./_site/builder-smoke-test.html
@@ -114,7 +115,6 @@ jobs:
 
       - name: Add isolated builder preview
         run: |
-          sudo chown -R "$(id -u):$(id -g)" ./_site
           mkdir -p ./_site/preview
           cp -R ./preview-source/builder-prototype/. ./_site/preview/
 
