@@ -234,7 +234,7 @@
         return h('div',{className:'vbe-field',key:key},
           h('span',null,label),
           h('input',{type:'search',value:componentSearch,placeholder:'Search published components…',onChange:function(e){setComponentSearch(e.target.value);}}),
-          h('select',{value:currentExists ? value : '',disabled:componentStatus!=='ready'||!componentOptions.length,onChange:function(e){onValue(e.target.value);},style:{marginTop:7}},
+          h('select',{value:currentComponent ? value : '',disabled:componentStatus!=='ready'||!componentOptions.length,onChange:function(e){onValue(e.target.value);},style:{marginTop:7}},
             h('option',{value:''},componentStatus==='loading'?'Loading library…':componentStatus==='error'?'Library could not be loaded':'Choose a published component…'),
             visibleOptions.map(function(item){return h('option',{key:item.id,value:item.id},(item.name||item.title||item.id)+' · '+item.type+' · '+item.id);})
           ),
