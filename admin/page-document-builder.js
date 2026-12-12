@@ -155,7 +155,7 @@
       propertyFields.push(h('h4',{key:'layout-title'},'Layout & appearance'));
       ['width','maxWidth','minHeight','padding','margin','gap','display','flexDirection','justifyContent','alignItems','fontSize','fontWeight','lineHeight','color','background','borderRadius','boxShadow'].forEach(function(k){propertyFields.push(field(k,k,'style'));});
       propertyFields.push(h('h4',{key:'responsive-title'},'Responsive override · '+view));
-      if(view!=='desktop') ['width','maxWidth','minHeight','padding','margin','fontSize','lineHeight'].forEach(function(k){
+      if(view!=='desktop') ['width','maxWidth','minHeight','padding','paddingTop','paddingRight','paddingBottom','paddingLeft','margin','marginTop','marginRight','marginBottom','marginLeft','gap','fontSize','lineHeight','transform'].forEach(function(k){
         var responsive=Object.assign({},active.responsive||{}), current=Object.assign({},responsive[view]||{});
         propertyFields.push(h('label',{className:'pde-field',key:'responsive-'+k},h('span',null,k),h('input',{value:current[k]||'',onChange:function(e){var r=Object.assign({},active.responsive||{}),bp=Object.assign({},r[view]||{});bp[k]=e.target.value;r[view]=bp;patch(selected,'responsive',view,r[view]);}})));
       });
