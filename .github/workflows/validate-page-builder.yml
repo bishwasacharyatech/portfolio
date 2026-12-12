@@ -71,6 +71,8 @@ jobs:
         run: node --check admin/visual-builder.js
       - name: Check nested page editor JavaScript syntax
         run: node --check admin/page-document-builder.js
+      - name: Test visual editor drag-and-drop rules
+        run: node scripts/test-page-document-editor.js
       - name: Build Jekyll site without deploying
         uses: actions/jekyll-build-pages@v1
         with:
