@@ -121,7 +121,10 @@
       commit(next);
     }
     function responsiveStyleKey(key) {
-      return view === 'desktop' ? key : view + key.charAt(0).toUpperCase() + key.slice(1);
+      var responsiveKeys = ['width','maxWidth','minHeight','padding','margin','fontSize','lineHeight','letterSpacing'];
+      return view !== 'desktop' && responsiveKeys.indexOf(key) !== -1
+        ? view + key.charAt(0).toUpperCase() + key.slice(1)
+        : key;
     }
     function styleValue(key) {
       var style = active && active.style || {};
