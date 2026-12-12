@@ -24,3 +24,10 @@ No static-site editor can be made "hack-proof". These controls reduce risk and m
 ## Current implementation boundary
 
 The current GrapesJS page is a browser-only prototype. It has no server-side GitHub write path and does not publish. Local drafts are not an authenticated or secure publishing mechanism. The validation workflow in this change protects the structured homepage data; it does not by itself secure an eventual GitHub integration.
+
+
+## Editorial workflow requirement
+
+The CMS is configured to use Decap's editorial workflow so saves create GitHub draft branches and pull requests instead of committing directly to `main`. Publishing is a separate approval/merge action. This applies to every Decap CMS collection, not only the homepage visual builder.
+
+The DecapBridge GitHub access token must include repository Contents read/write and Pull Requests read/write permissions for this workflow. The token must remain inside DecapBridge; it must never be copied into browser JavaScript, localStorage, or the repository. If the current DecapBridge token lacks Pull Requests permission, the owner must update its fine-grained repository permissions in the DecapBridge dashboard before the CMS can create or merge draft pull requests.
