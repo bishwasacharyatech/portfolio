@@ -67,7 +67,7 @@ jobs:
           builder_content:
             version: 1
             nodes:
-              - tag: main
+              - tag: section
                 attributes:
                   class: builder-smoke
                 style:
