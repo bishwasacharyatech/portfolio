@@ -84,7 +84,7 @@ data.fetch("sections").each_with_index do |section, index|
   fail_with("#{path}.type is unsupported") unless ALLOWED_TYPES.include?(section["type"])
   if section["type"] == "component"
     component_id = section["component_id"]
-    fail_with("#{path}.component_id must be a lowercase slug") unless component_id.is_a?(String) && component_id.match?(/\\A[a-z0-9]+(?:-[a-z0-9]+)*\\z/)
+    fail_with("#{path}.component_id must be a lowercase slug") unless component_id.is_a?(String) && component_id.match?(/\A[a-z0-9]+(?:-[a-z0-9]+)*\z/)
   end
 
   if section["style"]
