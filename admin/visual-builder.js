@@ -182,7 +182,7 @@
     }
     function safeCssValue(value) {
       var text = String(value == null ? '' : value).trim();
-      if (!text || /[;{}<>"'()]/.test(text) || text.indexOf('\\\\') !== -1 || /[\\r\\n]/.test(text) || /(?:url|expression|javascript|@import)/i.test(text)) return null;
+      if (!text || /[;{}<>"'()]/.test(text) || text.indexOf(String.fromCharCode(92)) !== -1 || /[\\r\\n]/.test(text) || /(?:url|expression|javascript|@import)/i.test(text)) return null;
       return text;
     }
     var inline = ['background','color','textAlign','borderRadius','width','maxWidth','minHeight','padding','margin','position','top','zIndex','fontSize','fontWeight','lineHeight','letterSpacing','boxShadow','opacity']
