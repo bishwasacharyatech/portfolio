@@ -65,8 +65,8 @@
         onClick:function(e){e.stopPropagation();select(n.id);},
         onDragStart:function(e){e.dataTransfer.setData('text/plain',n.id);drag(n.id);},
         style:previewStyle,
-        onDragOver:function(e){if(CONTAINERS.indexOf(n.type)!==-1){e.preventDefault();}},
-        onDrop:function(e){if(CONTAINERS.indexOf(n.type)!==-1){e.preventDefault();e.stopPropagation();drop(e.dataTransfer.getData('text/plain'),n.id);}},
+        onDragOver:function(e){e.preventDefault();},
+        onDrop:function(e){e.preventDefault();e.stopPropagation();drop(e.dataTransfer.getData('text/plain'),n.id);},
         title:'Select '+n.type},
         h('div',{className:'pde-node-label'},(n.name||n.type)+' · '+n.type),
         n.type==='heading'?h('div',{className:'pde-preview-heading'},n.props.text||'Heading'):
