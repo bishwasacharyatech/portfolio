@@ -84,8 +84,12 @@
     var ss=useState(initial[0]&&initial[0].id||null), selected=ss[0], setSelected=ss[1];
     var vs=useState('desktop'), view=vs[0], setView=vs[1];
     var ds=useState(null), dragging=ds[0], setDragging=ds[1];
+    var hs=useState([]), history=hs[0], setHistory=hs[1];
+    var rs=useState([]), redoStack=rs[0], setRedoStack=rs[1];
     var active=findNode(nodes,selected);
-    function commit(next) { setNodes(next); props.onChange(Immutable&&Immutable.fromJS?Immutable.fromJS(next):next); }
+    function commit(next) { setHistory(history.concat([nodes]).slice(-50)); setRedoStack([]); setNodes(next); props.onChange(Immutable&&Immutable.fromJS?Immutable.fromJS(next):next); }
+    function undo() { if(!history.length)return; var prev=history[history.length-1]; setHistory(history.slice(0,-1)); setRedoStack(redoStack.concat([nodes]).slice(-50)); setNodes(prev); props.onChange(Immutable&&Immutable.fromJS?Immutable.fromJS(prev):prev); }
+    function redo() { if(!redoStack.length)return; var next=redoStack[redoStack.length-1]; setRedoStack(redoStack.slice(0,-1)); setHistory(history.concat([nodes]).slice(-50)); setNodes(next); props.onChange(Immutable&&Immutable.fromJS?Immutable.fromJS(next):next); }
     function patch(idValue,part,key,value) {
       var n=findNode(nodes,idValue); if(!n)return;
       var changed=Object.assign({},n); changed[part]=Object.assign({},n[part]||{}); changed[part][key]=value;
@@ -93,6 +97,8 @@
     }
     function add(type,parent) {
       var n=defaults(type), next;
+      var parentNode=parent?findNode(nodes,parent):null;
+      if(parentNode && ['grid','columns'].indexOf(parentNode.type)!==-1 && ['column','card'].indexOf(type)===-1) parent=null;
       if(parent && CONTAINERS.indexOf((findNode(nodes,parent)||{}).type)!==-1) {
         next=patchTree(nodes,parent,(function(){var p=findNode(nodes,parent);return Object.assign({},p,{children:(p.children||[]).concat([n])});})());
       } else next=nodes.concat([n]);
@@ -153,6 +159,7 @@
       h('div',{className:'pde-topbar'},
         h('strong',null,'Page canvas'),
         h('div',null,['desktop','tablet','mobile'].map(function(v){return h('button',{key:v,type:'button',className:view===v?'active':'',onClick:function(){setView(v);}},v); })),
+        h('div',null,h('button',{type:'button',disabled:!history.length,onClick:undo},'Undo'),h('button',{type:'button',disabled:!redoStack.length,onClick:redo},'Redo')),
         h('span',{className:'pde-note'},'Changes are saved as a Decap CMS draft. Publish through the CMS workflow.')
       ),
       h('div',{className:'pde-layout'},
@@ -163,7 +170,6 @@
         )),
         h('aside',{className:'pde-panel pde-inspector'},h('h3',null,'Inspector'),
           active?h(React.Fragment,null,h('p',{className:'pde-selected'},active.type+' · '+active.id),
-            field('Element name','name','node'),
             h('label',{className:'pde-field'},h('span',null,'Element name'),h('input',{value:active.name||'',onChange:function(e){commit(patchTree(nodes,selected,Object.assign({},active,{name:e.target.value})));}})),
             propertyFields,
             h('div',{className:'pde-actions'},h('button',{type:'button',onClick:duplicate},'Duplicate'),h('button',{type:'button',className:'danger',onClick:remove},'Delete'))
