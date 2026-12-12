@@ -24,6 +24,9 @@ const { chromium } = require("playwright");
     const builderLink = page.locator('a[href="./#/edit/page_builder/home"]');
     await builderLink.waitFor({ state: "visible" });
     assert.match(await builderLink.innerText(), /Open Visual Page Builder/i);
+    const customPagesLink = page.locator('a[href="./#/collections/builder_pages"]');
+    await customPagesLink.waitFor({ state: "visible" });
+    assert.match(await customPagesLink.innerText(), /Create \/ Manage Pages/i);
 
     const configResponse = await page.request.get(
       "http://127.0.0.1:4173/admin/config.yml"
