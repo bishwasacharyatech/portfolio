@@ -138,13 +138,13 @@
     if (document.getElementById('visual-builder-styles')) return;
     var css = [
       '.vbe-fragment{display:contents}',
-      '.vbe{display:grid;grid-template-columns:175px minmax(0,1fr);min-height:760px;background:#0b1020;color:#e5e7eb;border:1px solid #263653;border-radius:14px;overflow:visible;font:13px/1.5 Inter,system-ui,sans-serif}',
-      '.vbe-inspector{grid-column:2;border-left:0;max-height:calc(100vh - 150px);overflow:auto}',
-      '.vbe-main{position:fixed;z-index:1000;top:132px;right:0;bottom:0;width:calc(100vw - 600px);min-width:48vw;overflow:auto;border-left:1px solid #263653;box-shadow:-12px 0 32px #0004}',
+      '.vbe{display:grid;grid-template-columns:minmax(0,1fr) 420px;min-height:760px;background:#0b1020;color:#e5e7eb;border:1px solid #263653;border-radius:14px;overflow:visible;font:13px/1.5 Inter,system-ui,sans-serif}',
+      '.vbe-inspector{grid-column:2;border-left:1px solid #263653;max-height:calc(100vh - 150px);overflow:auto}',
+      '.vbe-main{position:fixed;z-index:1000;top:132px;left:0;right:420px;bottom:0;width:auto;min-width:0;overflow:auto;border-left:1px solid #263653;box-shadow:-12px 0 32px #0004}',
       '.vbe-frame{width:100%!important;min-height:0!important;height:calc(100vh - 190px);overflow:auto}',
       '.vbe-frame iframe{height:calc(100vh - 235px)!important}',
       '.vbe *{box-sizing:border-box}.vbe button,.vbe input,.vbe textarea,.vbe select{font:inherit}.vbe button{cursor:pointer}',
-      '.vbe-side,.vbe-inspector{padding:16px;background:#101a2d;min-width:0}.vbe-side{border-right:1px solid #263653}.vbe-inspector{border-left:1px solid #263653}',
+      '.vbe-side,.vbe-inspector{grid-column:2;padding:16px;background:#101a2d;min-width:0}.vbe-side{border-left:1px solid #263653}.vbe-inspector{border-left:1px solid #263653}',
       '.vbe-label{font-size:10px;letter-spacing:1.4px;color:#8ea6c6;font-weight:800;text-transform:uppercase;margin:0 0 12px}',
       '.vbe-section-list{display:flex;flex-direction:column;gap:7px}.vbe-section-row{display:flex;gap:5px;align-items:center;padding:8px;border:1px solid #293b59;border-radius:9px;background:#14213a}',
       '.vbe-section-row.active{border-color:#60a5fa;background:#172d50}.vbe-pick{flex:1;text-align:left;background:none;border:0;color:#e5e7eb;padding:3px}.vbe-row-actions{display:flex;gap:2px}.vbe-row-actions button{border:0;background:transparent;color:#9fb2cc;padding:4px}',
