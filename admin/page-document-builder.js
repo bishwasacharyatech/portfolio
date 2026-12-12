@@ -115,15 +115,16 @@
       if(!active || active.locked)return;
       var copy=JSON.parse(JSON.stringify(active));copy.id=id();
       var parentId=null;
-      function locate(list,parent){for(var i=0;i<list.length;i++){if(list[i].id===selected){parentId=parent;return;}locate(list[i].children,list[i].id);}}
+      function locate(list,parent){(list||[]).some(function(item){if(item.id===selected){parentId=parent;return true;}return locate(item.children,item.id);});}
       locate(nodes,null);
       var next=parentId?patchTree(nodes,parentId,(function(){var p=findNode(nodes,parentId);return Object.assign({},p,{children:p.children.concat([copy])});})()):nodes.concat([copy]);
       commit(next);setSelected(copy.id);
     }
     function remove() {if(!selected || (active&&active.locked))return;commit(removeNode(nodes,selected));setSelected(null);}
+    function containsNode(node,targetId){return (node.children||[]).some(function(child){return child.id===targetId||containsNode(child,targetId);});}
     function reorder(dragId,targetId) {
       if(!dragId||!targetId||dragId===targetId)return;
-      var dragged=findNode(nodes,dragId); if(!dragged || dragged.locked)return;
+      var dragged=findNode(nodes,dragId); if(!dragged || dragged.locked || containsNode(dragged,targetId))return;
       var next=removeNode(nodes,dragId);
       var target=findNode(next,targetId);
       if(!target || target.locked)return;
