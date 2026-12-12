@@ -8,7 +8,7 @@ const { chromium } = require("playwright");
 
   // The CMS authentication/CDN services are deliberately excluded: this is an
   // unauthenticated, non-publishing smoke test of the locally built site.
-  await page.route(/^https?:\\/\\/(?!127\\.0\\.0\\.1)/, (route) => route.abort());
+  await page.route(/^https?:\/\/(?!127\.0\.0\.1)/, (route) => route.abort());
   page.on("pageerror", (error) => pageErrors.push(error.message));
 
   try {
