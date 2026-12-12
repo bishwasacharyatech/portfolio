@@ -1,15 +1,20 @@
-{% assign node = include.node %}
 {% if node.type == "text" %}
   {{ node.text | escape }}
 {% else %}
   {% assign tag = node.tag %}
   {% if tag == "img" or tag == "hr" or tag == "br" %}
-    <{{ tag }}{% include builder-node-attributes.html node=node %}{% include builder-node-style.html node=node %}>
+    <{{ tag }}
+      {% for attribute in node.attributes %}{{ attribute[0] }}="{{ attribute[1] | escape }}" {% endfor %}
+      {% if node.style and node.style.size > 0 %}style="{% for declaration in node.style %}{{ declaration[0] }}:{{ declaration[1] | escape }};{% endfor %}"{% endif %}
+      >
   {% else %}
-    <{{ tag }}{% include builder-node-attributes.html node=node %}{% include builder-node-style.html node=node %}>
+    <{{ tag }}
+      {% for attribute in node.attributes %}{{ attribute[0] }}="{{ attribute[1] | escape }}" {% endfor %}
+      {% if node.style and node.style.size > 0 %}style="{% for declaration in node.style %}{{ declaration[0] }}:{{ declaration[1] | escape }};{% endfor %}"{% endif %}
+      >
       {% if node.text and node.text != "" %}{{ node.text | escape }}{% endif %}
       {% for child in node.children %}
-        {% include builder-node-child.html node=child %}
+        {% render "builder-node.html", node: child %}
       {% endfor %}
     </{{ tag }}>
   {% endif %}
