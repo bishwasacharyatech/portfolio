@@ -23,6 +23,9 @@ collections:
     output: false
   certificates:
     output: false
+  builder_pages:
+    output: true
+    permalink: /:name.html
 
 defaults:
   - scope:
@@ -30,3 +33,8 @@ defaults:
       type: "posts"
     values:
       layout: "post"
+  - scope:
+      path: ""
+      type: "builder_pages"
+    values:
+      layout: "builder-page"
