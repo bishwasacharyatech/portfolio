@@ -83,7 +83,17 @@ def validate_node!(node, path, depth)
   unknown_props = props.keys.map(&:to_s) - PROP_KEYS
   fail_with("#{path}.props contains unsupported fields: #{unknown_props.join(', ')}") unless unknown_props.empty?
   props.each do |key, value|
-    if %w[href src].include?(key.to_s)
+    if key.to_s == "level"
+      fail_with("#{path}.props.level must be an integer from 1 to 6") unless value.is_a?(Integer) && value.between?(1, 6)
+    elsif key.to_s == "columns"
+      fail_with("#{path}.props.columns must be an integer from 1 to 6") unless value.is_a?(Integer) && value.between?(1, 6)
+    elsif key.to_s == "height"
+      fail_with("#{path}.props.height must be a safe CSS length") unless value.is_a?(String) && value.match?(/\A(?:0|[0-9]+(?:\.[0-9]+)?(?:px|rem|em|vh|vw|%))\z/)
+    elsif key.to_s == "target"
+      fail_with("#{path}.props.target must be _self or _blank") unless %w[_self _blank].include?(value)
+    elsif key.to_s == "component_id"
+      fail_with("#{path}.props.component_id must be a lowercase slug") unless value.is_a?(String) && value.match?(/\A[a-z0-9]+(?:-[a-z0-9]+)*\z/)
+    elsif %w[href src].include?(key.to_s)
       fail_with("#{path}.props.#{key} must be a safe URL or asset path") unless safe_url?(value)
     elsif value.is_a?(String)
       safe_text!(value, "#{path}.props.#{key}", key.to_s == "markdown" ? 5000 : 1200)
