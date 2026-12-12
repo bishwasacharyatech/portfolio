@@ -250,6 +250,43 @@
     </div>
   {% when "card" %}
     <article id="{{ node_id }}" class="pd-node pd-card card {{ variant }}" style="{{ node_style }}">{% for child in include.node.children %}{% include page-document-node.html node=child %}{% endfor %}</article>
+  {% when "contact_details" %}
+    {% assign contact_data = site.data.cms_pages.contact %}
+    <section id="{{ node_id }}" class="pd-node contact-panel card {{ variant }}" style="{{ node_style }}">
+      <p class="eyebrow">{{ contact_data.direct_contact.eyebrow | escape }}</p>
+      <h2>{{ contact_data.direct_contact.title | escape }}</h2>
+      <div class="contact-methods">
+        {% for item in contact_data.direct_contact.items %}
+          <div class="contact-method">
+            <span class="contact-method-icon" aria-hidden="true">{{ item.icon | escape }}</span>
+            <div><span class="contact-method-label">{{ item.label | escape }}</span>
+              {% if item.label == "Email" %}<a href="mailto:{{ item.value | escape }}">{{ item.value | escape }}</a>
+              {% elsif item.label == "Phone" %}<a href="tel:{{ item.value | remove: ' ' | remove: '-' | escape }}">{{ item.value | escape }}</a>
+              {% elsif item.label == "GitHub" %}<a href="https://{{ item.value | remove_first: 'https://' | escape }}" target="_blank" rel="noopener noreferrer">{{ item.value | escape }}</a>
+              {% elsif item.label == "LinkedIn" %}<a href="https://{{ item.value | remove_first: 'https://' | escape }}" target="_blank" rel="noopener noreferrer">{{ item.value | escape }}</a>
+              {% else %}<span>{{ item.value | escape }}</span>{% endif %}
+            </div>
+          </div>
+        {% endfor %}
+      </div>
+      <p class="note">{{ contact_data.direct_contact.note | escape }}</p>
+    </section>
+  {% when "contact_form" %}
+    {% assign contact_form_data = site.data.cms_pages.contact.message_form %}
+    <section id="{{ node_id }}" class="pd-node contact-form-panel card {{ variant }}" style="{{ node_style }}">
+      <p class="eyebrow">{{ contact_form_data.eyebrow | escape }}</p>
+      <h2>{{ contact_form_data.title | escape }}</h2>
+      <form data-contact-form>
+        <label for="{{ node_id }}-name">{{ contact_form_data.name_label | escape }}</label>
+        <input id="{{ node_id }}-name" type="text" name="name" autocomplete="name" required>
+        <label for="{{ node_id }}-email">{{ contact_form_data.email_label | escape }}</label>
+        <input id="{{ node_id }}-email" type="email" name="email" autocomplete="email" required>
+        <label for="{{ node_id }}-message">{{ contact_form_data.message_label | escape }}</label>
+        <textarea id="{{ node_id }}-message" name="message" placeholder="{{ contact_form_data.message_placeholder | escape }}" required></textarea>
+        <button class="btn btn-primary" type="submit">{{ contact_form_data.button_label | escape }}</button>
+      </form>
+      <p class="note">{{ contact_form_data.note | escape }}</p>
+    </section>
   {% when "component" %}
     {% assign component_key = include.node.props.component_id | slugify %}
     {% assign shared_component = site.data.page_builder.components[component_key] %}
