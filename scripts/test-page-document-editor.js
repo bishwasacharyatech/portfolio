@@ -95,4 +95,25 @@ tree = render([grid, heading], value => changes.push(value));
 dropOn(tree, 'Select column', 'grid-001');
 assert.strictEqual(changes.length, 0, 'an ancestor cannot be dropped into its own descendant');
 
-console.log('Visual editor interaction tests passed (valid grid nesting, invalid child rejection, cycle prevention).');
+// Duplicating a nested block must regenerate IDs for every descendant, not just its root.
+const nested = { id: 'section-01', type: 'section', props: {}, style: {}, children: [
+  { id: 'column-01', type: 'column', props: {}, style: {}, children: [
+    { id: 'heading-01', type: 'heading', props: { text: 'Nested', level: 2 }, style: {}, children: [] }
+  ] }
+] };
+changes = [];
+tree = render([nested], value => changes.push(value));
+const duplicateButton = findNodeElement(tree, el => el.type === 'button' && el.children[0] === 'Duplicate');
+assert(duplicateButton, 'duplicate action should be available for the selected container');
+duplicateButton.props.onClick();
+assert.strictEqual(changes.length, 1, 'duplicate action should commit one updated document');
+const duplicatedDocument = changes[0];
+const collectIds = (nodes, result = []) => {
+  (nodes || []).forEach(node => { result.push(node.id); collectIds(node.children, result); });
+  return result;
+};
+const duplicatedIds = collectIds(duplicatedDocument);
+assert.strictEqual(new Set(duplicatedIds).size, duplicatedIds.length, 'duplicated nested blocks must have globally unique IDs');
+assert.strictEqual(duplicatedDocument[1].children[0].children[0].id === 'heading-01', false, 'duplicated descendants must receive new IDs');
+
+console.log('Visual editor interaction tests passed (grid nesting, invalid child rejection, cycle prevention, nested duplication IDs).');
