@@ -85,9 +85,18 @@ data.fetch("sections").each_with_index do |section, index|
 
   if section["style"]
     fail_with("#{path}.style must be a mapping") unless section["style"].is_a?(Hash)
+    allowed_style_keys = %w[background color textAlign borderRadius width maxWidth minHeight padding margin position top zIndex fontSize fontWeight lineHeight letterSpacing boxShadow opacity]
     section["style"].each do |key, value|
-      next unless %w[background color textAlign borderRadius].include?(key)
-      fail_with("#{path}.style.#{key} contains unsafe CSS") unless safe_css_value?(value)
+      fail_with("#{path}.style.#{key} is not an editable style property") unless allowed_style_keys.include?(key)
+      if key == "position"
+        fail_with("#{path}.style.position is not allowed") unless %w[static relative absolute sticky].include?(value)
+      elsif key == "zIndex"
+        fail_with("#{path}.style.zIndex must be an integer from -1 to 10") unless value.to_s.match?(/\A-?\d+\z/) && (-1..10).cover?(value.to_i)
+      elsif key == "opacity"
+        fail_with("#{path}.style.opacity must be between 0 and 1") unless value.to_s.match?(/\A(?:0(?:\.\d+)?|1(?:\.0+)?)\z/)
+      else
+        fail_with("#{path}.style.#{key} contains unsafe CSS") unless safe_css_value?(value)
+      end
     end
   end
 end
