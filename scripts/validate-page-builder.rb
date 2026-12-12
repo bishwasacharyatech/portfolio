@@ -85,7 +85,7 @@ data.fetch("sections").each_with_index do |section, index|
 
   if section["style"]
     fail_with("#{path}.style must be a mapping") unless section["style"].is_a?(Hash)
-    allowed_style_keys = %w[background color textAlign borderRadius width maxWidth minHeight padding margin position top zIndex fontSize fontWeight lineHeight letterSpacing boxShadow opacity]
+    allowed_style_keys = %w[background color textAlign borderRadius width maxWidth minHeight padding margin position top zIndex fontSize fontWeight lineHeight letterSpacing boxShadow opacity tabletWidth tabletMaxWidth tabletMinHeight tabletPadding tabletMargin tabletFontSize tabletLineHeight tabletLetterSpacing mobileWidth mobileMaxWidth mobileMinHeight mobilePadding mobileMargin mobileFontSize mobileLineHeight mobileLetterSpacing]
     section["style"].each do |key, value|
       fail_with("#{path}.style.#{key} is not an editable style property") unless allowed_style_keys.include?(key)
       if key == "position"
