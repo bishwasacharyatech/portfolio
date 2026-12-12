@@ -46,6 +46,8 @@ jobs:
 
       - name: Add isolated builder preview
         run: |
+          # The Jekyll container can leave _site owned by root.
+          sudo chown -R "$(id -u):$(id -g)" ./_site
           mkdir -p ./_site/preview
           cp -R ./preview-source/builder-prototype/. ./_site/preview/
 
