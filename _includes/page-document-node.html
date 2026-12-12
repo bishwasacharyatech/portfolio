@@ -77,7 +77,15 @@
             {% when "minHeight" %}{% assign css_key = "min-height" %}
             {% when "maxHeight" %}{% assign css_key = "max-height" %}
             {% when "margin" %}{% assign css_key = "margin" %}
+            {% when "marginTop" %}{% assign css_key = "margin-top" %}
+            {% when "marginRight" %}{% assign css_key = "margin-right" %}
+            {% when "marginBottom" %}{% assign css_key = "margin-bottom" %}
+            {% when "marginLeft" %}{% assign css_key = "margin-left" %}
             {% when "padding" %}{% assign css_key = "padding" %}
+            {% when "paddingTop" %}{% assign css_key = "padding-top" %}
+            {% when "paddingRight" %}{% assign css_key = "padding-right" %}
+            {% when "paddingBottom" %}{% assign css_key = "padding-bottom" %}
+            {% when "paddingLeft" %}{% assign css_key = "padding-left" %}
             {% when "gap" %}{% assign css_key = "gap" %}
             {% when "rowGap" %}{% assign css_key = "row-gap" %}
             {% when "columnGap" %}{% assign css_key = "column-gap" %}
@@ -105,6 +113,11 @@
             {% when "opacity" %}{% assign css_key = "opacity" %}
             {% when "overflow" %}{% assign css_key = "overflow" %}
             {% when "objectFit" %}{% assign css_key = "object-fit" %}
+            {% when "transform" %}{% assign css_key = "transform" %}
+            {% when "transition" %}{% assign css_key = "transition" %}
+            {% when "filter" %}{% assign css_key = "filter" %}
+            {% when "textDecoration" %}{% assign css_key = "text-decoration" %}
+            {% when "cursor" %}{% assign css_key = "cursor" %}
           {% endcase %}
           {% if css_key != blank %}{{ css_key }}:{{ pair[1] | escape }};{% endif %}
         {% endfor %}
