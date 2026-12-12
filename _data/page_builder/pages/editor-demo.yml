@@ -1,0 +1,74 @@
+version: 1
+page: editor-demo
+title: Visual editor schema demonstration
+description: A nested page document rendered by the shared Jekyll renderer.
+design:
+  color: "#e5e7eb"
+  background: "#0b1020"
+nodes:
+  - id: demo-section
+    type: section
+    style:
+      padding: "64px 0"
+      background: "#0b1020"
+    children:
+      - id: demo-container
+        type: container
+        children:
+          - id: demo-heading
+            type: heading
+            props:
+              text: "A real page document"
+              level: 1
+            style:
+              fontSize: "clamp(2rem, 5vw, 3.5rem)"
+              color: "#f8fafc"
+          - id: demo-copy
+            type: text
+            props:
+              text: "This content is stored as a structured tree. Jekyll renders the same approved nodes that the visual editor will edit."
+            style:
+              maxWidth: "720px"
+              lineHeight: "1.7"
+          - id: demo-columns
+            type: columns
+            props:
+              columns: 2
+            style:
+              gap: "24px"
+            children:
+              - id: demo-column-one
+                type: column
+                children:
+                  - id: demo-card-one
+                    type: card
+                    children:
+                      - id: demo-card-one-title
+                        type: heading
+                        props:
+                          text: "Structured content"
+                          level: 2
+                      - id: demo-card-one-copy
+                        type: text
+                        props:
+                          text: "Every element has a stable ID and a defined node type."
+              - id: demo-column-two
+                type: column
+                children:
+                  - id: demo-card-two
+                    type: card
+                    children:
+                      - id: demo-card-two-title
+                        type: heading
+                        props:
+                          text: "Responsive-ready"
+                          level: 2
+                      - id: demo-card-two-copy
+                        type: text
+                        props:
+                          text: "Layout and style properties are constrained by the document validator."
+          - id: demo-button
+            type: button
+            props:
+              label: "Return home"
+              href: "/"
