@@ -3,18 +3,20 @@
 ## Implementation status — current branch
 
 ### Implemented
-- Canonical version-1 nested page-document schema, strict Ruby validation, and test coverage.
-- Recursive Jekyll renderer for approved node types, nested layouts, shared components, global design tokens, responsive overrides, and hidden nodes.
-- Decap CMS multi-page document collection and a custom nested editor widget with navigator, selectable canvas, inspector, block library, drag/drop, duplicate/delete, undo/redo, hide/lock, variants, spacing, transforms/effects, and viewport switching.
-- SEO metadata fields for title, description, canonical URL, social image, and robots directives.
-- About, Skills, and Learning pages migrated to canonical page documents.
-- Latest validated run passed the schema/security tests, CMS YAML validation, JavaScript syntax checks, and Jekyll build.
+- Canonical version-1 nested page-document schema and strict Ruby validator with node/depth limits, unique IDs, allowlisted node/property types, safe URLs/CSS, variants, SEO metadata, and constrained layout dimensions.
+- Recursive Jekyll renderer for sections, containers, grids, columns, cards, headings, text, images, buttons, spacers, dividers, lists, shared components, and dynamic posts/projects/labs collection blocks.
+- Responsive per-node tablet/mobile overrides, hidden nodes, global design tokens, and SEO title/description/canonical/social-image/robots metadata.
+- Decap CMS collection for multiple page documents.
+- Custom visual editor widget with navigator, selectable canvas, inspector, block library, drag/drop nesting/reordering, duplicate/delete, undo/redo, hide/lock, style variants, spacing/effects controls, collection settings, and viewport switching.
+- About, Skills, Learning, and Blog pages migrated to canonical documents; Blog content continues to pull live posts from the Jekyll collection.
+- Latest validated CI run passes schema/security tests, CMS YAML, JavaScript syntax checks, and Jekyll build.
 
 ### Remaining
-- Homepage and other static pages are not yet migrated. Projects, Labs, Certifications, and Blog remain collection-driven and must keep their current data workflows.
-- Canvas is still structural rather than pixel-identical to the final Jekyll output.
-- Global reusable style presets/classes, media upload/library, full component dependency warnings, and additional responsive parity work remain.
-- DecapBridge login, save, branch/PR, publish approval, deployment status, and rollback remain unverified in a real browser.
+- Homepage and other static pages still need migration. Projects, Labs, Certifications and post entries must retain their collection-driven source data.
+- Canvas remains structural and is not yet a pixel-identical live Jekyll preview.
+- Global reusable style presets/classes, media upload/library, component dependency warnings, and complete responsive parity remain.
+- DecapBridge save/publish workflow and deployment/rollback status are not browser-verified.
+- Branch protection/deployment gating has not been verified; CI checks alone do not prevent an unvalidated commit from deploying.
 - No production deployment or main-branch change has occurred.
 
 ## Product target
