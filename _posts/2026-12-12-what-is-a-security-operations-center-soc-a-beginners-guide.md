@@ -47,11 +47,11 @@ SOC teams monitor an organization's digital infrastructure to identify unusual a
 
 For example:
 
-- Multiple failed login attempts on an employee account.
-- Unexpected access to sensitive files.
-- Suspicious network connections.
-- Unusual activity from a user account.
-- Malware detected on an employee's computer.
+* Multiple failed login attempts on an employee account.
+* Unexpected access to sensitive files.
+* Suspicious network connections.
+* Unusual activity from a user account.
+* Malware detected on an employee's computer.
 
 These activities don't always indicate an attack, but they deserve investigation.
 
@@ -73,11 +73,11 @@ When suspicious activity is detected, analysts investigate what happened.
 
 They may ask questions such as:
 
-- Which system was affected?
-- Which account was involved?
-- When did the suspicious activity begin?
-- Was sensitive information accessed?
-- Is the activity part of a larger attack?
+* Which system was affected?
+* Which account was involved?
+* When did the suspicious activity begin?
+* Was sensitive information accessed?
+* Is the activity part of a larger attack?
 
 The goal is to understand the incident rather than immediately assume the worst.
 
@@ -87,12 +87,12 @@ If an actual security incident is confirmed, the SOC helps contain and resolve i
 
 Depending on the situation, this might involve:
 
-- Disabling a compromised account.
-- Isolating an infected computer from the network.
-- Blocking malicious network connections.
-- Removing malicious files.
-- Resetting affected credentials.
-- Working with other IT and security teams to restore normal operations.
+* Disabling a compromised account.
+* Isolating an infected computer from the network.
+* Blocking malicious network connections.
+* Removing malicious files.
+* Resetting affected credentials.
+* Working with other IT and security teams to restore normal operations.
 
 The objective is to stop the threat, limit damage, and prevent similar incidents.
 
@@ -159,11 +159,11 @@ The SOC analyst first opens the alert in the SIEM dashboard.
 
 The analyst checks:
 
-- Which user account is involved?
-- How many failed login attempts occurred?
-- When did the activity happen?
-- Which IP address generated the attempts?
-- Was the account successfully accessed afterward?
+* Which user account is involved?
+* How many failed login attempts occurred?
+* When did the activity happen?
+* Which IP address generated the attempts?
+* Was the account successfully accessed afterward?
 
 The goal is to understand why the alert was generated.
 
@@ -183,12 +183,12 @@ The analyst checks whether the same account successfully logged in after the fai
 
 For example:
 
-- 10:25 AM – Failed login attempt.
-- 10:26 AM – Failed login attempt.
-- 10:27 AM – Failed login attempt.
-- 10:29 AM – Failed login attempt.
-- 10:30 AM – Multiple failed login alert generated.
-- 10:31 AM – Successful login from the same source IP.
+* 10:25 AM – Failed login attempt.
+* 10:26 AM – Failed login attempt.
+* 10:27 AM – Failed login attempt.
+* 10:29 AM – Failed login attempt.
+* 10:30 AM – Multiple failed login alert generated.
+* 10:31 AM – Successful login from the same source IP.
 
 A successful login following repeated failures could indicate a compromised account and requires further investigation.
 
@@ -198,10 +198,10 @@ The analyst gathers additional evidence before classifying the alert.
 
 Possible explanations include:
 
-- An employee repeatedly entering an incorrect password.
-- An outdated application attempting to authenticate.
-- An automated login attempt.
-- A potential brute-force attack.
+* An employee repeatedly entering an incorrect password.
+* An outdated application attempting to authenticate.
+* An automated login attempt.
+* A potential brute-force attack.
 
 The analyst should not close the alert simply because the activity might have a legitimate explanation.
 
@@ -211,12 +211,12 @@ If the investigation indicates a genuine security threat, the analyst follows th
 
 Possible actions include:
 
-- Escalating the incident to an L2 analyst.
-- Notifying the security team.
-- Requesting account protection measures.
-- Blocking suspicious activity where authorized.
-- Resetting credentials through the appropriate process.
-- Monitoring the account for further suspicious activity.
+* Escalating the incident to an L2 analyst.
+* Notifying the security team.
+* Requesting account protection measures.
+* Blocking suspicious activity where authorized.
+* Resetting credentials through the appropriate process.
+* Monitoring the account for further suspicious activity.
 
 The analyst should follow approved procedures rather than independently taking actions outside their authority.
 
@@ -259,11 +259,11 @@ L1 analysts generally handle initial security alert monitoring and triage.
 
 Their responsibilities include:
 
-- Monitoring security dashboards.
-- Reviewing incoming alerts.
-- Identifying suspicious activities.
-- Performing initial investigations.
-- Escalating serious incidents to senior analysts.
+* Monitoring security dashboards.
+* Reviewing incoming alerts.
+* Identifying suspicious activities.
+* Performing initial investigations.
+* Escalating serious incidents to senior analysts.
 
 This is a common entry-level position for people starting a career in security operations.
 
@@ -273,11 +273,11 @@ L2 analysts perform deeper investigations.
 
 They may:
 
-- Investigate complex security incidents.
-- Analyze suspicious files and processes.
-- Examine endpoint and network evidence.
-- Identify attack techniques.
-- Coordinate containment activities.
+* Investigate complex security incidents.
+* Analyze suspicious files and processes.
+* Examine endpoint and network evidence.
+* Identify attack techniques.
+* Coordinate containment activities.
 
 They typically handle cases that require more investigation than routine alert triage.
 
@@ -287,11 +287,11 @@ L3 analysts handle advanced security investigations and detection challenges.
 
 Their responsibilities may include:
 
-- Threat hunting.
-- Advanced incident response.
-- Malware analysis.
-- Detection engineering.
-- Improving security monitoring capabilities.
+* Threat hunting.
+* Advanced incident response.
+* Malware analysis.
+* Detection engineering.
+* Improving security monitoring capabilities.
 
 Some organizations also have dedicated threat hunters, incident responders, and security engineers rather than placing all these responsibilities under L3.
 
@@ -309,9 +309,9 @@ They help security teams identify suspicious patterns and investigate security e
 
 Examples include:
 
-- Splunk Enterprise Security
-- Microsoft Sentinel
-- IBM QRadar
+* Splunk Enterprise Security
+* Microsoft Sentinel
+* IBM QRadar
 
 EDR (Endpoint Detection and Response)
 
@@ -321,9 +321,9 @@ They help security teams investigate endpoint threats and take containment actio
 
 Examples include:
 
-- Microsoft Defender for Endpoint
-- CrowdStrike Falcon
-- SentinelOne
+* Microsoft Defender for Endpoint
+* CrowdStrike Falcon
+* SentinelOne
 
 SOAR (Security Orchestration, Automation, and Response)
 
@@ -337,9 +337,9 @@ Threat intelligence helps analysts understand known malicious indicators, attack
 
 Examples include:
 
-- VirusTotal
-- MISP
-- OpenCTI
+* VirusTotal
+* MISP
+* OpenCTI
 
 These tools serve different purposes. A SOC does not necessarily use every tool listed here.
 
@@ -385,10 +385,10 @@ You don't need an expensive security laboratory to begin learning SOC fundamenta
 
 Several platforms provide legal environments where beginners can develop practical skills.
 
-- TryHackMe: Offers guided cybersecurity learning paths and practical exercises.
-- LetsDefend: Provides simulated SOC environments where learners investigate security alerts.
-- CyberDefenders: Offers blue-team investigation challenges and hands-on labs.
-- Splunk: Provides learning resources for understanding log analysis and security monitoring.
+* TryHackMe: Offers guided cybersecurity learning paths and practical exercises.
+* LetsDefend: Provides simulated SOC environments where learners investigate security alerts.
+* CyberDefenders: Offers blue-team investigation challenges and hands-on labs.
+* Splunk: Provides learning resources for understanding log analysis and security monitoring.
 
 Start with networking, Windows and Linux fundamentals, and basic security concepts. Then move toward log analysis and SIEM investigations.
 
@@ -402,13 +402,13 @@ You gain exposure to real security concepts, alert investigation, incident handl
 
 With experience, you can explore other areas, such as:
 
-- Security Engineering
-- Incident Response
-- Threat Hunting
-- Digital Forensics
-- Cloud Security
-- Detection Engineering
-- Security Automation
+* Security Engineering
+* Incident Response
+* Threat Hunting
+* Digital Forensics
+* Cloud Security
+* Detection Engineering
+* Security Automation
 
 However, a SOC job is not automatically a shortcut into every cybersecurity specialization. Progress depends on your technical skills, investigation experience, and ability to solve increasingly complex problems.
 
@@ -424,10 +424,10 @@ Build your foundation, practise regularly, and learn how security investigations
 
 Because in cybersecurity, detecting a threat is only the beginning. Understanding what happened and knowing how to respond are what really matter.
 
----
+- - -
 
 About the Author
 
 Bishwas Acharya
 
-Exploring technology, Linux, and cybersecurity one concept at a time.
+![]()
