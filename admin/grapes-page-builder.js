@@ -9,8 +9,8 @@
   var createClass = window.createClass;
   var Immutable = window.Immutable;
   var ALLOWED_TAGS = 'main div section nav header footer h1 h2 h3 h4 h5 h6 p span strong em a img ul ol li figure figcaption details summary textarea label select option hr br'.split(' ');
-  var ALLOWED_ATTRS = ['class', 'href', 'src', 'alt', 'title', 'target', 'rel', 'placeholder', 'value'];
-  var ALLOWED_STYLES = 'display width height min-width max-width min-height max-height padding margin color background background-color border border-width border-style border-color border-radius box-shadow font-family font-size font-weight line-height letter-spacing text-align text-decoration text-transform position top right bottom left z-index object-fit object-position gap flex flex-direction flex-wrap justify-content align-items grid-template-columns overflow opacity'.split(' ');
+  var ALLOWED_ATTRS = ['id', 'class', 'href', 'src', 'alt', 'title', 'target', 'rel', 'placeholder', 'value'];
+  var ALLOWED_STYLES = 'border-top display width height min-width max-width min-height max-height padding margin color background background-color border border-width border-style border-color border-radius box-shadow font-family font-size font-weight line-height letter-spacing text-align text-decoration text-transform position top right bottom left z-index object-fit object-position gap flex flex-direction flex-wrap justify-content align-items grid-template-columns overflow opacity'.split(' ');
   var VOID_TAGS = ['img', 'hr', 'br'];
 
   function toPlain(value) {
@@ -67,6 +67,7 @@
       }
       if (key === 'target' && value !== '_self' && value !== '_blank') throw new Error('Invalid link target.');
       if (key === 'class' && !/^[A-Za-z0-9 _-]{0,240}$/.test(value)) throw new Error('Invalid CSS class name.');
+      if (key === 'id' && !/^[A-Za-z][A-Za-z0-9_-]{0,80}$/.test(value)) throw new Error('Invalid element ID.');
       attrs[key] = value.slice(0, 2048);
     });
 
@@ -122,11 +123,38 @@
     return {
       version: 1,
       nodes: [
-        { tag: 'section', attributes: { class: 'builder-intro' }, style: { padding: '64px 6%', 'max-width': '1200px', margin: '0 auto' }, children: [
-          { tag: 'h1', attributes: {}, style: { 'font-size': '42px', 'font-weight': '800' }, children: [{ type: 'text', text: 'Your new page' }] },
-          { tag: 'p', attributes: {}, style: { 'font-size': '18px', 'line-height': '1.7' }, children: [{ type: 'text', text: 'Select an element, edit its properties, or drag a new element from the left panel.' }] },
-          { tag: 'a', attributes: { href: '/contact.html', class: 'btn btn-primary' }, style: { display: 'inline-block', padding: '12px 20px', 'border-radius': '8px' }, children: [{ type: 'text', text: 'Contact' }] }
-        ] }
+        {
+          tag: 'nav',
+          attributes: { class: 'container' },
+          style: { display: 'flex', 'align-items': 'center', 'justify-content': 'space-between', gap: '18px', padding: '18px 6%', 'max-width': '1200px', margin: '0 auto' },
+          children: [
+            { tag: 'a', attributes: { href: '/', class: 'brand' }, style: { 'font-size': '18px', 'font-weight': '800', 'text-decoration': 'none' }, children: [{ type: 'text', text: 'Your Website' }] },
+            { tag: 'div', attributes: {}, style: { display: 'flex', gap: '16px', 'flex-wrap': 'wrap' }, children: [
+              { tag: 'a', attributes: { href: '/' }, children: [{ type: 'text', text: 'Home' }] },
+              { tag: 'a', attributes: { href: '/about.html' }, children: [{ type: 'text', text: 'About' }] },
+              { tag: 'a', attributes: { href: '/projects.html' }, children: [{ type: 'text', text: 'Projects' }] },
+              { tag: 'a', attributes: { href: '/contact.html' }, children: [{ type: 'text', text: 'Contact' }] }
+            ] }
+          ]
+        },
+        {
+          tag: 'main',
+          attributes: { id: 'main', class: 'builder-main' },
+          style: { 'max-width': '1200px', margin: '0 auto', padding: '48px 6%' },
+          children: [
+            { tag: 'section', attributes: { class: 'builder-intro' }, style: { padding: '48px 0' }, children: [
+              { tag: 'h1', attributes: {}, style: { 'font-size': '42px', 'font-weight': '800', 'line-height': '1.1' }, children: [{ type: 'text', text: 'Your new page' }] },
+              { tag: 'p', attributes: {}, style: { 'font-size': '18px', 'line-height': '1.7', 'max-width': '720px' }, children: [{ type: 'text', text: 'Select an element, edit its properties, or drag a new element from the left panel.' }] },
+              { tag: 'a', attributes: { href: '/contact.html', class: 'btn btn-primary' }, style: { display: 'inline-block', padding: '12px 20px', 'border-radius': '8px' }, children: [{ type: 'text', text: 'Contact' }] }
+            ] }
+          ]
+        },
+        {
+          tag: 'footer',
+          attributes: { class: 'site-footer' },
+          style: { padding: '28px 6%', 'text-align': 'center', 'border-top': '1px solid #dbe3ee', color: '#64748b' },
+          children: [{ type: 'text', text: '© Your Website. All rights reserved.' }]
+        }
       ]
     };
   }
