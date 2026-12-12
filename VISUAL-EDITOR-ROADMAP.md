@@ -2,22 +2,20 @@
 
 ## Implementation status — current branch
 
-### Implemented on the feature branch
-- Canonical version-1 nested page document schema and a strict build-time validator.
-- Recursive Jekyll node renderer for sections, containers, grids, columns, cards, headings, text, images, buttons, spacers, dividers, lists, and shared components.
-- Per-node tablet/mobile style overrides and global design-token fields.
-- A Decap CMS collection for multiple page-document YAML files.
-- A custom nested editor widget with navigator, selectable canvas, content/style inspector, block insertion, drag/drop, duplicate/delete, undo/redo, and viewport-width switching.
-- CI syntax checks for the new editor script and schema tests for global tokens, headings, columns, and spacer dimensions.
+### Implemented
+- Canonical version-1 nested page-document schema, strict Ruby validation, and test coverage.
+- Recursive Jekyll renderer for approved node types, nested layouts, shared components, global design tokens, responsive overrides, and hidden nodes.
+- Decap CMS multi-page document collection and a custom nested editor widget with navigator, selectable canvas, inspector, block library, drag/drop, duplicate/delete, undo/redo, hide/lock, variants, spacing, transforms/effects, and viewport switching.
+- SEO metadata fields for title, description, canonical URL, social image, and robots directives.
+- About, Skills, and Learning pages migrated to canonical page documents.
+- Latest validated run passed the schema/security tests, CMS YAML validation, JavaScript syntax checks, and Jekyll build.
 
-### Not yet complete or verified
-- The new page-document collection is not yet wired into the existing public routes. Existing static pages still use their current HTML/Liquid output.
-- The editor canvas is a structural editing preview, not yet a pixel-identical render of the Jekyll page.
-- Responsive preview uses viewport widths and per-node overrides, but still needs full cross-device parity testing.
-- Advanced controls still missing: complete flex/grid inspector, per-side spacing controls, transforms/effects presets, hide/lock, global reusable style presets, and full component-reference impact warnings.
-- No existing page has been migrated yet; homepage parity must be proven before replacing its current renderer.
-- DecapBridge authentication, actual save/branch/PR creation, publish approval, deployment status, and rollback have not been browser-verified.
-- No production deployment or main-branch change has been made.
+### Remaining
+- Homepage and other static pages are not yet migrated. Projects, Labs, Certifications, and Blog remain collection-driven and must keep their current data workflows.
+- Canvas is still structural rather than pixel-identical to the final Jekyll output.
+- Global reusable style presets/classes, media upload/library, full component dependency warnings, and additional responsive parity work remain.
+- DecapBridge login, save, branch/PR, publish approval, deployment status, and rollback remain unverified in a real browser.
+- No production deployment or main-branch change has occurred.
 
 ## Product target
 
