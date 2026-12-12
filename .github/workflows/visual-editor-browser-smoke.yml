@@ -41,6 +41,7 @@ jobs:
       - name: Install Playwright
         run: |
           node --version
+          node -e 'if (Number(process.versions.node.split(".")[0]) < 20) process.exit(1)'
           npm install --no-save --no-package-lock playwright@1.58.2
 
       - name: Install Chromium
