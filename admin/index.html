@@ -7,9 +7,9 @@
   <meta name="robots" content="noindex, nofollow" />
 
   <meta name="theme-color" content="#0b1020" />
-  <meta name="description" content="Secure website administration dashboard." />
+  <meta name="description" content="Website content manager." />
 
-  <title>Sign in | Website Control</title>
+  <title>Content Manager | Bishwas Acharya</title>
 
   <!-- Faster CMS loading -->
   <link rel="preconnect" href="https://unpkg.com" crossorigin />
@@ -156,20 +156,20 @@
 
       <div class="admin-icon">ADMIN</div>
 
-      <h1>Website Control</h1>
+      <h1>Content Manager</h1>
 
       <p class="subtitle">
-        Sign in to manage your website.
+        Sign in to manage website content.
       </p>
 
       <div class="loader"></div>
 
       <p class="connection-text">
-        Waiting for DecapBridge authentication...
+        Loading Decap CMS authentication...
       </p>
 
       <div class="security-label">
-        AUTHENTICATED ADMIN ACCESS
+        CONTENT MANAGEMENT
       </div>
 
       <div class="loading-footer">
@@ -192,7 +192,7 @@
   <script src="https://unpkg.com/decap-cms@3.18.0/dist/decap-cms.js"
     integrity="sha384-Vu0vdYOBhK+2KywHCtNZ9sCqpzkwx358AT6pCSg8om/clLoDzpWYF41jrtEk/WMM" crossorigin="anonymous"
     onload="document.getElementById('cms-loading')?.classList.add('hidden')"
-    onerror="document.querySelector('#cms-loading .connection-text').textContent='Unable to load the dashboard. Check your internet connection and refresh the page.'"></script><script src="cms-custom.js"></script>
+    onerror="document.querySelector('#cms-loading .connection-text').textContent='Unable to load Decap CMS. Check your internet connection and refresh the page.'"></script><script src="cms-custom.js"></script>
 
   <script>
     // If the dashboard has not appeared after 15 seconds, say so instead of spinning forever.
@@ -205,28 +205,7 @@
     }, 15000);
   </script>
 
-<script>
-(function(){
-  function authenticated(){
-    try {
-      var raw = localStorage.getItem("decap-cms-user");
-      if (!raw) return false;
-      var user = JSON.parse(raw);
-      // Decap CMS stores a sanitized user profile here, not the access token.
-      return !!(user && (user.login || user.email || user.name));
-    } catch(e) { return false; }
-  }
-  var started=Date.now();
-  var timer=setInterval(function(){
-    if(authenticated()){
-      clearInterval(timer);
-      window.location.replace("dashboard.html");
-    } else if(Date.now()-started>120000){
-      clearInterval(timer);
-    }
-  },500);
-})();
-</script>
+
 </body>
 
 </html>
