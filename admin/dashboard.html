@@ -38,6 +38,7 @@ body{display:none}.admin-authenticated body{display:block}
 <main class="main">
 <header class="top"><div class="crumb">Control Panel <span style="color:#526780">/</span> Dashboard</div><a class="user" href="https://bishwasacharya.com.np" target="_blank" rel="noopener"><span class="avatar">B</span><span>Bishwas Acharya ↗</span></a></header>
 <div class="content">
+<section id="dashboard-overview">
 <section class="welcome"><div><div class="eyebrow">WEBSITE MANAGEMENT</div><h1>Dashboard</h1><p>Manage your portfolio content, files, media and publishing workflow from one place.</p></div><div class="actions"><a class="btn" href="https://bishwasacharya.com.np" target="_blank" rel="noopener">↗ View live website</a><a class="btn primary" href="cms.html">＋ Open Content Manager</a></div></section>
 <section class="status">
 <div class="stat"><small>Website</small><strong class="live">● Live website</strong></div>
@@ -68,6 +69,11 @@ body{display:none}.admin-authenticated body{display:block}
 <a href="https://github.com/bishwasacharyatech/portfolio/issues" target="_blank" rel="noopener">Report a website issue <span>→</span></a>
 </div></section>
 <div class="note"><strong>Hosting limitation:</strong> This portfolio runs on GitHub Pages, not a VPS with cPanel. File Manager and Deployments therefore open the real GitHub repository and Actions. Content editing is protected by DecapBridge authentication.</div>
+</section>
+<section id="editor-workspace" style="display:none;margin-top:8px">
+<div style="display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px;flex-wrap:wrap"><div><div class="eyebrow">WEBSITE STUDIO</div><h2 id="workspace-title" style="margin:7px 0 0;font-size:22px">Visual content editor</h2></div><button class="btn" id="workspace-back" type="button">← Back to dashboard</button></div>
+<div style="height:calc(100vh - 190px);min-height:650px;border:1px solid var(--line);border-radius:13px;overflow:hidden;background:#fff"><iframe id="cms-workspace-frame" title="Website content editor" src="about:blank" style="width:100%;height:100%;border:0;background:#fff"></iframe></div>
+</section>
 </div></main></div>
 <script>
 (function(){
@@ -84,4 +90,39 @@ body{display:none}.admin-authenticated body{display:block}
   document.documentElement.classList.add("admin-authenticated");
 })();
 </script>
+
+<script>
+(function(){
+  var overview=document.getElementById('dashboard-overview');
+  var workspace=document.getElementById('editor-workspace');
+  var frame=document.getElementById('cms-workspace-frame');
+  var title=document.getElementById('workspace-title');
+  function openWorkspace(href,label){
+    if(!href || href.indexOf('cms.html')===-1) return false;
+    var url=new URL(href,window.location.href);
+    frame.src=url.href;
+    title.textContent=label || 'Website editor';
+    overview.style.display='none';
+    workspace.style.display='block';
+    window.scrollTo(0,0);
+    return true;
+  }
+  document.querySelectorAll('a[href*="cms.html"]').forEach(function(link){
+    link.addEventListener('click',function(event){
+      event.preventDefault();
+      openWorkspace(link.getAttribute('href'),link.textContent.trim().replace(/→/g,'').trim());
+    });
+  });
+  document.getElementById('workspace-back').addEventListener('click',function(){
+    frame.src='about:blank';
+    workspace.style.display='none';
+    overview.style.display='block';
+    window.scrollTo(0,0);
+  });
+  window.addEventListener('message',function(event){
+    if(event.origin!==window.location.origin) return;
+  });
+})();
+</script>
+
 </body></html>
