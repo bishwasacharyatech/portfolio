@@ -68,4 +68,10 @@
 </div></section>
 <div class="note"><strong>Hosting limitation:</strong> This portfolio runs on GitHub Pages, not a VPS with cPanel. File Manager and Deployments therefore open the real GitHub repository and Actions. Content edits use the existing authenticated DecapBridge CMS. No GitHub access token is stored in this dashboard.</div>
 </div></main></div>
+<script>
+  // Keep legacy CMS collection links working even though /admin/ is now the control-panel home.
+  if (window.location.hash.indexOf('#/collections/') === 0) {
+    window.location.replace('cms.html' + window.location.hash);
+  }
+</script>
 </body></html>
