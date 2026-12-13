@@ -41,8 +41,4 @@
     <loc>https://bishwasacharya.com.np/learning.html</loc>
     <priority>0.6</priority>
   </url>
-  <url>
-    <loc>https://bishwasacharya.com.np/blog-post-linux-journey.html</loc>
-    <priority>0.6</priority>
-  </url>
 </urlset>
