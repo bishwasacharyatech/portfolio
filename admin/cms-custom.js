@@ -1,4 +1,4 @@
-// Live preview for the Certificates form in the admin dashboard.
+// Live preview for certificate entries in Decap CMS.
 (function () {
   if (!window.CMS) { return; }
   var h = window.h || (window.React && window.React.createElement);
