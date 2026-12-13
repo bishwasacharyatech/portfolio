@@ -823,6 +823,7 @@ collections:
     create: true
     delete: false
     slug: "{{slug}}"
+    preview_path: /pages/{{slug}}/
     summary: "{{title}}"
     sortable_fields:
       - title
