@@ -359,7 +359,7 @@
   var widget = createClass({
     getInitialState: function () { return { status: 'Loading visual editor…' }; },
     render: function () {
-      return h('div', { className: 'gpb-root', ref: 'root' },
+      return h('div', { className: 'gpb-root', ref: function (node) { this._rootEl = node; }.bind(this) },
         h('div', { className: 'gpb-toolbar' },
           h('strong', null, 'VISUAL PAGE BUILDER'),
           h('div', { className: 'gpb-toolbar-actions' },
@@ -385,7 +385,7 @@
       );
     },
     componentDidMount: function () {
-      var root = this.refs.root;
+      var root = this._rootEl;
       this._instance = GrapesPageBuilder({ root: root, value: this.props.value, onChange: this.props.onChange });
     },
     componentWillUnmount: function () {
