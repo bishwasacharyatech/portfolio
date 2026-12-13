@@ -45,8 +45,10 @@ jobs:
       - name: Verify admin dashboard files
         run: |
           test -f ./_site/admin/index.html
+          test -f ./_site/admin/dashboard.html
           test -f ./_site/admin/cms.html
-          grep -q "Website Pages" ./_site/admin/index.html
+          grep -q "decap-cms.js" ./_site/admin/index.html
+          grep -q "Website Pages" ./_site/admin/dashboard.html
           grep -q "decap-cms.js" ./_site/admin/cms.html
 
       - name: Upload Pages artifact
