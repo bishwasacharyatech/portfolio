@@ -73,11 +73,12 @@ body{display:none}.admin-authenticated body{display:block}
 (function(){
   function hasAuthenticatedSession(){
     try {
-      var raw=localStorage.getItem("decap-cms-user");
-      if(!raw) return false;
-      var user=JSON.parse(raw);
-      return !!(user && (user.token || user.access_token));
-    } catch(e){ return false; }
+      var raw = localStorage.getItem("decap-cms-user");
+      if (!raw) return false;
+      var user = JSON.parse(raw);
+      // Decap CMS stores a sanitized user profile here, not the access token.
+      return !!(user && (user.login || user.email || user.name));
+    } catch(e) { return false; }
   }
   if(!hasAuthenticatedSession()) { window.location.replace("./"); return; }
   document.documentElement.classList.add("admin-authenticated");
