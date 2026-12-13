@@ -1,9 +1,9 @@
-﻿name: Test Jekyll Build
+name: Test Jekyll Build
 
 on:
   push:
     branches:
-      - feature/full-portfolio-cms
+      - main
   pull_request:
     branches:
       - main
