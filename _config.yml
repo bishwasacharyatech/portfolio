@@ -14,7 +14,6 @@ exclude:
   - Gemfile.lock
   - node_modules
   - vendor
-  - builder-prototype
 
 collections:
   projects:
@@ -23,10 +22,6 @@ collections:
     output: false
   certificates:
     output: false
-  builder_pages:
-    output: true
-    permalink: /pages/:path/
-
 defaults:
   - scope:
       path: "_posts"
