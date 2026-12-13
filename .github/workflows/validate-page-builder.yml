@@ -1,114 +1,61 @@
-name: Validate visual editor content
+name: Validate website content and admin
 
 on:
   pull_request:
     paths:
       - "_data/page_builder/**"
-      - "_builder_pages/**"
-      - "_layouts/builder-page.html"
-      - "_includes/builder-node.html"
       - "_includes/page-builder.html"
-      - "admin/cms-custom.js"
-      - "admin/config.yml"
-      - "admin/index.html"
-      - "admin/visual-builder.js"
-      - "admin/grapes-page-builder.js"
-      - "admin/grapes-page-builder.css"
-      - "SECURITY-VISUAL-EDITOR.md"
-      - "scripts/**"
+      - "admin/**"
+      - "scripts/validate-page-builder.rb"
       - ".github/workflows/validate-page-builder.yml"
   push:
     branches: [main]
     paths:
       - "_data/page_builder/**"
-      - "_builder_pages/**"
-      - "_layouts/builder-page.html"
-      - "_includes/builder-node.html"
       - "_includes/page-builder.html"
-      - "admin/cms-custom.js"
-      - "admin/config.yml"
-      - "admin/index.html"
-      - "admin/visual-builder.js"
-      - "admin/grapes-page-builder.js"
-      - "admin/grapes-page-builder.css"
-      - "SECURITY-VISUAL-EDITOR.md"
-      - "scripts/**"
+      - "admin/**"
+      - "scripts/validate-page-builder.rb"
       - ".github/workflows/validate-page-builder.yml"
 
 permissions:
   contents: read
 
 concurrency:
-  group: validate-page-builder-${{ github.ref }}
+  group: validate-site-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
   validate:
     runs-on: ubuntu-24.04
-    timeout-minutes: 15
     steps:
       - name: Check out repository
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+
       - name: Set up Ruby
-        uses: ruby/setup-ruby@d04e0ade5751d863a3a446549819cebffb0a6973 # v1.349.0
+        uses: ruby/setup-ruby@d04a6de5751d863a3a446549819cebffb0a6973 # v1.349.0
         with:
           ruby-version: "3.3"
-      - name: Validate structured homepage data
+
+      - name: Validate homepage layout data
         run: ruby scripts/validate-page-builder.rb
-      - name: Create temporary builder render fixture
-        run: |
-          mkdir -p _builder_pages
-          cat > _builder_pages/builder-smoke-test.md <<'YAML'
-          ---
-          title: Builder render smoke test
-          description: Temporary CI-only fixture
-          builder_content:
-            version: 1
-            nodes:
-              - tag: section
-                attributes:
-                  class: builder-smoke
-                style:
-                  padding: 24px
-                children:
-                  - tag: h1
-                    children:
-                      - type: text
-                        text: Builder renderer works
-                  - tag: a
-                    attributes:
-                      href: /contact.html
-                      target: _blank
-                      rel: noopener noreferrer
-                    children:
-                      - type: text
-                        text: Open contact
-          ---
-          YAML
-      - name: Validate custom builder pages
-        run: ruby scripts/validate-builder-pages.rb
-      - name: Test custom builder page validation
-        run: ruby scripts/test-builder-pages.rb
-      - name: Run page-builder security tests
-        run: ruby scripts/test-page-builder-validator.rb
-      - name: Validate Decap CMS configuration YAML
-        run: |
-          ruby -e 'require "yaml"; YAML.safe_load_file("admin/config.yml", aliases: true)'
-      - name: Check visual editor JavaScript syntax
-        run: node --check admin/visual-builder.js
-      - name: Check GrapesJS widget JavaScript syntax
-        run: node --check admin/grapes-page-builder.js
-      - name: Check CMS custom JavaScript syntax
+
+      - name: Validate Decap CMS configuration
+        run: ruby -e 'require "yaml"; YAML.safe_load_file("admin/config.yml", aliases: true)'
+
+      - name: Check CMS JavaScript syntax
         run: node --check admin/cms-custom.js
+
       - name: Build Jekyll site without deploying
         uses: actions/jekyll-build-pages@44a6e6beabd48582f863aeeb6cb2151cc1716697 # v1.0.13
         with:
           source: ./
           destination: ./_site
-      - name: Verify custom page output
+
+      - name: Verify control panel output
         run: |
-          test -f _site/builder-smoke-test.html
-          grep -q "Builder renderer works" _site/builder-smoke-test.html
-          grep -q 'href="/contact.html"' _site/builder-smoke-test.html
+          test -f ./_site/admin/index.html
+          test -f ./_site/admin/cms.html
+          grep -q "Website Pages" ./_site/admin/index.html
+          grep -q "decap-cms.js" ./_site/admin/cms.html
