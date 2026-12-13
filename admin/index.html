@@ -13,8 +13,6 @@
 
   <!-- Faster CMS loading -->
   <link rel="preconnect" href="https://unpkg.com" crossorigin />
-  <link rel="stylesheet" href="https://unpkg.com/grapesjs@0.22.13/dist/css/grapes.min.css" />
-  <link rel="stylesheet" href="grapes-page-builder.css" />
 
   <!-- Custom favicon -->
   <link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon_io/favicon-32x32.png" />
@@ -152,13 +150,7 @@
   </style>
 </head>
 
-<body>
-
-  <a href="./#/edit/page_builder/home" aria-label="Open the CMS homepage visual page builder"
-    style="position:fixed;right:18px;bottom:18px;z-index:10001;padding:12px 16px;border:1px solid #60a5fa;border-radius:10px;background:#1d4ed8;color:#fff;font:600 13px system-ui,sans-serif;text-decoration:none;box-shadow:0 8px 24px #0006">Open
-    Visual Page Builder ↗</a>
-
-  <a href="./#/collections/builder_pages" aria-label="Open custom pages collection"
+<body><a href="./#/collections/builder_pages" aria-label="Open custom pages collection"
     style="position:fixed;right:18px;bottom:72px;z-index:10001;padding:12px 16px;border:1px solid #344967;border-radius:10px;background:#15233b;color:#dbeafe;font:600 13px system-ui,sans-serif;text-decoration:none;box-shadow:0 8px 24px #0006">Create / Manage Pages ↗</a>
 
   <!-- Admin Portal loading screen -->
@@ -199,23 +191,11 @@
       style="position:fixed;inset:0;display:grid;place-items:center;margin:0;padding:20px;background:#0b1020;color:#e5e7eb;font-family:system-ui,sans-serif;text-align:center;z-index:10000">
       The admin dashboard needs JavaScript. Please enable it and reload.
     </p>
-  </noscript>
-
-  <!-- Immutable is used by the custom Decap CMS visual-builder widget. -->
-  <script src="https://unpkg.com/immutable@4.3.7/dist/immutable.min.js"></script>
-
-  <!-- Decap CMS: exact version + integrity hash, so a changed file on the CDN will not run -->
+  </noscript><!-- Decap CMS: exact version + integrity hash, so a changed file on the CDN will not run -->
   <script src="https://unpkg.com/decap-cms@3.18.0/dist/decap-cms.js"
     integrity="sha384-Vu0vdYOBhK+2KywHCtNZ9sCqpzkwx358AT6pCSg8om/clLoDzpWYF41jrtEk/WMM" crossorigin="anonymous"
     onload="document.getElementById('cms-loading')?.classList.add('hidden')"
-    onerror="document.querySelector('#cms-loading .connection-text').textContent='Unable to load the dashboard. Check your internet connection and refresh the page.'"></script>
-
-  <!-- Register custom Decap widgets before the CMS initializes on DOMContentLoaded. -->
-  <script src="visual-builder.js"></script>
-  <!-- GrapesJS is pinned to an exact release; it is used only inside the authenticated CMS. -->
-  <script src="https://unpkg.com/grapesjs@0.22.13"></script>
-  <script src="grapes-page-builder.js"></script>
-  <script src="cms-custom.js"></script>
+    onerror="document.querySelector('#cms-loading .connection-text').textContent='Unable to load the dashboard. Check your internet connection and refresh the page.'"></script><script src="cms-custom.js"></script>
 
   <script>
     // If the dashboard has not appeared after 15 seconds, say so instead of spinning forever.
