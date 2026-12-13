@@ -813,3 +813,28 @@ collections:
               - { label: "Message Placeholder", name: "message_placeholder", widget: "string" }
               - { label: "Submit Button Text", name: "button_label", widget: "string" }
               - { label: "Form Note", name: "note", widget: "text" }
+
+  # 6. CUSTOM PAGE BUILDER
+  - name: "builder_pages"
+    label: "Custom Pages"
+    label_singular: "Custom Page"
+    description: "Create standalone pages for your website. Add formatted text, headings, links, lists and images."
+    folder: "_builder_pages"
+    create: true
+    delete: false
+    slug: "{{slug}}"
+    summary: "{{title}}"
+    sortable_fields:
+      - title
+    fields:
+      - label: "Page Title"
+        name: "title"
+        widget: "string"
+      - label: "SEO Description"
+        name: "description"
+        widget: "text"
+        required: false
+      - label: "Page Content"
+        name: "body"
+        widget: "richtext"
+        hint: "Build the page using headings, paragraphs, images, links, lists, quotes and formatting. Use the toolbar to format content."
