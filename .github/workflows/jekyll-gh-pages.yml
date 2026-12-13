@@ -1,11 +1,8 @@
-# Build the production portfolio from main and attach an isolated visual-builder preview.
-name: Deploy portfolio and visual-builder preview
+name: Deploy portfolio to GitHub Pages
 
 on:
   push:
-    branches:
-      - main
-      - feature/visual-builder-prototype
+    branches: [main]
   workflow_dispatch:
 
 permissions:
@@ -21,104 +18,36 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout production source
+      - name: Check out main
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          ref: main
-          path: production
           persist-credentials: false
 
-      - name: Checkout visual-builder branch
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          ref: feature/visual-builder-prototype
-          path: preview-source
-          persist-credentials: false
-
-      - name: Set up Ruby for page-builder validation
-        uses: ruby/setup-ruby@d04e0ade5751d863a3a446549819cebffb0a6973 # v1.349.0
+      - name: Set up Ruby
+        uses: ruby/setup-ruby@d04a6de5751d863a3a446549819cebffb0a6973 # v1.349.0
         with:
           ruby-version: "3.3"
 
-      - name: Validate structured homepage data
-        working-directory: production
+      - name: Validate homepage layout data
         run: ruby scripts/validate-page-builder.rb
 
-      - name: Create temporary builder render fixture
-        working-directory: production
-        run: |
-          mkdir -p _builder_pages
-          cat > _builder_pages/builder-smoke-test.md <<'YAML'
-          ---
-          title: Builder render smoke test
-          description: Temporary CI-only fixture
-          builder_content:
-            version: 1
-            nodes:
-              - tag: main
-                attributes:
-                  id: main
-                  class: builder-smoke
-                style:
-                  padding: 24px
-                children:
-                  - tag: h1
-                    children:
-                      - type: text
-                        text: Builder renderer works
-                  - tag: a
-                    attributes:
-                      href: /contact.html
-                      target: _blank
-                      rel: noopener noreferrer
-                    children:
-                      - type: text
-                        text: Open contact
-          ---
-          YAML
-
-      - name: Validate custom builder pages
-        working-directory: production
-        run: ruby scripts/validate-builder-pages.rb
-
-      - name: Test custom builder page validation
-        working-directory: production
-        run: ruby scripts/test-builder-pages.rb
-
-      - name: Run page-builder security tests
-        working-directory: production
-        run: ruby scripts/test-page-builder-validator.rb
-
-      - name: Validate CMS configuration and JavaScript
-        working-directory: production
+      - name: Validate CMS configuration and scripts
         run: |
           ruby -e 'require "yaml"; YAML.safe_load_file("admin/config.yml", aliases: true)'
-          node --check admin/visual-builder.js
-          node --check admin/grapes-page-builder.js
           node --check admin/cms-custom.js
 
-      - name: Setup Pages
-        uses: actions/configure-pages@v5
-
-      - name: Build production portfolio
+      - name: Build portfolio
         uses: actions/jekyll-build-pages@44a6e6beabd48582f863aeeb6cb2151cc1716697 # v1.0.13
         with:
-          source: ./production
+          source: ./
           destination: ./_site
 
-      - name: Verify builder renderer and remove CI fixture
+      - name: Verify admin dashboard files
         run: |
-          sudo chown -R "$(id -u):$(id -g)" ./_site
-          test -f ./_site/builder-smoke-test.html
-          grep -q "Builder renderer works" ./_site/builder-smoke-test.html
-          grep -q 'href="/contact.html"' ./_site/builder-smoke-test.html
-          rm -f ./_site/builder-smoke-test.html
-
-      - name: Add isolated builder preview
-        run: |
-          sudo chown -R "$(id -u):$(id -g)" ./_site
-          mkdir -p ./_site/preview
-          cp -R ./preview-source/builder-prototype/. ./_site/preview/
+          test -f ./_site/admin/index.html
+          test -f ./_site/admin/cms.html
+          grep -q "Website Pages" ./_site/admin/index.html
+          grep -q "decap-cms.js" ./_site/admin/cms.html
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
@@ -132,6 +61,6 @@ jobs:
     runs-on: ubuntu-latest
     needs: build
     steps:
-      - name: Deploy combined production and preview site
+      - name: Deploy GitHub Pages artifact
         id: deployment
         uses: actions/deploy-pages@v5
