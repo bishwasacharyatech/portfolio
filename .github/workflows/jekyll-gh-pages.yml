@@ -29,7 +29,9 @@ jobs:
           ruby-version: "3.3"
 
       - name: Validate homepage layout data
-        run: ruby scripts/validate-page-builder.rb
+        run: |
+          ruby scripts/validate-page-builder.rb
+          ruby scripts/test-page-builder-validator.rb
 
       - name: Validate CMS configuration and scripts
         run: |
