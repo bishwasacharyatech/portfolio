@@ -28,8 +28,3 @@ defaults:
       type: "posts"
     values:
       layout: "post"
-  - scope:
-      path: ""
-      type: "builder_pages"
-    values:
-      layout: "builder-page"
