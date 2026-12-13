@@ -97,10 +97,24 @@ body{display:none}.admin-authenticated body{display:block}
   var workspace=document.getElementById('editor-workspace');
   var frame=document.getElementById('cms-workspace-frame');
   var title=document.getElementById('workspace-title');
+  var cmsDocumentLoaded=false;
   function openWorkspace(href,label){
     if(!href || href.indexOf('cms.html')===-1) return false;
     var url=new URL(href,window.location.href);
-    frame.src=url.href;
+    // Keep one Decap CMS document alive. Switching collections changes only
+    // its hash route, so the authenticated CMS instance is not restarted.
+    if(!cmsDocumentLoaded){
+      frame.src=url.pathname + url.search + url.hash;
+      cmsDocumentLoaded=true;
+    } else {
+      var currentPath;
+      try { currentPath=new URL(frame.contentWindow.location.href).pathname; } catch(e) {}
+      if(currentPath===url.pathname){
+        frame.contentWindow.location.hash=url.hash;
+      } else {
+        frame.src=url.pathname + url.search + url.hash;
+      }
+    }
     title.textContent=label || 'Website editor';
     overview.style.display='none';
     workspace.style.display='block';
@@ -114,7 +128,7 @@ body{display:none}.admin-authenticated body{display:block}
     });
   });
   document.getElementById('workspace-back').addEventListener('click',function(){
-    frame.src='about:blank';
+    // Hide the workspace without unloading Decap CMS; keep its login session alive.
     workspace.style.display='none';
     overview.style.display='block';
     window.scrollTo(0,0);
