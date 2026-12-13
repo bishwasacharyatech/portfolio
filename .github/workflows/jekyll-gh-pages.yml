@@ -42,14 +42,11 @@ jobs:
           source: ./
           destination: ./_site
 
-      - name: Verify admin dashboard files
+      - name: Verify Decap CMS entry point
         run: |
           test -f ./_site/admin/index.html
-          test -f ./_site/admin/dashboard.html
-          test -f ./_site/admin/cms.html
+          test -f ./_site/admin/config.yml
           grep -q "decap-cms.js" ./_site/admin/index.html
-          grep -q "Website Pages" ./_site/admin/dashboard.html
-          grep -q "decap-cms.js" ./_site/admin/cms.html
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
