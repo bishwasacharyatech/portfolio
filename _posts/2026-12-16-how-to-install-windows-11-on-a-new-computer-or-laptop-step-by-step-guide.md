@@ -8,122 +8,169 @@ image: /assets/images/uploads/window-11-font-page.jpeg
 image_alt: Windows 11 installation setup screen
 ---
 
-![Windows 11 installation setup screen](/assets/images/uploads/window-11-font-page.jpeg)
+# How to Install Windows 11 on a New Computer or Laptop (Step-by-Step Guide)
 
-Buying a brand-new laptop or building a custom PC without an operating system—often sold as a FreeDOS or bare-metal machine—is a great way to save money and avoid pre-installed bloatware. To get it up and running, you need to perform a clean installation of **Windows 11** using a bootable USB flash drive.
+Installing Windows 11 on a new computer or laptop is straightforward when you follow the correct steps. You need a bootable USB drive, a compatible computer, and an internet connection to complete the setup.
 
-In this guide, I will walk you through checking hardware requirements, creating official Windows 11 installation media, booting from USB, and completing the initial setup.
+This guide explains how to create a Windows 11 bootable USB, start your computer from it, install Windows, and complete the initial configuration.
 
----
+## What You Need Before Installing Windows 11
 
-## 1. Check Minimum System Requirements
+Prepare these items before starting:
 
-Before downloading anything, verify that your new computer or laptop meets Microsoft's minimum hardware requirements for Windows 11:
+- **A USB flash drive:** At least 8 GB of storage.
+- **A working computer:** Required to download Windows 11 and create the installation USB.
+- **A stable internet connection:** Required to download installation files and complete initial setup.
+- **A Windows license:** A valid digital license or product key may be required for activation.
+- **A compatible computer:** Check that your device meets the Windows 11 system requirements.
 
-* **Processor (CPU):** 1 GHz or faster with 2 or more cores on a compatible 64-bit processor
-* **Memory (RAM):** 4 GB or greater (8 GB or 16 GB recommended for smooth multitasking)
-* **Storage:** 64 GB or larger storage device (SSD/NVMe strongly recommended)
-* **System Firmware:** UEFI with Secure Boot capability
-* **TPM:** Trusted Platform Module (TPM) version 2.0
-* **Graphics:** Compatible with DirectX 12 or later with a WDDM 2.0 driver
-* **Display:** High definition (720p) screen larger than 9 inches diagonally
+**Important:** Creating a bootable USB will erase its existing contents. Copy any important files from the USB drive before using it.
 
-> **Tip:** Most modern motherboards and laptops ship with UEFI, Secure Boot, and TPM 2.0 enabled by default. If the installer reports that your PC cannot run Windows 11, check your BIOS/UEFI settings to ensure **TPM 2.0** (often labeled *PTT* on Intel systems or *fTPM* on AMD systems) and **Secure Boot** are turned on.
+## Step 1: Download the Windows 11 Media Creation Tool
 
----
+First, download the official Windows 11 installation tool from Microsoft's website.
 
-## 2. What You Need Before Starting
+1. Open the [official Download Windows 11 page](https://www.microsoft.com/software-download/windows11).
+2. Find the **Create Windows 11 Installation Media** section.
+3. Click **Download Now**.
+4. Save the Media Creation Tool to your computer.
+5. Open the downloaded file and allow it to make changes if Windows asks for permission.
 
-Make sure you have the following ready:
+Use Microsoft's official download page rather than unofficial Windows ISO websites.
 
-1. **A working PC with internet access** (to download Windows 11 and prepare the USB drive).
-2. **A USB flash drive with at least 8 GB of storage.** All existing files on this drive will be erased during the process, so back up anything important first.
-3. **A Windows 11 license or product key** (optional during setup—you can install Windows first and activate it later, or let it activate automatically if your laptop has a digital license embedded in its motherboard firmware).
+## Step 2: Create a Bootable Windows 11 USB Drive
 
----
+After opening the Media Creation Tool:
 
-## 3. Create a Bootable Windows 11 USB Drive
+1. Accept the applicable license terms.
+2. Select the recommended language and edition, or change them if necessary.
+3. Select **USB flash drive** as the installation media.
+4. Connect your USB drive to the computer.
+5. Select the correct USB drive from the list.
+6. Click **Next** and wait while Windows downloads the required files and creates the bootable USB.
 
-Microsoft provides an official **Media Creation Tool** that downloads the latest Windows 11 release and formats your USB drive automatically.
+When the process finishes, safely eject the USB drive.
 
-1. Plug your 8 GB+ USB flash drive into the working PC.
-2. Visit the official [Microsoft Download Windows 11](https://www.microsoft.com/en-us/software-download/windows11) page.
-3. Under **Create Windows 11 Installation Media**, click **Download Now** to get `MediaCreationTool.exe`.
-4. Run `MediaCreationTool.exe` as an administrator and accept the license terms.
-5. On the **Select language and edition** screen, confirm your preferred language and edition (usually **Windows 11**), then click **Next**.
-6. Choose **USB flash drive** and click **Next**.
-7. Select your USB drive from the list and click **Next**.
-8. Wait for the tool to download Windows 11 and write the bootable files to your USB drive. Once it displays *Your USB flash drive is ready*, click **Finish**.
+Your Windows 11 installation USB is now ready.
 
-*(Note: If you are preparing the USB from Linux or macOS instead of Windows, download the **Windows 11 ISO file** from the same Microsoft page and flash it onto your USB drive using a tool like Ventoy or WoeUSB.)*
+## Step 3: Connect the USB Drive to Your New Computer
 
----
+1. Turn off your new computer or laptop.
+2. Insert the bootable Windows 11 USB drive.
+3. Turn on the computer.
+4. Immediately press the boot menu key repeatedly during startup.
 
-## 4. Boot Your New PC or Laptop from the USB Drive
+Common boot menu keys include **F12, F9, F11, Esc, or F8**, depending on the manufacturer and model.
 
-Now move over to your new computer or laptop:
+If you are unsure which key to use, check your computer manufacturer's support documentation.
 
-1. Ensure the device is completely powered off, then plug the bootable USB drive into a USB port.
-2. Press the **Power** button and immediately tap your device's **Boot Menu key** repeatedly until the boot device list appears.
+## Step 4: Boot Your Computer from the USB Drive
 
-Common Boot Menu keys by manufacturer:
+After opening the Boot Menu:
 
-| **Brand / Motherboard** | **Boot Menu Key** | **BIOS / UEFI Key** |
-| ----------------------- | ----------------- | ------------------ |
-| **Lenovo** | `F12` (or Novo button) | `F2` / `Fn + F2` |
-| **Dell** | `F12` | `F2` |
-| **HP** | `F9` | `F10` / `Esc` |
-| **ASUS** | `F8` / `Esc` | `F2` / `Del` |
-| **Acer** | `F12` | `F2` |
-| **MSI** | `F11` | `Del` |
+1. Find your USB drive in the list of available boot devices.
+2. Select the entry that begins with **UEFI:** if it is available.
+3. Press **Enter** to boot from the USB drive.
 
-3. In the Boot Menu, use the arrow keys to select your **UEFI: [USB Drive Name]** entry and press **Enter**.
+Your computer should load the Windows 11 Setup screen.
 
----
+If it starts Windows normally instead, restart the computer and check the boot menu selection or boot order.
 
-## 5. Run the Windows 11 Setup Wizard
+## Step 5: Select Language and Installation Preferences
 
-Once the Windows Setup screen loads:
+When Windows Setup appears:
 
-1. **Language & Keyboard:** Select your language, time/currency format, and keyboard layout, then click **Next**.
-2. **Start Setup:** Click **Install now**.
-3. **Product Key:** If prompted for a product key, enter your 25-character key—or click **I don't have a product key** to enter it later after installation.
-4. **Select Edition:** If asked, pick the Windows 11 edition that matches your license (e.g., **Windows 11 Home** or **Windows 11 Pro**) and click **Next**.
-5. **License Terms:** Check **I accept the Microsoft Software License Terms** and click **Next**.
-6. **Installation Type:** Choose **Custom: Install Windows only (advanced)**.
+1. Select your preferred language.
+2. Choose your time and currency format.
+3. Select your keyboard or input method.
+4. Click **Next**.
+5. Click **Install Windows** or **Install now**, depending on the setup screen.
 
-### Partitioning Your Drive
+Follow the prompts displayed by Windows Setup.
 
-On a brand-new drive, you will see a single entry labeled **Drive 0 Unallocated Space**:
+## Step 6: Enter Your Windows Product Key
 
-* Select **Drive 0 Unallocated Space** and click **Next**. Windows will automatically create the required EFI, MSR, and recovery partitions and begin installing.
-* *(Optional)* If you want separate `C:` and `D:` drives, click **New**, enter the size in MB for your primary Windows partition (for example, `153600` for approximately 150 GB), click **Apply**, and then select that primary partition before clicking **Next**.
+Windows Setup may ask for a product key.
 
-> **Storage Driver Note:** On some newer Intel laptops using Intel VMD/RST, the drive list may appear empty. If no drives show up, download the **Intel Rapid Storage Technology (IRST)** driver onto your USB drive from your laptop manufacturer's support site and click **Load driver**.
+- If you have a valid product key, enter it.
+- If you have a digital license or plan to activate Windows later, select **I don't have a product key** when that option is available.
 
----
+Next, select the Windows edition that matches your license, such as Windows 11 Home or Windows 11 Pro.
 
-## 6. Complete the Out-of-Box Experience (OOBE)
+Selecting the wrong edition can cause activation problems later.
 
-Windows will copy files, install features, and restart automatically. **Unplug the USB flash drive after the first restart** so the computer boots from your internal SSD instead of restarting the USB installer.
+## Step 7: Select the Installation Drive
 
-Follow the on-screen setup prompts to finish configuring your system:
+Windows Setup will display the available storage drives and partitions.
 
-1. Choose your **Country or region** and **Keyboard layout**.
-2. Connect to **Wi-Fi** or Ethernet.
-3. Name your PC (it will reboot once more).
-4. Sign in with your **Microsoft Account** (or choose work/school account options if applicable).
-5. Create a **Windows Hello PIN** and optionally set up fingerprint or facial recognition.
-6. Review your privacy settings and wait a few minutes while Windows finishes preparing your desktop.
+1. Select the drive where you want to install Windows 11.
+2. If the drive is new and shows unallocated space, select that space.
+3. Click **Next** to continue.
 
----
+> **Warning:** Deleting or formatting a partition permanently removes the data stored on it. Back up important files and verify the correct drive before making changes. If you are reinstalling Windows on a computer with multiple drives, be especially careful not to modify the wrong drive.
 
-## 7. Essential Post-Installation Steps
+For a new, empty drive, you can normally select its unallocated space and let Windows Setup create the required partitions automatically.
 
-Once you reach the Windows 11 desktop, complete these three quick steps to secure and optimize your new machine:
+## Step 8: Wait for Windows 11 Installation
 
-1. **Run Windows Update:** Open **Settings > Windows Update** and click **Check for updates** repeatedly until all cumulative security patches and hardware drivers are installed.
-2. **Install Manufacturer & GPU Drivers:** Visit your laptop manufacturer's support page (or NVIDIA / AMD / Intel) to install the latest chipset, audio, touchpad, and graphics drivers.
-3. **Verify Activation:** Go to **Settings > System > Activation** to confirm Windows 11 is activated.
+Windows will now begin installing the required files.
 
-Your new computer or laptop is now clean, updated, and ready to use.
+During this process:
+
+- Your computer may restart several times.
+- Do not turn off the computer.
+- Keep the laptop connected to its charger.
+- Remove the USB drive when the computer restarts if it begins booting from the USB again instead of continuing setup.
+
+Wait until the initial Windows configuration screen appears.
+
+## Step 9: Complete the Initial Windows Setup
+
+After installation, Windows will guide you through the initial configuration.
+
+1. Select your country or region.
+2. Choose your keyboard layout.
+3. Connect to a Wi-Fi network or Ethernet connection.
+4. Sign in with your Microsoft account when prompted.
+5. Review the privacy and device settings.
+6. Complete the remaining setup instructions.
+
+**Note:** Windows 11 Home and Windows 11 Pro for personal use require an internet connection and a Microsoft account during initial setup.
+
+## Step 10: Install Drivers and Windows Updates
+
+Once you reach the Windows desktop, complete these important tasks:
+
+1. Open **Settings**.
+2. Go to **Windows Update**.
+3. Click **Check for updates**.
+4. Download and install available updates.
+5. Restart your computer if required.
+6. Check Device Manager for missing or incorrectly installed drivers.
+7. Install any necessary drivers from your computer manufacturer's official support website.
+
+Also check that your Wi-Fi, audio, graphics, Bluetooth, and other hardware devices are working correctly.
+
+## Final Checklist After Installing Windows 11
+
+Before using your new computer regularly, check the following:
+
+- [ ] Windows is activated.
+- [ ] Windows Update is complete.
+- [ ] Essential device drivers are installed.
+- [ ] Wi-Fi and internet are working.
+- [ ] Windows Security and firewall are enabled.
+- [ ] Important applications are installed.
+- [ ] A backup plan is in place.
+
+## Conclusion
+
+Installing Windows 11 on a new computer or laptop becomes much easier when you follow the correct procedure. From creating a bootable USB drive to installing drivers and completing the initial setup, each step helps prepare your computer for everyday use.
+
+Always download Windows installation files from Microsoft's official website and verify the selected storage drive before installing.
+
+**Official Microsoft resources:**
+
+- [Download Windows 11](https://www.microsoft.com/software-download/windows11)
+- [Windows 11 System Requirements](https://support.microsoft.com/en-us/windows/experience/compatibility/windows-11-system-requirements)
+- [Reinstall Windows with Installation Media](https://support.microsoft.com/en-us/windows/deployment/install-upgrade/reinstall-windows-with-the-installation-media)
