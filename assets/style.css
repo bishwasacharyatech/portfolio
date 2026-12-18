@@ -974,3 +974,52 @@ html:not(.js) .reveal {
     animation: none;
   }
 }
+
+/* =========================================
+   BLOG ARTICLE IMAGE RESPONSIVE FIX
+   Center images, preserve full image,
+   prevent cropping and horizontal overflow
+========================================= */
+
+.prose img,
+.post-content img,
+.article-content img,
+.blog-content img,
+.post-body img,
+article .prose img {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  height: auto;
+  max-height: 85vh;
+  object-fit: contain;
+  object-position: center;
+  margin: 28px auto;
+  border-radius: 12px;
+}
+
+/* Prevent article content from overflowing */
+.prose,
+.post-content,
+.article-content,
+.blog-content,
+.post-body {
+  min-width: 0;
+  max-width: 100%;
+  overflow-wrap: break-word;
+}
+
+/* Responsive images on mobile */
+@media (max-width: 720px) {
+  .prose img,
+  .post-content img,
+  .article-content img,
+  .blog-content img,
+  .post-body img,
+  article .prose img {
+    max-width: 100%;
+    max-height: 75vh;
+    height: auto;
+    margin: 20px auto;
+  }
+}
