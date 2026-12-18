@@ -4,84 +4,104 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#0d1117" id="theme-color-meta">
-  <title>{{ page.title }} | Bishwas Acharya</title>
-  <meta name="description" content="{{ page.description }}">
-  <link rel="canonical" href="https://bishwasacharya.com.np{{ page.url }}">
-  
+  <title>{{ page.title | escape }} | The Field Notes</title>
+  <meta name="description" content="{{ page.description | default: page.excerpt | strip_html | strip | escape }}">
+  <link rel="canonical" href="{{ page.url | absolute_url }}">
   {% include social-meta.html %}
-
   <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon_io/favicon-32x32.png">
-  <link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon_io/favicon-16x16.png">
   <link rel="apple-touch-icon" sizes="180x180" href="/assets/favicon_io/apple-touch-icon.png">
-  
+  <script>
+    (function () {
+      try {
+        var theme = localStorage.getItem('bishwas-theme');
+        if (theme) document.documentElement.dataset.theme = theme;
+      } catch (error) {}
+      document.documentElement.classList.add('js');
+    })();
+  </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/assets/style.css">
 </head>
-<body>
-
-<a class="skip-link" href="#main">Skip to content</a>
-
-<header class="site-header">
-  <div class="container nav">
-    <a class="brand" href="/index.html">
-      <img src="/assets/profile.jpg" alt="Bishwas Acharya" class="brand-avatar">
-      <span>Bishwas <span class="accent">Acharya</span></span>
-    </a>
-    <nav class="nav-links" id="primary-nav" data-nav aria-label="Main navigation">
-      <a href="/index.html">Home</a>
-      <a href="/about.html">About</a>
-      <a href="/skills.html">Skills</a>
-      <a href="/projects.html">Projects</a>
-      <a href="/blog.html">Blog</a>
-      <a href="/resume.html">Resume</a>
-      <a href="/contact.html">Contact</a>
-    </nav>
-    <div class="nav-actions">
-      <button class="menu-btn" data-menu-toggle type="button" aria-label="Open menu" aria-expanded="false" aria-controls="primary-nav">☰</button>
+<body class="blog-site article-site">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header blog-header">
+    <div class="container nav">
+      <a class="blog-wordmark" href="/blog.html" aria-label="The Field Notes home">
+        <span class="blog-wordmark-mark">BA.</span>
+        <span>THE FIELD NOTES<small>by Bishwas Acharya</small></span>
+      </a>
+      <nav class="nav-links" id="primary-nav" data-nav aria-label="Blog navigation">
+        <a href="/blog.html">All articles</a>
+        <a href="/learning.html">Learning log</a>
+        <a href="/index.html">Portfolio ↗</a>
+      </nav>
+      <div class="nav-actions">
+        <button class="icon-btn" data-theme-toggle type="button" aria-label="Switch to light theme">☼</button>
+        <button class="menu-btn" data-menu-toggle type="button" aria-label="Open menu" aria-expanded="false" aria-controls="primary-nav">☰</button>
+      </div>
     </div>
-  </div>
-</header>
+  </header>
 
-<main id="main">
-  <section class="page-hero">
-    <div class="container">
-      <div class="breadcrumb"><a href="/index.html">Home</a> / <a href="/blog.html">Blog</a> / Article</div>
-      <div class="eyebrow">{{ page.category | default: "Technology" | escape }}</div>
-      <h1>{{ page.title | escape }}</h1>
-      <p class="mono">
-        {{ page.date | date: "%B %d, %Y" }}
-        {% if page.read_time %} &middot; {{ page.read_time | escape }}{% endif %}
-      </p>
-    </div>
-  </section>
+  <main id="main">
+    <header class="article-masthead">
+      <div class="article-reading-width">
+        <nav class="article-breadcrumb" aria-label="Breadcrumb"><a href="/blog.html">The Field Notes</a><span>/</span><span>Article</span></nav>
+        <p class="blog-category">{{ page.categories.first | default: page.category | default: "Technology" | escape }}</p>
+        <h1>{{ page.title | escape }}</h1>
+        {% if page.description %}<p class="article-deck">{{ page.description | escape }}</p>{% endif %}
+        <div class="article-author">
+          <img src="/assets/profile.jpg" alt="Bishwas Acharya" loading="lazy">
+          <div><strong>Bishwas Acharya</strong><span>Author</span></div>
+          <span class="article-meta-divider"></span>
+          <div><strong>{{ page.date | date: "%B %d, %Y" }}</strong><span>Published</span></div>
+          {% if page.read_time %}<span class="article-meta-divider"></span><div><strong>{{ page.read_time | escape }}</strong><span>Reading time</span></div>{% endif %}
+        </div>
+      </div>
+    </header>
 
-  <section class="section">
-    <div class="container">
-      <article class="card reveal" style="max-width: 850px; margin: 0 auto; padding: 40px;">
-        <div class="prose">
+    <div class="article-layout">
+      <article class="article-paper">
+        <div class="prose article-prose">
           {{ content }}
         </div>
-        <div style="margin-top: 40px; border-top: 1px solid var(--line); padding-top: 20px;">
-          <a href="/blog.html" class="btn btn-secondary btn-small">← Back to Blog</a>
+        <div class="article-endmark" aria-hidden="true">—</div>
+        <div class="article-author-note">
+          <img src="/assets/profile.jpg" alt="Bishwas Acharya" loading="lazy">
+          <div><strong>Written by Bishwas Acharya</strong><p>IT and cybersecurity student documenting practical learning, technical experiments, and useful explanations.</p><a href="/about.html">About the author ↗</a></div>
         </div>
+        <div class="article-back"><a href="/blog.html">← Back to all articles</a></div>
       </article>
     </div>
-  </section>
-</main>
 
-<footer class="site-footer">
-  <div class="container footer-inner">
-    <span>© 2026 Bishwas Acharya. Build to secure.</span>
-    <div class="footer-links">
-      <a href="https://github.com/bishwasacharyatech">GitHub</a>
-      <a href="https://linkedin.com/in/bishwasacharya">LinkedIn</a>
-      <a href="/resume.html">Resume</a>
-      <a href="/contact.html">Contact</a>
+    <section class="article-more">
+      <div class="article-reading-width">
+        <div class="blog-archive-heading"><div><p class="blog-overline">KEEP READING</p><h2>More field notes</h2></div><a href="/blog.html">View all articles ↗</a></div>
+        <div class="article-related-grid">
+          {% assign related_count = 0 %}
+          {% for post in site.posts %}
+            {% if post.url != page.url and related_count < 3 %}
+            <article class="article-related-card">
+              <p class="blog-category">{{ post.categories.first | default: post.category | default: "Technology" | escape }}</p>
+              <h3><a href="{{ post.url | relative_url }}">{{ post.title | escape }}</a></h3>
+              <span>{{ post.date | date: "%b %d, %Y" }}</span>
+            </article>
+            {% assign related_count = related_count | plus: 1 %}
+            {% endif %}
+          {% endfor %}
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="blog-footer">
+    <div class="container blog-footer-inner">
+      <a class="blog-wordmark" href="/blog.html"><span class="blog-wordmark-mark">BA.</span><span>THE FIELD NOTES<small>by Bishwas Acharya</small></span></a>
+      <span>© {{ 'now' | date: "%Y" }} Bishwas Acharya</span>
+      <a href="/index.html">Visit portfolio ↗</a>
     </div>
-  </div>
-</footer>
- <script src="/assets/app.js" defer></script>
+  </footer>
+  <script src="/assets/app.js" defer></script>
 </body>
 </html>
