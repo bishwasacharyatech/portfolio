@@ -3,6 +3,14 @@
 {%- assign page_image = page.image | default: site.image -%}
 {%- assign page_url = site.url | append: page.url -%}
 {%- assign page_image_alt = page.image_alt | default: page_title -%}
+{%- assign page_image_first_char = page_image | slice: 0, 1 -%}
+{%- if page_image contains '://' -%}
+  {%- assign absolute_page_image = page_image -%}
+{%- elsif page_image_first_char == '/' -%}
+  {%- assign absolute_page_image = page_image | prepend: site.url -%}
+{%- else -%}
+  {%- assign absolute_page_image = page_image | prepend: '/' | prepend: site.url -%}
+{%- endif -%}
 {%- assign image_extension = page_image | split: '.' | last | downcase | split: '?' | first -%}
 
 {%- case image_extension -%}
@@ -34,8 +42,8 @@
 <meta property="og:url" content="{{ page_url }}">
 <meta property="og:title" content="{{ page_title | escape }}">
 <meta property="og:description" content="{{ page_desc | escape }}">
-<meta property="og:image" content="{{ site.url }}{{ page_image }}">
-<meta property="og:image:secure_url" content="{{ site.url }}{{ page_image }}">
+<meta property="og:image" content="{{ absolute_page_image }}">
+<meta property="og:image:secure_url" content="{{ absolute_page_image }}">
 <meta property="og:image:type" content="{{ image_type }}">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -49,12 +57,12 @@
 <meta name="twitter:url" content="{{ page_url }}">
 <meta name="twitter:title" content="{{ page_title | escape }}">
 <meta name="twitter:description" content="{{ page_desc | escape }}">
-<meta name="twitter:image" content="{{ site.url }}{{ page_image }}">
+<meta name="twitter:image" content="{{ absolute_page_image }}">
 <meta name="twitter:image:alt" content="{{ page_image_alt | escape }}">
 
 <!-- Pinterest Rich Pins -->
 <meta name="pinterest-rich-pin" content="true">
-<meta property="pinterest:media" content="{{ site.url }}{{ page_image }}">
+<meta property="pinterest:media" content="{{ absolute_page_image }}">
 <meta property="pinterest:description" content="{{ page_desc | escape }}">
 
 <!-- LinkedIn -->
