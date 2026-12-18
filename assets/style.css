@@ -1023,3 +1023,37 @@ article .prose img {
     margin: 20px auto;
   }
 }
+
+
+/* Article layout: readable content and consistent mobile navigation. */
+.prose {
+  overflow-wrap: anywhere;
+}
+
+.prose img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin: 1.5rem auto;
+  border-radius: 12px;
+}
+
+@media (max-width: 720px) {
+  .nav-actions {
+    margin-left: auto;
+  }
+
+  .nav-actions .menu-btn {
+    display: grid;
+  }
+
+  .prose {
+    font-size: .96rem;
+  }
+
+  .prose table {
+    display: block;
+    max-width: 100%;
+    overflow-x: auto;
+  }
+}
