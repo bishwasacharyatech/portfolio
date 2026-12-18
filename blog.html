@@ -1,119 +1,133 @@
 ---
-title: "Blog | Bishwas Acharya"
-description: "Technical Articles and learning notes by Bishwas Acharya."
+title: "The Field Notes | Bishwas Acharya"
+description: "Practical articles and field notes on Linux, networking, cybersecurity, and the tools behind modern technology."
 ---
 <!doctype html>
 <html lang="en" data-theme="dark">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="{{ site.data.cms_pages.blog.description | escape }}">
-<meta name="theme-color" content="#0d1117" id="theme-color-meta">
-<title>{{ site.data.cms_pages.blog.title | escape }}</title>
-
-{% include social-meta.html %}
-
-<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon_io/favicon-32x32.png">
-<link rel="icon" type="image/png" sizes="16x16" href="assets/favicon_io/favicon-16x16.png">
-<link rel="apple-touch-icon" sizes="180x180" href="assets/favicon_io/apple-touch-icon.png">
-
-<script>
-  (function () {
-    try {
-      var t = localStorage.getItem('bishwas-theme');
-      if (t) {
-        document.documentElement.dataset.theme = t;
-        var m = document.querySelector('meta[name="theme-color"]');
-        if (m) m.content = t === 'light' ? '#f5f8fc' : '#0d1117';
-      }
-    } catch (e) {}
-    document.documentElement.classList.add('js');
-  })();
-</script>
-
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap">
-<link rel="stylesheet" href="assets/style.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="{{ site.data.cms_pages.blog.description | default: 'Practical articles on Linux, networking and cybersecurity.' | escape }}">
+  <meta name="theme-color" content="#0d1117" id="theme-color-meta">
+  <title>The Field Notes | Bishwas Acharya</title>
+  {% include social-meta.html %}
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon_io/favicon-32x32.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/favicon_io/apple-touch-icon.png">
+  <script>
+    (function () {
+      try {
+        var theme = localStorage.getItem('bishwas-theme');
+        if (theme) document.documentElement.dataset.theme = theme;
+      } catch (error) {}
+      document.documentElement.classList.add('js');
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/style.css">
 </head>
-<body>
-
-<a class="skip-link" href="#main">Skip to content</a>
-<div class="progress-line" aria-hidden="true"></div>
-
-<header class="site-header">
-  <div class="container nav">
-    <a class="brand" href="index.html" aria-label="Bishwas Acharya home">
-      <img src="assets/profile.jpg" alt="Bishwas Acharya" class="brand-avatar">
-      <span>Bishwas <span class="accent">Acharya</span></span>
-    </a>
-    <nav class="nav-links" id="primary-nav" data-nav aria-label="Main navigation">
-      <a href="index.html">Home</a>
-      <a href="about.html">About</a>
-      <a href="skills.html">Skills</a>
-      <a href="projects.html">Projects</a>
-      <a href="labs.html">Labs</a>
-      <a href="certifications.html">Certificates</a>
-      <a href="blog.html">Blog</a>
-      <a href="resume.html">Resume</a>
-      <a href="contact.html">Contact</a>
-    </nav>
-    <div class="nav-actions">
-      <button class="icon-btn" data-theme-toggle type="button" aria-label="Switch to light theme">☼</button>
-      <a class="btn btn-primary btn-small" href="contact.html">Get in touch ↗</a>
-      <button class="menu-btn" data-menu-toggle type="button" aria-label="Open menu" aria-expanded="false" aria-controls="primary-nav">☰</button>
+<body class="blog-site">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header blog-header">
+    <div class="container nav">
+      <a class="blog-wordmark" href="/blog.html" aria-label="The Field Notes home">
+        <span class="blog-wordmark-mark">BA.</span>
+        <span>THE FIELD NOTES<small>by Bishwas Acharya</small></span>
+      </a>
+      <nav class="nav-links" id="primary-nav" data-nav aria-label="Blog navigation">
+        <a href="/blog.html" aria-current="page">Articles</a>
+        <a href="/learning.html">Learning log</a>
+        <a href="/about.html">About the author</a>
+        <a href="/index.html">Portfolio ↗</a>
+      </nav>
+      <div class="nav-actions">
+        <button class="icon-btn" data-theme-toggle type="button" aria-label="Switch to light theme">☼</button>
+        <button class="menu-btn" data-menu-toggle type="button" aria-label="Open menu" aria-expanded="false" aria-controls="primary-nav">☰</button>
+      </div>
     </div>
-  </div>
-</header>
+  </header>
 
-<main id="main">
-{% include collection-page-hero.html key="blog" label="Blog" %}
+  <main id="main">
+    <section class="blog-masthead">
+      <div class="container blog-masthead-inner">
+        <div>
+          <p class="blog-overline">TECHNOLOGY · SECURITY · PRACTICE</p>
+          <h1>Ideas worth <em>understanding.</em></h1>
+          <p class="blog-intro">A growing collection of practical guides, technical explanations, experiments, and lessons from the process of learning how technology works.</p>
+          <p class="blog-author-line"><span class="blog-author-dot"></span> Written by Bishwas Acharya <span>·</span> Nepal</p>
+        </div>
+        <div class="blog-issue-note"><span>INDEPENDENT NOTES</span><strong>Learn it.<br>Test it.<br><em>Explain it.</em></strong><small>Linux / Networking / Cybersecurity</small></div>
+      </div>
+    </section>
 
-  <section class="section">
-    <div class="container">
-      <div class="grid grid-2">
-        
-        <!-- This Jekyll loop automatically pulls in your Markdown posts -->
-        {% for post in site.posts %}
-        <article class="card project-card reveal">
-          <div class="card-kicker">{{ post.category | default: "Technology" | escape }}</div>
-          <h3>{{ post.title | escape }}</h3>
-          <p>{{ post.description | escape }}</p>
-          <div class="project-bottom">
-            <span class="project-status">{{ post.date | date: "%b %d, %Y" }} &middot; {{ post.read_time | default: "Read article" | escape }}</span>
-            <a class="btn btn-primary btn-small" href="{{ post.url }}">Read Article &#8599;</a>
+    <section class="blog-feature-section">
+      <div class="container">
+        <div class="blog-section-label"><span>01 / LATEST STORY</span><span>THE EDITOR'S PICK</span></div>
+        {% assign featured_post = site.posts.first %}
+        {% if featured_post %}
+        <article class="blog-featured">
+          <a class="blog-feature-image" href="{{ featured_post.url | relative_url }}" aria-label="Read {{ featured_post.title | escape }}">
+            {% if featured_post.image %}
+              <img src="{{ featured_post.image }}" alt="{{ featured_post.image_alt | default: featured_post.title | escape }}" loading="eager">
+            {% else %}
+              <div class="blog-image-placeholder"><span>FIELD NOTES / {{ featured_post.date | date: "%Y" }}</span><strong>{{ featured_post.categories.first | default: featured_post.category | default: "TECH" | upcase }}</strong></div>
+            {% endif %}
+          </a>
+          <div class="blog-feature-copy">
+            <p class="blog-category">{{ featured_post.categories.first | default: featured_post.category | default: "Technology" | escape }}</p>
+            <h2><a href="{{ featured_post.url | relative_url }}">{{ featured_post.title | escape }}</a></h2>
+            <p class="blog-feature-excerpt">{{ featured_post.description | default: featured_post.excerpt | strip_html | strip | truncate: 220 }}</p>
+            <div class="blog-byline"><span>By Bishwas Acharya</span><span>{{ featured_post.date | date: "%B %d, %Y" }}</span>{% if featured_post.read_time %}<span>{{ featured_post.read_time | escape }}</span>{% endif %}</div>
+            <a class="blog-read-link" href="{{ featured_post.url | relative_url }}">Read the article <span aria-hidden="true">↗</span></a>
           </div>
         </article>
-        {% endfor %}
-
+        {% endif %}
       </div>
-      
-      <!-- Link to Learning Page -->
-      <div style="text-align: center; margin-top: 50px;">
-        <p class="muted">{{ site.data.cms_pages.blog.bottom_section.description | escape }}</p>
-        <a class="btn btn-secondary" href="{{ site.data.cms_pages.blog.bottom_section.button_url | escape }}">{{ site.data.cms_pages.blog.bottom_section.button_label | escape }}</a>
+    </section>
+
+    <section class="blog-archive-section">
+      <div class="container">
+        <div class="blog-archive-heading">
+          <div><p class="blog-overline">THE ARCHIVE</p><h2>More to explore</h2></div>
+          <span>{{ site.posts.size }} {% if site.posts.size == 1 %}ARTICLE{% else %}ARTICLES{% endif %}</span>
+        </div>
+        <div class="blog-article-list">
+          {% for post in site.posts offset:1 %}
+          <article class="blog-article-row">
+            <a class="blog-row-image" href="{{ post.url | relative_url }}">
+              {% if post.image %}<img src="{{ post.image }}" alt="{{ post.image_alt | default: post.title | escape }}" loading="lazy">{% else %}<span>BA / NOTES</span>{% endif %}
+            </a>
+            <div class="blog-row-copy">
+              <p class="blog-category">{{ post.categories.first | default: post.category | default: "Technology" | escape }}</p>
+              <h3><a href="{{ post.url | relative_url }}">{{ post.title | escape }}</a></h3>
+              <p>{{ post.description | default: post.excerpt | strip_html | strip | truncate: 190 }}</p>
+              <div class="blog-byline"><span>{{ post.date | date: "%b %d, %Y" }}</span>{% if post.read_time %}<span>{{ post.read_time | escape }}</span>{% endif %}</div>
+            </div>
+            <a class="blog-row-arrow" href="{{ post.url | relative_url }}" aria-label="Read {{ post.title | escape }}">↗</a>
+          </article>
+          {% endfor %}
+        </div>
+        {% if site.posts.size == 0 %}<p class="blog-empty">New articles are being prepared. Check back soon.</p>{% endif %}
       </div>
+    </section>
 
+    <section class="blog-about-strip">
+      <div class="container">
+        <span class="blog-overline">A NOTE FROM THE AUTHOR</span>
+        <p>This is a learning journal built around a simple idea: understand the fundamentals, practice them, and share what actually works.</p>
+        <a href="/about.html">More about Bishwas <span aria-hidden="true">↗</span></a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="blog-footer">
+    <div class="container blog-footer-inner">
+      <a class="blog-wordmark" href="/blog.html"><span class="blog-wordmark-mark">BA.</span><span>THE FIELD NOTES<small>by Bishwas Acharya</small></span></a>
+      <span>© {{ 'now' | date: "%Y" }} Bishwas Acharya</span>
+      <a href="/index.html">Visit portfolio ↗</a>
     </div>
-  </section>
-</main>
-
-<footer class="site-footer">
-  <div class="container footer-inner">
-    <span>© 2026 Bishwas Acharya. Build to secure.</span>
-    <div class="footer-links">
-      <a href="https://github.com/bishwasacharyatech" target="_blank" rel="noopener">GitHub</a>
-      <a href="https://linkedin.com/in/bishwasacharya" target="_blank" rel="noopener">LinkedIn</a>
-      <a href="resume.html">Resume</a>
-      <a href="learning.html">Learning</a>
-      <a href="contact.html">Contact</a>
-      <a href="mailto:bishwasacharya.tech@gmail.com">Email</a>
-    </div>
-    <span class="mono">LEARN · BUILD · SECURE</span>
-  </div>
-</footer>
-
-<button class="back-top" type="button" aria-label="Back to top">↑</button>
-<script src="assets/app.js"></script>
+  </footer>
+  <script src="/assets/app.js" defer></script>
 </body>
 </html>
