@@ -9,17 +9,21 @@ description: Learn how to install Ubuntu 26.04.1 LTS on a laptop or desktop
   create installation media, configure partitions, and complete setup.
 image: https://ubuntu.com/os/docs/latest/_images/ubuntu-26-04-desktop.png
 ---
-How to Install Ubuntu 26.04.1 LTS on a Laptop or PC: Complete Beginner's Guide
+# How to Install Ubuntu 26.04.1 LTS on a Laptop or PC (Complete Beginner's Guide)
 
 Have you ever wanted to try Linux but did not know where to start?
 
 Ubuntu is one of the most beginner-friendly Linux distributions. It is free, open-source, and suitable for everyday computing, programming, learning Linux commands, and exploring cybersecurity.
 
-In this guide, we will install **Ubuntu 26.04.1 LTS (Resolute Raccoon)** on a laptop or desktop computer. You will learn how to download Ubuntu, create a bootable USB drive, boot from it, and complete the installation.
+In this guide, we will install Ubuntu 26.04.1 LTS (Resolute Raccoon) on a laptop or desktop computer. You will learn how to download Ubuntu, create a bootable USB drive, boot from it, and complete the installation.
 
 No previous Linux experience is required.
 
-*Image credit: Canonical — Ubuntu 26.04 official documentation.*
+
+
+![](https://ubuntu.com/os/docs/latest/_images/ubuntu-26-04-desktop.png)
+
+*Image credit: Canonical / Ubuntu.https://ubuntu.com/os/docs/latest/_images/ubuntu-26-04-desktop.png*
 
 ## What Is Ubuntu?
 
@@ -36,13 +40,11 @@ It is commonly used for:
 
 Ubuntu is based on Debian and uses the APT package management system to install and update software.
 
-### What Does LTS Mean?
+## What Does LTS Mean?
 
-LTS stands for **Long-Term Support**.
+LTS stands for Long-Term Support.
 
-Ubuntu LTS releases are designed for stability and long-term use. Ubuntu 26.04.1 LTS is the current point release in the Ubuntu 26.04 LTS series.
-
-The standard support period for Ubuntu 26.04 LTS runs until May 2031. Additional coverage may be available through Ubuntu Pro.
+Ubuntu LTS releases are designed for stability and long-term use. Ubuntu 26.04 LTS receives five years of standard security and maintenance updates, with additional coverage available through Ubuntu Pro.
 
 ## Ubuntu 26.04.1 LTS: Basic Information
 
@@ -57,23 +59,19 @@ The standard support period for Ubuntu 26.04 LTS runs until May 2031. Additional
 | Desktop environment | GNOME                                  |
 | Package management  | APT and Snap                           |
 | License             | Free and open-source software          |
-| Official website    | <https://ubuntu.com>                   |
 
 ## 1. System Requirements
 
-Before installing Ubuntu, check whether your computer meets the recommended requirements.
+Before installing Ubuntu, check whether your computer meets the requirements.
 
-| Component          | Requirement                                |
-| ------------------ | ------------------------------------------ |
-| Processor          | 2 GHz dual-core processor or better        |
-| RAM                | 6 GB                                       |
-| Storage            | 25 GB free space                           |
-| Installation media | USB port or DVD drive                      |
-| Internet           | Helpful for updates and additional drivers |
+| Component | Requirement                                |
+| --------- | ------------------------------------------ |
+| Storage   | At least 25 GB                             |
+| USB drive | 8 GB or larger recommended                 |
+| Processor | Compatible 64-bit processor                |
+| Internet  | Helpful for updates and additional drivers |
 
-These are the published requirements listed on Ubuntu's download page. Actual performance depends on your hardware and workload.
-
-**My recommendation:** If you have 8 GB RAM or more and an SSD, you will generally have a more comfortable desktop experience.
+Actual performance depends on your hardware and workload. Check the official [Ubuntu system requirements](https://ubuntu.com/server/docs/reference/installation/system-requirements/) before installation.
 
 ## 2. What You Need Before Installation
 
@@ -93,17 +91,19 @@ If you plan to replace Windows completely, back up your personal files before co
 
 First, download the official Ubuntu ISO image.
 
-1. Visit the official Ubuntu Desktop download page:\
-   <https://ubuntu.com/download/desktop>
-2. Find Ubuntu 26.04.1 LTS.
-3. Select the appropriate download for your computer architecture.
-4. Wait for the ISO file to finish downloading.
+Visit the official Ubuntu Desktop download page:
 
-For most modern Intel and AMD laptops and desktop computers, choose the **64-bit PC (AMD64)** image.
+[Download Ubuntu Desktop](https://ubuntu.com/download/desktop)
+
+Find Ubuntu 26.04.1 LTS and select the appropriate download for your computer architecture.
+
+For most modern Intel and AMD laptops and desktop computers, choose the 64-bit PC (AMD64) image.
 
 The ISO file is the installation image that we will write to the USB drive.
 
-*Image credit: Canonical — Ubuntu official installation documentation.*
+![](https://ubuntu.com/os/docs/latest/_images/download-an-ubuntu-image.png)
+
+*Image credit: Canonical / Ubuntu.https://ubuntu.com/os/docs/latest/_images/download-an-ubuntu-image.png*
 
 ## 4. Create a Bootable USB Using Rufus
 
@@ -113,29 +113,41 @@ If you are using Windows, Rufus is one option.
 
 ### Step 1: Download Rufus
 
-1. Visit the official website: <https://rufus.ie>
-2. Download the latest version of Rufus.
-3. Open the downloaded application.
+Visit the official website:
+
+[Download Rufus](https://rufus.ie/)
+
+Download the latest version of Rufus and open the application.
 
 ### Step 2: Insert Your USB Drive
 
-1. Connect your USB flash drive to your computer.
-2. Open Rufus.
-3. Find the **Device** option.
-4. Select your USB drive.
+Connect your USB flash drive to your computer.
+
+Open Rufus.
+
+Find the Device option and select your USB drive.
 
 Double-check that you selected the correct USB device.
 
-*Image credit: Canonical — Ubuntu official installation documentation.*
+![](https://ubuntu.com/os/docs/latest/_images/rufus-detects-usb.png)
+
+*Image credit: Canonical / Ubuntu documentation.*
+
+*https://ubuntu.com/os/docs/latest/_images/rufus-detects-usb.png*
 
 ### Step 3: Select the Ubuntu ISO File
 
-1. Click **SELECT** in Rufus.
-2. Find the Ubuntu ISO file you downloaded.
-3. Select it.
-4. Confirm that the correct ISO file appears under Boot selection.
+Click SELECT in Rufus.
 
-*Image credit: Canonical — Ubuntu official installation documentation.*
+Find the Ubuntu ISO file you downloaded.
+
+Select it and confirm that the correct ISO file appears under Boot selection.
+
+![](https://ubuntu.com/os/docs/latest/_images/rufus-iso-selected.png)
+
+*Image credit: Canonical / Ubuntu documentation.* 
+
+*https://ubuntu.com/os/docs/latest/_images/rufus-iso-selected.png*
 
 ### Step 4: Configure Rufus
 
@@ -152,13 +164,21 @@ Your computer's firmware configuration matters. If your machine uses Legacy BIOS
 
 ### Step 5: Start Writing
 
-1. Click **START**.
-2. If Rufus displays an ISOHybrid prompt, select **Write in ISO Image mode**.
-3. Confirm the warning that the USB drive will be erased.
-4. Wait until the process finishes.
-5. When Rufus displays **READY**, click Close.
+Click START.
 
-*Image credit: Canonical — Ubuntu official installation documentation.*
+If Rufus displays an ISOHybrid prompt, select **Write in ISO Image mode**.
+
+Confirm the warning that the USB drive will be erased.
+
+Wait until the process finishes.
+
+When Rufus displays READY, click Close.
+
+![](https://ubuntu.com/os/docs/latest/_images/rufus-finished-writing.png)
+
+*Image credit: Canonical / Ubuntu documentation.* 
+
+*https://ubuntu.com/os/docs/latest/_images/rufus-finished-writing.png*
 
 Your bootable Ubuntu USB is now ready.
 
@@ -172,16 +192,7 @@ Now you need to start your computer using the USB drive.
 4. Select your USB drive from the list.
 5. Press Enter to continue.
 
-Common boot-menu keys include:
-
-| Manufacturer | Common boot-menu key |
-| ------------ | -------------------- |
-| Dell         | F12                  |
-| HP           | F9 or Esc            |
-| Lenovo       | F12 or Fn + F12      |
-| Acer         | F12                  |
-| ASUS         | Esc or F8            |
-| MSI          | F11                  |
+F12 is a common boot-menu key on many computers. Other systems may use Esc, F2, F9 or F10.
 
 These keys vary by model. Check your computer manufacturer's documentation if they do not work.
 
@@ -196,20 +207,33 @@ You will usually see two choices:
 
 If you want to test hardware compatibility first, choose Try Ubuntu. You can explore the desktop, check Wi-Fi, test audio, and return to the installer when ready.
 
-To install Ubuntu, choose **Install Ubuntu**.
+To install Ubuntu, choose Install Ubuntu.
 
-*Image credit: Canonical — Ubuntu official installation documentation.*
+![](https://ubuntu.com/os/docs/latest/_images/try-or-install-ubuntu.png)
+
+*Image credit: Canonical / Ubuntu. https://ubuntu.com/os/docs/latest/_images/try-or-install-ubuntu.png*
 
 ## 7. Choose Language and Keyboard Layout
 
 The installer will guide you through the initial configuration.
 
-1. Select your preferred language.
-2. Configure accessibility options if needed.
-3. Select your keyboard layout.
-4. Continue to the next screen.
+Select your preferred language.
+
+Configure accessibility options if needed.
+
+Select your keyboard layout.
+
+Continue to the next screen.
 
 Choose the keyboard layout that matches your physical keyboard. If you are unsure, use the keyboard test field if it is available.
+
+![](https://ubuntu.com/os/docs/latest/_images/choose-your-language.png)
+
+*Image credit: Canonical / Ubuntu. https://ubuntu.com/os/docs/latest/_images/choose-your-language.png*
+
+![](https://ubuntu.com/os/docs/latest/_images/keyboard-layout.png)
+
+*Image credit: Canonical / Ubuntu.https://ubuntu.com/os/docs/latest/_images/keyboard-layout.png*
 
 ## 8. Connect to the Internet
 
@@ -218,6 +242,10 @@ Connect your computer to a Wi-Fi network or Ethernet connection if available.
 An internet connection can help Ubuntu download updates and additional drivers during installation.
 
 If you do not have internet access, you can usually continue with the installation and update the system later.
+
+![](https://ubuntu.com/os/docs/latest/_images/internet-connection.png)
+
+*Image credit: Canonical / Ubuntu. https://ubuntu.com/os/docs/latest/_images/internet-connection.png*
 
 ## 9. Choose Installation Options
 
@@ -230,7 +258,7 @@ You may see options for:
 
 For a typical beginner installation, the default application selection is sufficient. You can install additional applications later using App Center.
 
-If you need proprietary hardware drivers or additional media support, review the third-party software options before continuing.
+Review the third-party software options before continuing.
 
 ## 10. Choose the Disk Installation Option
 
@@ -238,7 +266,9 @@ This is the most important step because it determines what happens to your exist
 
 Ubuntu provides different installation options depending on your current disk configuration.
 
-*Image credit: Canonical — Ubuntu official installation documentation.*
+![](https://ubuntu.com/os/docs/latest/_images/disk-setup.png)
+
+*Image credit: Canonical / Ubuntu. https://ubuntu.com/os/docs/latest/_images/disk-setup.png*
 
 ### Option A: Erase Disk and Install Ubuntu
 
@@ -256,7 +286,7 @@ This allows you to choose between operating systems when starting your computer.
 
 Before using this option, back up your data and make sure you understand the disk layout.
 
-If Windows BitLocker is enabled, the installer may not be able to safely access the encrypted Windows installation. Follow Ubuntu's official BitLocker instructions before proceeding.
+If Windows BitLocker is enabled, the installer may not be able to safely access the encrypted Windows installation. Follow the [official BitLocker instructions](https://ubuntu.com/desktop/docs/en/latest/how-to/bitlocker-during-ubuntu-installation/) before proceeding.
 
 ### Option C: Manual Installation
 
@@ -279,15 +309,23 @@ You may need to enter:
 
 Choose a strong, unique password. Keep the option requiring your password to log in enabled, especially if you use a laptop.
 
-*Image credit: Canonical — Ubuntu official installation documentation.*
+![](https://ubuntu.com/os/docs/latest/_images/create-your-account.png)
+
+*Image credit: Canonical / Ubuntu. https://ubuntu.com/os/docs/latest/_images/create-your-account.png*
 
 ## 12. Select Your Time Zone
 
 Choose your location on the map or select the appropriate time zone.
 
-For Nepal, select **Asia/Kathmandu**.
+For Nepal, select:
+
+`Asia/Kathmandu`
 
 Check that the displayed time is correct before continuing.
+
+![](https://ubuntu.com/os/docs/latest/_images/select-your-timezone.png)
+
+*Image credit: Canonical / Ubuntu.* 
 
 ## 13. Review and Install Ubuntu
 
@@ -301,7 +339,11 @@ Review the following:
 * User account settings.
 * Other installation options.
 
-If everything is correct, click **Install** and confirm the changes.
+If everything is correct, click Install and confirm the changes.
+
+![](https://ubuntu.com/os/docs/latest/_images/ready-to-install.png)
+
+*Image credit: Canonical / Ubuntu. https://ubuntu.com/os/docs/latest/_images/ready-to-install.png*
 
 Ubuntu will now copy the required files and configure your system.
 
@@ -311,13 +353,19 @@ Wait for the installation to finish. Do not turn off your computer during this p
 
 When the installation is complete, Ubuntu will ask you to restart.
 
-1. Click **Restart Now**.
-2. When prompted, remove the installation USB drive.
-3. Press Enter if the installer asks you to continue.
-4. Allow the computer to restart.
-5. Log in using the username and password you created.
+Click Restart Now.
 
-*Image credit: Canonical — Ubuntu official installation documentation.*
+When prompted, remove the installation USB drive.
+
+Press Enter if the installer asks you to continue.
+
+Allow the computer to restart.
+
+Log in using the username and password you created.
+
+![](https://ubuntu.com/os/docs/latest/_images/installation-complete.png)
+
+*Image credit: Canonical / Ubuntu. https://ubuntu.com/os/docs/latest/_images/installation-complete.png*
 
 Congratulations! Ubuntu is now installed on your computer.
 
@@ -351,7 +399,7 @@ You can also clean up packages that are no longer required:
 sudo apt autoremove
 ```
 
-**What do these commands do?**
+### What Do These Commands Do?
 
 | Command               | Purpose                                         |
 | --------------------- | ----------------------------------------------- |
@@ -391,7 +439,7 @@ Possible causes:
 * The USB port or drive has a problem.
 * The computer's firmware is configured differently.
 
-**What to try:**
+What to try:
 
 * Recreate the bootable USB using Rufus.
 * Try another USB port.
@@ -404,7 +452,7 @@ Some computers use Intel Rapid Storage Technology (Intel RST), which may prevent
 
 Do not randomly change storage-controller settings. If Windows is installed, changing these settings without preparation can make Windows fail to boot.
 
-Follow the official Ubuntu guide for reconfiguring Windows to use AHCI before making changes.
+Follow the [official Ubuntu Intel RST instructions](https://ubuntu.com/desktop/docs/en/latest/how-to/intel-rst-during-ubuntu-installation/).
 
 ### Problem 3: Installation Is Very Slow
 
@@ -450,8 +498,6 @@ The most important lesson is to understand the disk options before installing. A
 
 Keep practicing the terminal, explore the operating system, and build your Linux knowledge one step at a time.
 
-- - -
-
 ## Frequently Asked Questions (FAQ)
 
 ### Is Ubuntu free?
@@ -476,16 +522,16 @@ No. You can install Ubuntu using its graphical installer. You can learn terminal
 
 ### What is the difference between Ubuntu and Kali Linux?
 
-Ubuntu is a general-purpose operating system for desktop use, development, and servers. Kali Linux is designed for penetration testing and security auditing. We will explore Kali Linux in Day 2 of this series.
+Ubuntu is a general-purpose operating system for desktop use, development, and servers. Kali Linux is designed for penetration testing and security auditing.
 
-- - -
+We will explore Kali Linux in Day 2 of this series.
 
 ## Official Resources
 
 * [Download Ubuntu Desktop](https://ubuntu.com/download/desktop)
 * [Official Ubuntu Installation Guide](https://ubuntu.com/os/docs/latest/tutorial/install-ubuntu/install-ubuntu-desktop/)
 * [Try Ubuntu Without Installing](https://ubuntu.com/os/docs/latest/tutorial/try-ubuntu-desktop/)
-* [Ubuntu Release Notes](https://documentation.ubuntu.com/release-notes/26.04/index.html)
+* [Ubuntu Release Downloads](https://releases.ubuntu.com/26.04/)
 * [Download Rufus](https://rufus.ie/)
 
 ## Image Credits
@@ -495,7 +541,5 @@ The installation screenshots in this article are sourced from the official Ubunt
 * Ubuntu desktop screenshot: Canonical / Ubuntu Documentation.
 * Rufus screenshots: Canonical / Ubuntu Documentation.
 * Ubuntu installer screenshots: Canonical / Ubuntu Documentation.
-
-Original image source: <https://ubuntu.com/os/docs/latest/tutorial/install-ubuntu/install-ubuntu-desktop/>
 
 Images are included for educational and explanatory purposes. Refer to the source website's applicable terms for reuse and redistribution.
