@@ -1,0 +1,31 @@
+name: Build InfinityFree Test ZIP
+
+on:
+  push:
+    branches:
+      - infinityfree-test
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout test branch
+        uses: actions/checkout@v4
+
+      - name: Build Jekyll site
+        uses: actions/jekyll-build-pages@v1
+        with:
+          source: ./
+          destination: ./_site
+
+      - name: Upload website ZIP
+        uses: actions/upload-artifact@v4
+        with:
+          name: infinityfree-website
+          path: ./_site/
+          if-no-files-found: error
+          retention-days: 7
