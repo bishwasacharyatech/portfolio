@@ -3,7 +3,6 @@ Allow: /
 
 # Block non-public or utility paths if applicable
 Disallow: /api/
-Disallow: /admin/
 Disallow: /private/
 
 Sitemap: https://bishwasacharya.com.np/sitemap.xml
