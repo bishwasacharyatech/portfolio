@@ -2,9 +2,9 @@
   <section class="page-hero">
     <div class="container">
       <div class="breadcrumb"><a href="{{ 'index.html' | relative_url }}">Home</a> / Contact</div>
-      <div class="eyebrow">{{ site.data.cms_pages.contact.hero.eyebrow | escape }}</div>
-      <h1>{{ site.data.cms_pages.contact.hero.title | escape }} <span class="gradient-text">{{ site.data.cms_pages.contact.hero.highlight | escape }}</span></h1>
-      <p class="lead">{{ site.data.cms_pages.contact.hero.description | escape }}</p>
+      <div class="eyebrow">{{ site.data.portfolio_content.pages.contact.hero.eyebrow | escape }}</div>
+      <h1>{{ site.data.portfolio_content.pages.contact.hero.title | escape }} <span class="gradient-text">{{ site.data.portfolio_content.pages.contact.hero.highlight | escape }}</span></h1>
+      <p class="lead">{{ site.data.portfolio_content.pages.contact.hero.description | escape }}</p>
     </div>
   </section>
 
@@ -13,10 +13,10 @@
       <div class="contact-layout">
 
         <div class="card reveal">
-          <div class="eyebrow">{{ site.data.cms_pages.contact.direct_contact.eyebrow | escape }}</div>
-          <h3 style="margin-top:14px">{{ site.data.cms_pages.contact.direct_contact.title | escape }}</h3>
+          <div class="eyebrow">{{ site.data.portfolio_content.pages.contact.direct_contact.eyebrow | escape }}</div>
+          <h3 style="margin-top:14px">{{ site.data.portfolio_content.pages.contact.direct_contact.title | escape }}</h3>
 
-          {% for item in site.data.cms_pages.contact.direct_contact.items %}
+          {% for item in site.data.portfolio_content.pages.contact.direct_contact.items %}
             <div class="contact-link">
               <span aria-hidden="true">{{ item.icon | escape }}</span>
               <div>
@@ -26,34 +26,34 @@
             </div>
           {% endfor %}
 
-          <p class="note" style="margin-top:18px">{{ site.data.cms_pages.contact.direct_contact.note | escape }}</p>
+          <p class="note" style="margin-top:18px">{{ site.data.portfolio_content.pages.contact.direct_contact.note | escape }}</p>
         </div>
 
         <div class="card reveal">
-          <div class="eyebrow">{{ site.data.cms_pages.contact.message_form.eyebrow | escape }}</div>
-          <h3 style="margin-top:14px">{{ site.data.cms_pages.contact.message_form.title | escape }}</h3>
+          <div class="eyebrow">{{ site.data.portfolio_content.pages.contact.message_form.eyebrow | escape }}</div>
+          <h3 style="margin-top:14px">{{ site.data.portfolio_content.pages.contact.message_form.title | escape }}</h3>
 
           <form class="contact-form" data-contact-form>
             <div class="field">
-              <label for="name">{{ site.data.cms_pages.contact.message_form.name_label | escape }}</label>
+              <label for="name">{{ site.data.portfolio_content.pages.contact.message_form.name_label | escape }}</label>
               <input id="name" name="name" type="text" autocomplete="name" required>
             </div>
 
             <div class="field">
-              <label for="email">{{ site.data.cms_pages.contact.message_form.email_label | escape }}</label>
+              <label for="email">{{ site.data.portfolio_content.pages.contact.message_form.email_label | escape }}</label>
               <input id="email" name="email" type="email" autocomplete="email" required>
             </div>
 
             <div class="field">
-              <label for="message">{{ site.data.cms_pages.contact.message_form.message_label | escape }}</label>
-              <textarea id="message" name="message" required placeholder="{{ site.data.cms_pages.contact.message_form.message_placeholder | escape }}"></textarea>
+              <label for="message">{{ site.data.portfolio_content.pages.contact.message_form.message_label | escape }}</label>
+              <textarea id="message" name="message" required placeholder="{{ site.data.portfolio_content.pages.contact.message_form.message_placeholder | escape }}"></textarea>
             </div>
 
             <button class="btn btn-primary" type="submit">
-              {{ site.data.cms_pages.contact.message_form.button_label | escape }}
+              {{ site.data.portfolio_content.pages.contact.message_form.button_label | escape }}
             </button>
 
-            <p class="note">{{ site.data.cms_pages.contact.message_form.note | escape }}</p>
+            <p class="note">{{ site.data.portfolio_content.pages.contact.message_form.note | escape }}</p>
           </form>
         </div>
 

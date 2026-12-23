@@ -8,10 +8,10 @@ description: "Explore the practical IT and cybersecurity labs of Bishwas Acharya
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#0d1117" id="theme-color-meta">
-<title>{{ site.data.cms_pages.labs.title | escape }}</title>
-<meta name="description" content="{{ site.data.cms_pages.labs.description | escape }}">
+<title>{{ page.title | escape }}</title>
+<meta name="description" content="{{ page.description | escape }}">
 <meta name="robots" content="index, follow">
-<link rel="canonical" href="/labs.html">
+<link rel="canonical" href="{{ 'labs.html' | absolute_url }}">
 
 {% include social-meta.html %}
 
@@ -82,11 +82,11 @@ description: "Explore the practical IT and cybersecurity labs of Bishwas Acharya
         {% endfor %}
       </div>
       <p class="note" style="text-align: center; margin-top: 30px;">
-        {{ site.data.cms_pages.labs.note | escape }}
+        {{ site.data.portfolio_content.pages.labs.note | escape }}
       </p>
 
       <div style="text-align: center; margin-top: 40px;">
-        <a class="btn btn-primary" href="{{ site.data.cms_pages.labs.button.url | escape }}">{{ site.data.cms_pages.labs.button.label | escape }}</a>
+        <a class="btn btn-primary" href="{{ site.data.portfolio_content.pages.labs.button.url | escape }}">{{ site.data.portfolio_content.pages.labs.button.label | escape }}</a>
       </div>
     </div>
   </section>

@@ -7,10 +7,10 @@ description: "Practical articles and field notes on Linux, networking, cybersecu
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="description" content="{{ site.data.cms_pages.blog.description | default: 'Practical articles on Linux, networking and cybersecurity.' | escape }}">
+  <meta name="description" content="{{ page.description | default: 'Practical articles on Linux, networking and cybersecurity.' | escape }}">
   <meta name="theme-color" content="#0d1117" id="theme-color-meta">
   <title>{{ page.title | escape }}</title>
-  <link rel="canonical" href="/blog.html">
+  <link rel="canonical" href="{{ 'blog.html' | absolute_url }}">
   {% include social-meta.html %}
   <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon_io/favicon-32x32.png">
   <link rel="icon" type="image/png" sizes="16x16" href="assets/favicon_io/favicon-16x16.png">

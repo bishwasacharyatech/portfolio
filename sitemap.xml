@@ -3,50 +3,21 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>/</loc>
+    <loc>{{ '/' | absolute_url | xml_escape }}</loc>
     <priority>1.0</priority>
     <changefreq>weekly</changefreq>
   </url>
+{% assign static_pages = "about.html,skills.html,projects.html,labs.html,certifications.html,resume.html,contact.html,blog.html,learning.html" | split: "," %}
+{% for item in static_pages %}
   <url>
-    <loc>/about.html</loc>
-    <priority>0.8</priority>
+    <loc>{{ item | prepend: "/" | absolute_url | xml_escape }}</loc>
+    <changefreq>weekly</changefreq>
   </url>
+{% endfor %}
+{% for post in site.posts %}
   <url>
-    <loc>/skills.html</loc>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>/projects.html</loc>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>/labs.html</loc>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>/certifications.html</loc>
-    <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>/resume.html</loc>
-    <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>/contact.html</loc>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>/blog.html</loc>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>/learning.html</loc>
-    <priority>0.6</priority>
-  </url>
-  {% for post in site.posts %}
-  <url>
-    <loc>{{ post.url | relative_url | xml_escape }}</loc>
+    <loc>{{ post.url | absolute_url | xml_escape }}</loc>
     <lastmod>{{ post.date | date_to_xmlschema }}</lastmod>
   </url>
-  {% endfor %}
+{% endfor %}
 </urlset>

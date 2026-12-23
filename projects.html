@@ -8,10 +8,10 @@ description: "View the web development and cybersecurity projects built by Bishw
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#0d1117" id="theme-color-meta">
-<title>{{ site.data.cms_pages.projects.title | escape }}</title>
-<meta name="description" content="{{ site.data.cms_pages.projects.description | escape }}">
+<title>{{ page.title | escape }}</title>
+<meta name="description" content="{{ page.description | escape }}">
 <meta name="robots" content="index, follow">
-<link rel="canonical" href="/projects.html">
+<link rel="canonical" href="{{ 'projects.html' | absolute_url }}">
 
 {% include social-meta.html %}
 
@@ -74,7 +74,7 @@ description: "View the web development and cybersecurity projects built by Bishw
   <section class="section">
     <div class="container">
       <div class="filters" role="group" aria-label="Filter projects">
-        {% for filter in site.data.cms_pages.projects.filters %}
+        {% for filter in site.data.portfolio_content.pages.projects.filters %}
         <button class="filter-btn{% if forloop.first %} active{% endif %}" type="button" data-filter="{{ filter.value | escape }}" aria-pressed="{% if forloop.first %}true{% else %}false{% endif %}">{{ filter.label | escape }}</button>
         {% endfor %}
       </div>

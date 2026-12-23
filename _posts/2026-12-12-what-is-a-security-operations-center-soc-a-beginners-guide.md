@@ -9,7 +9,7 @@ description: Learn what a Security Operations Center (SOC) is, how it works,
 ---
 What Is a Security Operations Center (SOC)? A Beginner's Guide
 
-![](/assets/images/uploads/soc-room.jpg)
+![]({{ '/assets/images/uploads/soc-room.jpg' | relative_url }})
 
 Imagine waking up one morning and discovering that someone has accessed your company's internal systems without permission. Customer information may be exposed, important files could be stolen, and business operations might be disrupted.
 

@@ -1,3 +1,8 @@
+---
+title: "Bishwas Acharya | IT Support & Cybersecurity Student in Nepal"
+description: "BCA student from Kavrepalanchok, Nepal, building practical foundations in IT support, Windows, Linux, networking, and cybersecurity."
+image: "/assets/social-preview.jpg"
+---
 <!doctype html>
 <html lang="en" data-theme="dark">
 
@@ -7,16 +12,16 @@
 
 <meta name="theme-color" content="#0d1117" id="theme-color-meta">
 
-<title>{{ site.data.cms_pages.index.title | escape }}</title>
+<title>{{ page.title | escape }}</title>
 
-<meta name="description" content="{{ site.data.cms_pages.index.description | escape }}">
+<meta name="description" content="{{ page.description | escape }}">
 
 <meta name="keywords" content="Bishwas Acharya, IT Support Nepal, Help Desk Intern Nepal, Cybersecurity Student Nepal, BCA Kabhre Multiple Campus, Networking Nepal, Linux Student">
 
 <meta name="author" content="Bishwas Acharya">
 <meta name="robots" content="index, follow">
 
-<link rel="canonical" href="/">
+<link rel="canonical" href="{{ page.url | absolute_url }}">
 
 {% include social-meta.html %}
 
@@ -29,8 +34,8 @@
   "@context": "https://schema.org",
   "@type": "Person",
   "name": "Bishwas Acharya",
-  "url": "/",
-  "image": "/assets/profile.jpg",
+  "url": "{{ '/' | absolute_url }}",
+  "image": "{{ '/assets/profile.jpg' | absolute_url }}",
   "jobTitle": "BCA Student | Aspiring IT Support & Cybersecurity Professional",
   "alumniOf": {
     "@type": "CollegeOrUniversity",
@@ -79,7 +84,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap">
 <link rel="stylesheet" href="assets/style.css">
-<link rel="stylesheet" href="assets/cms-extras.css">
+
 
 </head>
 

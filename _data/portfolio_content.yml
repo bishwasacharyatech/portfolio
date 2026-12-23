@@ -1,0 +1,370 @@
+pages:
+  index:
+    hero:
+      eyebrow: IT SUPPORT · CYBERSECURITY · CONTINUOUS LEARNING
+      greeting: Hello, I'm
+      name: Bishwas Acharya
+      tagline: IT Support & Cybersecurity Student
+      description: A BCA student from Kavrepalanchok, Nepal, building practical foundations in computer
+        systems, Windows, Linux, networking, and cybersecurity.
+      primary_button:
+        url: contact.html
+        label: Get in touch ↗
+      secondary_button:
+        url: projects.html
+        label: Explore projects
+      status: Open to IT Support and Cybersecurity Internship opportunities
+      location: Kavrepalanchok, Nepal
+      education: BCA Student
+      photo: /assets/profile.jpg
+      photo_alt: Portrait of Bishwas Acharya
+      photo_caption: LEARN · BUILD · SECURE
+    focus:
+      eyebrow: CURRENT FOCUS
+      title: Building practical
+      highlight: foundations
+      description: Learning the systems behind everyday technology and developing the skills needed for
+        entry-level IT support and cybersecurity work.
+      items:
+      - icon: '01'
+        kicker: SYSTEMS
+        title: Windows & Linux
+        description: Building familiarity with operating systems, command-line tools, file management,
+          software installation, and troubleshooting.
+      - icon: '02'
+        kicker: NETWORKING
+        title: Networks & Connectivity
+        description: Studying IP addressing, network fundamentals, connectivity troubleshooting, and the
+          tools used to understand network traffic.
+      - icon: '03'
+        kicker: SECURITY
+        title: Cybersecurity
+        description: Learning safe-computing practices, security fundamentals, incident handling, and
+          the foundations of security operations.
+    certificates:
+      eyebrow: LEARNING & TRAINING
+      title: Selected
+      highlight: certificates
+      button:
+        url: certifications.html
+        label: View all certificates ↗
+    contact:
+      eyebrow: LET'S CONNECT
+      title: Have an opportunity or a technical question?
+      description: Contact me about entry-level IT support opportunities, cybersecurity internships, or
+        technical collaboration.
+      button:
+        url: contact.html
+        label: Contact me ↗
+  about:
+    hero:
+      eyebrow: ABOUT ME
+      title: Learning technology,
+      highlight: one system at a time
+      lead: I am a BCA student from Kavrepalanchok, Nepal, developing practical skills in IT support,
+        operating systems, networking, and cybersecurity.
+    biography:
+      eyebrow: MY BACKGROUND
+      title: A student focused on
+      highlight: practical IT skills
+      paragraphs:
+      - I am currently studying Bachelor of Computer Applications (BCA) at Kabhre Multiple Campus, affiliated
+        with Tribhuvan University.
+      - My current goal is to build a strong foundation in IT support and system administration while
+        developing a longer-term direction in cybersecurity.
+      - I learn through academic study, guided training, personal projects, and hands-on practice with
+        Windows, Linux, networking concepts, and security tools.
+      - I am interested in entry-level IT Support, Help Desk, Junior IT Officer, and Cybersecurity Internship
+        opportunities where I can learn from real technical environments.
+    quick_facts:
+      eyebrow: QUICK FACTS
+      items:
+      - label: Location
+        value: Kavrepalanchok, Nepal
+      - label: Education
+        value: BCA · Tribhuvan University
+      - label: College
+        value: Kabhre Multiple Campus
+      - label: Current focus
+        value: IT Support & Cybersecurity
+      - label: Availability
+        value: Immediate
+    buttons:
+    - style: primary
+      url: resume.html
+      label: View resume
+    - style: secondary
+      url: projects.html
+      label: View projects
+    process:
+      eyebrow: HOW I LEARN
+      title: Understand.
+      highlight: Practice. Improve.
+      description: I focus on understanding fundamentals, applying them in small practical exercises,
+        and documenting what I learn.
+      steps:
+      - number: '01'
+        title: Learn the fundamentals
+        description: Study operating systems, computer hardware, networking, and cybersecurity concepts.
+      - number: '02'
+        title: Practice hands-on
+        description: Use labs and personal projects to apply concepts, troubleshoot issues, and build
+          confidence.
+      - number: '03'
+        title: Document and improve
+        description: Record findings, review mistakes, and strengthen knowledge through consistent practice.
+  contact:
+    hero:
+      eyebrow: GET IN TOUCH
+      title: Let's
+      highlight: connect
+      description: For IT support opportunities, cybersecurity internships, project discussions, or professional
+        networking, use the contact details below.
+    direct_contact:
+      eyebrow: DIRECT CONTACT
+      title: Reach me through
+      items:
+      - icon: ✉
+        label: Email
+        value: bishwasacharya.tech@gmail.com
+      - icon: ⌘
+        label: GitHub
+        value: github.com/bishwasacharyatech
+      - icon: in
+        label: LinkedIn
+        value: linkedin.com/in/bishwasacharya
+      note: Email is the best way to contact me about opportunities.
+    message_form:
+      eyebrow: SEND A MESSAGE
+      title: Write me a message
+      name_label: Your name
+      email_label: Your email
+      message_label: Message
+      message_placeholder: Write your message here...
+      button_label: Open email app ↗
+      note: This form opens your default email application; it does not send data to a server.
+  learning:
+    hero:
+      eyebrow: LEARNING JOURNEY
+      title: Learning through
+      highlight: consistent practice
+      lead: A record of the areas I am studying and the practical skills I am working to develop.
+    timeline:
+    - period: CURRENT
+      title: BCA studies
+      description: Studying computer applications at Kabhre Multiple Campus, including database systems,
+        operating systems, numerical methods, scripting, and software engineering.
+    - period: CURRENT
+      title: Operating systems and IT support
+      description: Developing familiarity with Windows and Linux, computer hardware, software installation,
+        file management, and basic troubleshooting.
+    - period: CURRENT
+      title: Networking fundamentals
+      description: Studying IP addressing, network concepts, connectivity troubleshooting, and network
+        analysis tools.
+    - period: CURRENT
+      title: Cybersecurity foundations
+      description: Learning safe computing, cyber threats, security fundamentals, and introductory security
+        operations concepts.
+    - period: NEXT
+      title: Structured security learning
+      description: Continue building networking and Linux skills, then progress toward entry-level security
+        operations knowledge and industry certifications.
+    cta:
+      eyebrow: PRACTICAL WORK
+      title: See what I am building
+      description: Explore my projects and hands-on learning labs.
+      button:
+        url: projects.html
+        label: Explore projects ↗
+  resume:
+    hero:
+      eyebrow: RESUME
+      title: IT Support &
+      highlight: Cybersecurity Profile
+      description: Education, foundational technical knowledge, training, and practical learning.
+    profile:
+      name: Bishwas Acharya
+      headline: BCA Student | Aspiring IT Support Professional
+      contacts:
+      - value: Kavrepalanchok, Nepal
+      - value: '9763629762'
+      - value: bishwasacharya.tech@gmail.com
+        url: mailto:bishwasacharya.tech@gmail.com
+      - value: github.com/bishwasacharyatech
+        url: https://github.com/bishwasacharyatech
+      - value: linkedin.com/in/bishwasacharya
+        url: https://linkedin.com/in/bishwasacharya
+    objective:
+      heading: Career Objective
+      description: BCA student seeking an entry-level IT Support / Help Desk Internship to develop practical
+        experience in troubleshooting, computer maintenance, operating systems, networking, and technical
+        support. Building foundational IT and cybersecurity knowledge through academic study and independent
+        learning. Ready to learn, follow instructions, and contribute to a technical team.
+    education:
+      heading: Education
+      items:
+      - title: Bachelor of Computer Applications (BCA)
+        institution: Kabhre Multiple Campus, Kavrepalanchok, Nepal
+        period: Currently studying · Tribhuvan University
+    technical_knowledge:
+      heading: Technical Knowledge
+      items:
+      - category: Operating Systems
+        description: Basic computer and operating-system concepts; currently learning Windows and Linux.
+      - category: Networking
+        description: Introductory networking concepts, IP addressing, and network fundamentals.
+      - category: Computer Fundamentals
+        description: Basic computer operations, file management, and software installation concepts.
+      - category: Cybersecurity
+        description: Introductory security concepts and safe-computing practices.
+      - category: Programming
+        description: Academic exposure to programming and computer-science fundamentals.
+      - category: Web Technologies
+        description: Basic HTML, CSS, and JavaScript knowledge.
+    training:
+      heading: Training & Participation
+      items:
+      - title: Introduction to Cybersecurity
+        provider: Cisco Networking Academy
+        period: 19 December 2026
+        duration: Student-level course completion
+        points:
+        - Completed an introductory course covering online safety, cyber threats, personal protection,
+          organizational security, and cybersecurity careers.
+        verification_url: https://www.credly.com/badges/cccad7d6-7e87-4bc6-a08a-3ed9a929d87b
+      - title: Cybersecurity Essentials for Everyone
+        provider: OPMAHATO.COM.NP
+        period: 27–28 October 2026
+        duration: 3 hours total
+        points:
+        - Participated in an introductory cybersecurity learning program.
+        - 'Certificate ID: OPM-7140-6C3C-43BE'
+        verification_url: https://opmahato.com.np/verify/71406c3c43be
+      - title: Mastering AI with Effective Prompt Engineering
+        provider: National Academy of Vocational Training (NAVT)
+        period: 17 November 2026
+        duration: 2 hours · Online
+        points:
+        - Completed online training in AI prompt engineering.
+      - title: Securing the AI Era
+        provider: OPMAHATO.COM.NP
+        period: 17 November 2026
+        duration: 1 hour · Online
+        points:
+        - Participated in a session on agentic AI, emerging cyber threats, and digital trust.
+    practical_learning:
+      heading: Practical Learning
+      items:
+      - Developing familiarity with Windows and Linux environments.
+      - Studying computer hardware, software, and networking fundamentals.
+      - Practising basic web-development and programming concepts.
+      - Learning cybersecurity fundamentals through guided study and practical exercises.
+    strengths:
+      heading: Personal Strengths
+      items:
+      - Willingness to learn new technologies
+      - Patient approach to problem-solving
+      - Interest in understanding computer systems
+      - Able to follow instructions and work independently
+    career_interests:
+      heading: Career Interests
+      items:
+      - IT Support
+      - Help Desk Support
+      - Desktop Support
+      - Computer & Network Troubleshooting
+      - Cybersecurity Internship
+    download:
+      file: /assets/resume/bishwas-acharya-cv.pdf
+      label: Download PDF Resume ↗
+  skills:
+    hero:
+      eyebrow: TECHNICAL SKILLS
+      title: Foundations I am
+      highlight: building
+      lead: A practical overview of the technical areas I have studied and am continuing to develop.
+    groups:
+    - title: Operating Systems
+      number: '01'
+      skills:
+      - name: Windows
+        detail: Fundamentals & basic troubleshooting
+      - name: Linux
+        detail: Beginner command-line and system use
+    - title: Networking
+      number: '02'
+      skills:
+      - name: IP Addressing
+        detail: Introductory concepts
+      - name: Network Fundamentals
+        detail: Connectivity and basic troubleshooting
+    - title: IT Support
+      number: '03'
+      skills:
+      - name: Computer Fundamentals
+        detail: Hardware and software basics
+      - name: Software Installation
+        detail: Basic installation and setup
+      - name: File Management
+        detail: Everyday system operations
+    - title: Cybersecurity
+      number: '04'
+      skills:
+      - name: Security Fundamentals
+        detail: Introductory concepts
+      - name: Safe Computing
+        detail: Online safety and basic security practices
+    - title: Programming & Web
+      number: '05'
+      skills:
+      - name: Python
+        detail: Beginner programming
+      - name: HTML & CSS
+        detail: Basic web technologies
+      - name: JavaScript
+        detail: Basic scripting
+    cta:
+      eyebrow: SEE THE PRACTICE
+      title: Skills grow through hands-on work
+      description: Explore projects and learning labs that document my practical work.
+      buttons:
+      - style: primary
+        url: projects.html
+        label: View projects
+      - style: secondary
+        url: labs.html
+        label: View labs
+  projects:
+    hero:
+      eyebrow: SELECTED WORK
+      title: Projects &
+      highlight: experiments
+      description: Academic and personal projects focused on cybersecurity, software, and practical technology.
+    filters:
+    - value: all
+      label: All
+    - value: cybersecurity
+      label: Cybersecurity
+    - value: security
+      label: Security Tools
+    - value: web
+      label: Web
+  labs:
+    hero:
+      eyebrow: HANDS-ON LEARNING
+      title: Technical
+      highlight: labs
+      description: Practical exercises and learning areas covering operating systems, networking, hardware,
+        and security.
+    note: These labs document my current learning and practice; they are not professional work experience.
+    button:
+      url: learning.html
+      label: View learning journey ↗
+  certifications:
+    hero:
+      eyebrow: TRAINING & CREDENTIALS
+      title: Certificates &
+      highlight: learning
+      description: Course-completion and participation credentials from cybersecurity and technology learning
+        programs.

@@ -8,10 +8,10 @@ description: "View the professional resume of Bishwas Acharya, BCA student and a
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#0d1117" id="theme-color-meta">
-<title>{{ site.data.cms_pages.resume.title | escape }}</title>
-<meta name="description" content="{{ site.data.cms_pages.resume.description | escape }}">
+<title>{{ page.title | escape }}</title>
+<meta name="description" content="{{ page.description | escape }}">
 <meta name="robots" content="index, follow">
-<link rel="canonical" href="/resume.html">
+<link rel="canonical" href="{{ 'resume.html' | absolute_url }}">
 
 {% include social-meta.html %}
 

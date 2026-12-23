@@ -2,9 +2,9 @@
   <section class="page-hero">
     <div class="container">
       <div class="breadcrumb"><a href="{{ 'index.html' | relative_url }}">Home</a> / Resume</div>
-      <div class="eyebrow">{{ site.data.cms_pages.resume.hero.eyebrow | escape }}</div>
-      <h1>{{ site.data.cms_pages.resume.hero.title | escape }} <span class="gradient-text">{{ site.data.cms_pages.resume.hero.highlight | escape }}</span></h1>
-      <p class="lead">{{ site.data.cms_pages.resume.hero.description | escape }}</p>
+      <div class="eyebrow">{{ site.data.portfolio_content.pages.resume.hero.eyebrow | escape }}</div>
+      <h1>{{ site.data.portfolio_content.pages.resume.hero.title | escape }} <span class="gradient-text">{{ site.data.portfolio_content.pages.resume.hero.highlight | escape }}</span></h1>
+      <p class="lead">{{ site.data.portfolio_content.pages.resume.hero.description | escape }}</p>
     </div>
   </section>
 
@@ -12,10 +12,10 @@
     <div class="container">
       <div class="resume-container reveal">
         <div class="resume-header">
-          <h1>{{ site.data.cms_pages.resume.profile.name | escape }}</h1>
-          <h2>{{ site.data.cms_pages.resume.profile.headline | escape }}</h2>
+          <h1>{{ site.data.portfolio_content.pages.resume.profile.name | escape }}</h1>
+          <h2>{{ site.data.portfolio_content.pages.resume.profile.headline | escape }}</h2>
           <div class="resume-contact">
-            {% for item in site.data.cms_pages.resume.profile.contacts %}
+            {% for item in site.data.portfolio_content.pages.resume.profile.contacts %}
               {% if item.url %}
                 <a href="{{ item.url | escape }}" {% if item.url contains 'http' %}target="_blank" rel="noopener noreferrer"{% endif %}>{{ item.value | escape }}</a>
               {% else %}
@@ -26,13 +26,13 @@
         </div>
 
         <div class="resume-section">
-          <h3>{{ site.data.cms_pages.resume.objective.heading | escape }}</h3>
-          <p style="color: var(--muted); font-size: 0.9rem;">{{ site.data.cms_pages.resume.objective.description | escape }}</p>
+          <h3>{{ site.data.portfolio_content.pages.resume.objective.heading | escape }}</h3>
+          <p style="color: var(--muted); font-size: 0.9rem;">{{ site.data.portfolio_content.pages.resume.objective.description | escape }}</p>
         </div>
 
         <div class="resume-section">
-          <h3>{{ site.data.cms_pages.resume.education.heading | escape }}</h3>
-          {% for item in site.data.cms_pages.resume.education.items %}
+          <h3>{{ site.data.portfolio_content.pages.resume.education.heading | escape }}</h3>
+          {% for item in site.data.portfolio_content.pages.resume.education.items %}
             <div class="resume-item">
               <h4>{{ item.title | escape }}</h4>
               <span class="sub">{{ item.institution | escape }} · {{ item.period | escape }}</span>
@@ -41,17 +41,17 @@
         </div>
 
         <div class="resume-section">
-          <h3>{{ site.data.cms_pages.resume.technical_knowledge.heading | escape }}</h3>
+          <h3>{{ site.data.portfolio_content.pages.resume.technical_knowledge.heading | escape }}</h3>
           <ul class="resume-list">
-            {% for item in site.data.cms_pages.resume.technical_knowledge.items %}
+            {% for item in site.data.portfolio_content.pages.resume.technical_knowledge.items %}
               <li><strong>{{ item.category | escape }}:</strong> {{ item.description | escape }}</li>
             {% endfor %}
           </ul>
         </div>
 
         <div class="resume-section">
-          <h3>{{ site.data.cms_pages.resume.training.heading | escape }}</h3>
-          {% for item in site.data.cms_pages.resume.training.items %}
+          <h3>{{ site.data.portfolio_content.pages.resume.training.heading | escape }}</h3>
+          {% for item in site.data.portfolio_content.pages.resume.training.items %}
             <div class="resume-item" style="margin-bottom: 24px;">
               <h4>{{ item.title | escape }}</h4>
               <span class="sub">{{ item.provider | escape }} · {{ item.period | escape }} | {{ item.duration | escape }}</span>
@@ -68,35 +68,35 @@
         </div>
 
         <div class="resume-section">
-          <h3>{{ site.data.cms_pages.resume.practical_learning.heading | escape }}</h3>
+          <h3>{{ site.data.portfolio_content.pages.resume.practical_learning.heading | escape }}</h3>
           <ul class="resume-list">
-            {% for item in site.data.cms_pages.resume.practical_learning.items %}
+            {% for item in site.data.portfolio_content.pages.resume.practical_learning.items %}
               <li>{{ item | escape }}</li>
             {% endfor %}
           </ul>
         </div>
 
         <div class="resume-section">
-          <h3>{{ site.data.cms_pages.resume.strengths.heading | escape }}</h3>
+          <h3>{{ site.data.portfolio_content.pages.resume.strengths.heading | escape }}</h3>
           <p style="color: var(--muted); font-size: 0.9rem;">
-            {% for item in site.data.cms_pages.resume.strengths.items %}
+            {% for item in site.data.portfolio_content.pages.resume.strengths.items %}
               {{ item | escape }}{% unless forloop.last %} · {% endunless %}
             {% endfor %}
           </p>
         </div>
 
         <div class="resume-section">
-          <h3>{{ site.data.cms_pages.resume.career_interests.heading | escape }}</h3>
+          <h3>{{ site.data.portfolio_content.pages.resume.career_interests.heading | escape }}</h3>
           <p style="color: var(--muted); font-size: 0.9rem;">
-            {% for item in site.data.cms_pages.resume.career_interests.items %}
+            {% for item in site.data.portfolio_content.pages.resume.career_interests.items %}
               {{ item | escape }}{% unless forloop.last %} · {% endunless %}
             {% endfor %}
           </p>
         </div>
 
         <div style="text-align: center; margin-top: 40px;">
-          <a href="{{ site.data.cms_pages.resume.download.file | relative_url }}" class="btn btn-primary" target="_blank" rel="noopener noreferrer">
-            {{ site.data.cms_pages.resume.download.label | escape }}
+          <a href="{{ site.data.portfolio_content.pages.resume.download.file | relative_url }}" class="btn btn-primary" target="_blank" rel="noopener noreferrer">
+            {{ site.data.portfolio_content.pages.resume.download.label | escape }}
           </a>
         </div>
       </div>

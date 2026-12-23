@@ -57,7 +57,7 @@ Alongside physical installations, I have also used virtualization software to ex
 
 I have used VMware and VirtualBox for this kind of experimentation. The screenshot below shows my VirtualBox Manager with Ubuntu and Kali Linux virtual machines.
 
-![VirtualBox Manager showing Kali Linux and Ubuntu virtual machines](/assets/virtualbox-screenshot.png)
+![VirtualBox Manager showing Kali Linux and Ubuntu virtual machines]({{ '/assets/virtualbox-screenshot.png' | relative_url }})
 *My VirtualBox Manager running Ubuntu and Kali Linux.*
 
 A virtual machine behaves like a separate computer running inside your existing computer. It uses allocated resources such as memory, storage and processor capacity from the host machine.

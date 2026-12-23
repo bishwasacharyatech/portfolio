@@ -11,7 +11,8 @@ Personal portfolio built with Jekyll and hosted on GitHub Pages.
 
 ## Content
 
-Public website content is maintained in the Jekyll pages, collections, posts, and YAML data files.
+This is a static Jekyll site. There is no CMS, admin dashboard, page builder, or server-side content editor.
+Public page copy is stored in `_data/portfolio_content.yml`; projects, labs, certificates, and articles are maintained as Markdown files in their respective folders.
 
 ## Main folders
 
@@ -19,7 +20,7 @@ Public website content is maintained in the Jekyll pages, collections, posts, an
 - `_projects/` — project entries
 - `_labs/` — lab and learning entries
 - `_certificates/` — certificate records
-- `_data/` — page content and homepage sections
+- `_data/` — source-controlled static page content
 - `_includes/` — shared page templates
 - `assets/` — styles, scripts, images, and documents
 - `scripts/` — homepage data validation and tests
