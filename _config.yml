@@ -1,6 +1,6 @@
 title: "Bishwas Acharya | IT Support & Cybersecurity Student in Nepal"
 description: "Bishwas Acharya is a BCA student from Kavrepalanchok, Nepal, seeking an entry-level IT Support / Help Desk or Cybersecurity Internship. Focused on networking, Linux, Windows, and cybersecurity fundamentals."
-url: "https://bishwasacharya.com.np"
+url: ""
 baseurl: ""
 image: "/assets/social-preview.jpg"
 twitter_username: "bishwasacharya"
@@ -22,6 +22,7 @@ collections:
     output: false
   certificates:
     output: false
+
 defaults:
   - scope:
       path: "_posts"

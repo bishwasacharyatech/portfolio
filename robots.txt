@@ -5,4 +5,4 @@ Allow: /
 Disallow: /api/
 Disallow: /private/
 
-Sitemap: https://bishwasacharya.com.np/sitemap.xml
+Sitemap: /sitemap.xml

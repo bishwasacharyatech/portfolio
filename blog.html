@@ -9,15 +9,21 @@ description: "Practical articles and field notes on Linux, networking, cybersecu
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="description" content="{{ site.data.cms_pages.blog.description | default: 'Practical articles on Linux, networking and cybersecurity.' | escape }}">
   <meta name="theme-color" content="#0d1117" id="theme-color-meta">
-  <title>The Field Notes | Bishwas Acharya</title>
+  <title>{{ page.title | escape }}</title>
+  <link rel="canonical" href="/blog.html">
   {% include social-meta.html %}
-  <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon_io/favicon-32x32.png">
-  <link rel="apple-touch-icon" sizes="180x180" href="/assets/favicon_io/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon_io/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="assets/favicon_io/favicon-16x16.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/favicon_io/apple-touch-icon.png">
   <script>
     (function () {
       try {
         var theme = localStorage.getItem('bishwas-theme');
-        if (theme) document.documentElement.dataset.theme = theme;
+        if (theme) {
+          document.documentElement.dataset.theme = theme;
+          var m = document.querySelector('meta[name="theme-color"]');
+          if (m) m.content = theme === 'light' ? '#f5f8fc' : '#0d1117';
+        }
       } catch (error) {}
       document.documentElement.classList.add('js');
     })();
@@ -25,21 +31,21 @@ description: "Practical articles and field notes on Linux, networking, cybersecu
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/assets/style.css">
+  <link rel="stylesheet" href="assets/style.css">
 </head>
 <body class="blog-site">
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="site-header blog-header">
     <div class="container nav">
-      <a class="blog-wordmark" href="/blog.html" aria-label="The Field Notes home">
+      <a class="blog-wordmark" href="blog.html" aria-label="The Field Notes home">
         <span class="blog-wordmark-mark">BA.</span>
         <span>THE FIELD NOTES<small>by Bishwas Acharya</small></span>
       </a>
       <nav class="nav-links" id="primary-nav" data-nav aria-label="Blog navigation">
-        <a href="/blog.html" aria-current="page">Articles</a>
-        <a href="/learning.html">Learning log</a>
-        <a href="/about.html">About the author</a>
-        <a href="/index.html">Portfolio ↗</a>
+        <a href="blog.html" aria-current="page">Articles</a>
+        <a href="learning.html">Learning log</a>
+        <a href="about.html">About the author</a>
+        <a href="index.html">Portfolio ↗</a>
       </nav>
       <div class="nav-actions">
         <button class="icon-btn" data-theme-toggle type="button" aria-label="Switch to light theme">☼</button>
@@ -69,7 +75,7 @@ description: "Practical articles and field notes on Linux, networking, cybersecu
         <article class="blog-featured">
           <a class="blog-feature-image" href="{{ featured_post.url | relative_url }}" aria-label="Read {{ featured_post.title | escape }}">
             {% if featured_post.image %}
-              <img src="{{ featured_post.image }}" alt="{{ featured_post.image_alt | default: featured_post.title | escape }}" loading="eager">
+              <img src="{{ featured_post.image | relative_url }}" alt="{{ featured_post.image_alt | default: featured_post.title | escape }}" loading="eager">
             {% else %}
               <div class="blog-image-placeholder"><span>FIELD NOTES / {{ featured_post.date | date: "%Y" }}</span><strong>{{ featured_post.categories.first | default: featured_post.category | default: "TECH" | upcase }}</strong></div>
             {% endif %}
@@ -96,7 +102,7 @@ description: "Practical articles and field notes on Linux, networking, cybersecu
           {% for post in site.posts offset:1 %}
           <article class="blog-article-row">
             <a class="blog-row-image" href="{{ post.url | relative_url }}">
-              {% if post.image %}<img src="{{ post.image }}" alt="{{ post.image_alt | default: post.title | escape }}" loading="lazy">{% else %}<span>BA / NOTES</span>{% endif %}
+              {% if post.image %}<img src="{{ post.image | relative_url }}" alt="{{ post.image_alt | default: post.title | escape }}" loading="lazy">{% else %}<span>BA / NOTES</span>{% endif %}
             </a>
             <div class="blog-row-copy">
               <p class="blog-category">{{ post.categories.first | default: post.category | default: "Technology" | escape }}</p>
@@ -116,18 +122,18 @@ description: "Practical articles and field notes on Linux, networking, cybersecu
       <div class="container">
         <span class="blog-overline">A NOTE FROM THE AUTHOR</span>
         <p>This is a learning journal built around a simple idea: understand the fundamentals, practice them, and share what actually works.</p>
-        <a href="/about.html">More about Bishwas <span aria-hidden="true">↗</span></a>
+        <a href="about.html">More about Bishwas <span aria-hidden="true">↗</span></a>
       </div>
     </section>
   </main>
 
   <footer class="blog-footer">
     <div class="container blog-footer-inner">
-      <a class="blog-wordmark" href="/blog.html"><span class="blog-wordmark-mark">BA.</span><span>THE FIELD NOTES<small>by Bishwas Acharya</small></span></a>
+      <a class="blog-wordmark" href="blog.html"><span class="blog-wordmark-mark">BA.</span><span>THE FIELD NOTES<small>by Bishwas Acharya</small></span></a>
       <span>© {{ 'now' | date: "%Y" }} Bishwas Acharya</span>
-      <a href="/index.html">Visit portfolio ↗</a>
+      <a href="index.html">Visit portfolio ↗</a>
     </div>
   </footer>
-  <script src="/assets/app.js" defer></script>
+  <script src="assets/app.js" defer></script>
 </body>
 </html>

@@ -11,7 +11,7 @@ description: "View the web development and cybersecurity projects built by Bishw
 <title>{{ site.data.cms_pages.projects.title | escape }}</title>
 <meta name="description" content="{{ site.data.cms_pages.projects.description | escape }}">
 <meta name="robots" content="index, follow">
-<link rel="canonical" href="https://bishwasacharya.com.np/projects.html">
+<link rel="canonical" href="/projects.html">
 
 {% include social-meta.html %}
 
@@ -56,7 +56,8 @@ description: "View the web development and cybersecurity projects built by Bishw
       <a href="projects.html">Projects</a>
       <a href="labs.html">Labs</a>
       <a href="certifications.html">Certificates</a>
-      <a href="blog.html">Blog</a> <a href="resume.html">Resume</a>
+      <a href="blog.html">Blog</a>
+      <a href="resume.html">Resume</a>
       <a href="contact.html">Contact</a>
     </nav>
     <div class="nav-actions">
@@ -82,9 +83,11 @@ description: "View the web development and cybersecurity projects built by Bishw
         {% assign project_items = site.projects | sort: "order" %}
         {% for project in project_items %}
         <article class="card project-card reveal" data-category="{{ project.category | default: 'web' | escape }}">
-          <div class="card-kicker">{{ project.kicker | escape }}</div><h3>{{ project.title | escape }}</h3><p>{{ project.description | escape }}</p>
+          <div class="card-kicker">{{ project.kicker | escape }}</div>
+          <h3>{{ project.title | escape }}</h3>
+          <p>{{ project.description | escape }}</p>
           <div class="tag-row">{% for tag in project.tags %}<span class="tag">{{ tag | escape }}</span>{% endfor %}</div>
-          
+
           <div class="project-bottom">
             <span class="project-status">{{ project.status | escape }}</span>
             <div style="display: flex; gap: 6px;">
@@ -109,7 +112,8 @@ description: "View the web development and cybersecurity projects built by Bishw
     <div class="footer-links">
       <a href="https://github.com/bishwasacharyatech" target="_blank" rel="noopener">GitHub</a>
       <a href="https://linkedin.com/in/bishwasacharya" target="_blank" rel="noopener">LinkedIn</a>
-      <a href="blog.html">Blog</a> <a href="resume.html">Resume</a>
+      <a href="blog.html">Blog</a>
+      <a href="resume.html">Resume</a>
       <a href="contact.html">Contact</a>
       <a href="mailto:bishwasacharya.tech@gmail.com">Email</a>
     </div>

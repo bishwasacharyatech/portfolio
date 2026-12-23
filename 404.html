@@ -8,10 +8,9 @@ description: "The page you are looking for does not exist. Return to the portfol
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#0d1117" id="theme-color-meta">
-<title>404 Page Not Found | Bishwas Acharya</title>
-<meta name="description" content="The page you are looking for does not exist. Return to the portfolio.">
+<title>{{ page.title | escape }}</title>
+<meta name="description" content="{{ page.description | escape }}">
 <meta name="robots" content="noindex, follow">
-<link rel="canonical" href="https://bishwasacharya.com.np/">
 
 {% include social-meta.html %}
 
@@ -56,7 +55,8 @@ description: "The page you are looking for does not exist. Return to the portfol
       <a href="projects.html">Projects</a>
       <a href="labs.html">Labs</a>
       <a href="certifications.html">Certificates</a>
-      <a href="blog.html">Blog</a> <a href="resume.html">Resume</a>
+      <a href="blog.html">Blog</a>
+      <a href="resume.html">Resume</a>
       <a href="contact.html">Contact</a>
     </nav>
     <div class="nav-actions">
@@ -96,7 +96,8 @@ description: "The page you are looking for does not exist. Return to the portfol
     <div class="footer-links">
       <a href="https://github.com/bishwasacharyatech" target="_blank" rel="noopener">GitHub</a>
       <a href="https://linkedin.com/in/bishwasacharya" target="_blank" rel="noopener">LinkedIn</a>
-      <a href="blog.html">Blog</a> <a href="resume.html">Resume</a>
+      <a href="blog.html">Blog</a>
+      <a href="resume.html">Resume</a>
       <a href="contact.html">Contact</a>
       <a href="mailto:bishwasacharya.tech@gmail.com">Email</a>
     </div>

@@ -1,7 +1,3 @@
----
-title: "Bishwas Acharya | IT Support & Cybersecurity Student in Nepal"
-description: "Bishwas Acharya is a BCA student from Kavrepalanchok, Nepal, seeking an entry-level IT Support / Help Desk or Cybersecurity Internship. Focused on networking, Linux, Windows, and cybersecurity fundamentals."
----
 <!doctype html>
 <html lang="en" data-theme="dark">
 
@@ -20,7 +16,7 @@ description: "Bishwas Acharya is a BCA student from Kavrepalanchok, Nepal, seeki
 <meta name="author" content="Bishwas Acharya">
 <meta name="robots" content="index, follow">
 
-<link rel="canonical" href="https://bishwasacharya.com.np/">
+<link rel="canonical" href="/">
 
 {% include social-meta.html %}
 
@@ -33,8 +29,8 @@ description: "Bishwas Acharya is a BCA student from Kavrepalanchok, Nepal, seeki
   "@context": "https://schema.org",
   "@type": "Person",
   "name": "Bishwas Acharya",
-  "url": "https://bishwasacharya.com.np/",
-  "image": "https://bishwasacharya.com.np/assets/profile.jpg",
+  "url": "/",
+  "image": "/assets/profile.jpg",
   "jobTitle": "BCA Student | Aspiring IT Support & Cybersecurity Professional",
   "alumniOf": {
     "@type": "CollegeOrUniversity",
@@ -69,27 +65,19 @@ description: "Bishwas Acharya is a BCA student from Kavrepalanchok, Nepal, seeki
 (function () {
   try {
     var t = localStorage.getItem('bishwas-theme');
-
     if (t) {
       document.documentElement.dataset.theme = t;
-
       var m = document.querySelector('meta[name="theme-color"]');
-
-      if (m) {
-        m.content = t === 'light' ? '#f5f8fc' : '#0d1117';
-      }
+      if (m) m.content = t === 'light' ? '#f5f8fc' : '#0d1117';
     }
   } catch (e) {}
-
   document.documentElement.classList.add('js');
 })();
 </script>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap">
-
 <link rel="stylesheet" href="assets/style.css">
 <link rel="stylesheet" href="assets/cms-extras.css">
 
@@ -98,31 +86,15 @@ description: "Bishwas Acharya is a BCA student from Kavrepalanchok, Nepal, seeki
 <body>
 
 <a class="skip-link" href="#main">Skip to content</a>
-
 <div class="progress-line" aria-hidden="true"></div>
 
-<!-- HEADER -->
 <header class="site-header">
-
   <div class="container nav">
-
     <a class="brand" href="index.html" aria-label="Bishwas Acharya home">
-
-      <img
-        src="assets/profile.jpg"
-        alt="Bishwas Acharya"
-        class="brand-avatar">
-
+      <img src="assets/profile.jpg" alt="Bishwas Acharya" class="brand-avatar">
       <span>Bishwas <span class="accent">Acharya</span></span>
-
     </a>
-
-    <!-- PUBLIC NAVIGATION -->
-    <nav class="nav-links"
-         id="primary-nav"
-         data-nav
-         aria-label="Main navigation">
-
+    <nav class="nav-links" id="primary-nav" data-nav aria-label="Main navigation">
       <a href="index.html">Home</a>
       <a href="about.html">About</a>
       <a href="skills.html">Skills</a>
@@ -132,98 +104,33 @@ description: "Bishwas Acharya is a BCA student from Kavrepalanchok, Nepal, seeki
       <a href="blog.html">Blog</a>
       <a href="resume.html">Resume</a>
       <a href="contact.html">Contact</a>
-
     </nav>
-
-    <!-- HEADER ACTIONS -->
     <div class="nav-actions">
-
-      <!-- THEME TOGGLE -->
-      <button
-        class="icon-btn"
-        data-theme-toggle
-        type="button"
-        aria-label="Switch to light theme">
-
-        ☼
-
-      </button>
-
-      <!-- CONTACT BUTTON -->
-      <a
-        class="btn btn-primary btn-small"
-        href="contact.html">
-
-        Get in touch ↗
-
-      </a>
-
-      <!-- MOBILE MENU -->
-      <button
-        class="menu-btn"
-        data-menu-toggle
-        type="button"
-        aria-label="Open menu"
-        aria-expanded="false"
-        aria-controls="primary-nav">
-
-        ☰
-
-      </button>
-
+      <button class="icon-btn" data-theme-toggle type="button" aria-label="Switch to light theme">☼</button>
+      <a class="btn btn-primary btn-small" href="contact.html">Get in touch ↗</a>
+      <button class="menu-btn" data-menu-toggle type="button" aria-label="Open menu" aria-expanded="false" aria-controls="primary-nav">☰</button>
     </div>
-
   </div>
-
 </header>
-
 
 {% include home-page-content.html %}
 
-
-<!-- FOOTER -->
 <footer class="site-footer">
-
   <div class="container footer-inner">
-
     <span>© 2026 Bishwas Acharya. Build to secure.</span>
-
     <div class="footer-links">
-
-      <a href="https://github.com/bishwasacharyatech"
-         target="_blank"
-         rel="noopener noreferrer">
-        GitHub
-      </a>
-
-      <a href="https://linkedin.com/in/bishwasacharya"
-         target="_blank"
-         rel="noopener noreferrer">
-        LinkedIn
-      </a>
-
+      <a href="https://github.com/bishwasacharyatech" target="_blank" rel="noopener noreferrer">GitHub</a>
+      <a href="https://linkedin.com/in/bishwasacharya" target="_blank" rel="noopener noreferrer">LinkedIn</a>
       <a href="blog.html">Blog</a>
       <a href="resume.html">Resume</a>
       <a href="contact.html">Contact</a>
       <a href="mailto:bishwasacharya.tech@gmail.com">Email</a>
-
     </div>
-
     <span class="mono">LEARN · BUILD · SECURE</span>
-
   </div>
-
 </footer>
 
-
-<!-- BACK TO TOP -->
-<button class="back-top"
-        type="button"
-        aria-label="Back to top">
-  ↑
-</button>
-
-
+<button class="back-top" type="button" aria-label="Back to top">↑</button>
 <script src="assets/app.js"></script>
 
 </body>

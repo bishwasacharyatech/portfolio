@@ -101,7 +101,8 @@
   const current = location.pathname.split('/').pop() || 'index.html';
 
   document.querySelectorAll('.nav-links a').forEach(a => {
-    if (a.getAttribute('href') === current) {
+    const href = a.getAttribute('href') || '';
+    if (href === current || href.split('/').pop() === current) {
       a.classList.add('active');
       a.setAttribute('aria-current', 'page');
     }
