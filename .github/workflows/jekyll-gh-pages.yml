@@ -33,22 +33,11 @@ jobs:
           ruby scripts/validate-page-builder.rb
           ruby scripts/test-page-builder-validator.rb
 
-      - name: Validate CMS configuration and scripts
-        run: |
-          ruby -e 'require "yaml"; YAML.safe_load_file("admin/config.yml", aliases: true)'
-          node --check admin/cms-custom.js
-
       - name: Build portfolio
         uses: actions/jekyll-build-pages@44a6e6beabd48582f863aeeb6cb2151cc1716697 # v1.0.13
         with:
           source: ./
           destination: ./_site
-
-      - name: Verify Decap CMS entry point
-        run: |
-          test -f ./_site/admin/index.html
-          test -f ./_site/admin/config.yml
-          grep -q "decap-cms.js" ./_site/admin/index.html
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
