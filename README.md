@@ -9,9 +9,9 @@ Personal portfolio built with Jekyll and hosted on GitHub Pages.
 3. Run `bundle exec jekyll serve`.
 4. Open the local URL printed by Jekyll.
 
-## Content management
+## Content
 
-The site uses Decap CMS at `/admin/`. Its configuration is in `admin/config.yml`. Content is stored in the Jekyll collections, posts, and YAML data files.
+Public website content is maintained in the Jekyll pages, collections, posts, and YAML data files.
 
 ## Main folders
 
@@ -19,10 +19,9 @@ The site uses Decap CMS at `/admin/`. Its configuration is in `admin/config.yml`
 - `_projects/` — project entries
 - `_labs/` — lab and learning entries
 - `_certificates/` — certificate records
-- `_data/` — editable page content and homepage sections
+- `_data/` — page content and homepage sections
 - `_includes/` — shared page templates
 - `assets/` — styles, scripts, images, and documents
-- `admin/` — Decap CMS configuration and preview code
 - `scripts/` — homepage data validation and tests
 
 ## Deployment
